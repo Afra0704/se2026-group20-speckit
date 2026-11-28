@@ -168,3 +168,11 @@ SC-001至006皆有具體驗證群組，沒有以原型截圖或其他功能舊�
 ## 2026-11-28 使用者授權並行實作
 
 前文「本輪只規劃／不實作／不commit」是plan當時的限制；使用者已確認上述分工並要求「先做可以做的」。現在先依parallel-work.md執行A段：品牌、共用樣式、首頁／教師／notes與學生加入頁的純呈現。已加入學生頁、草稿／pending與student-room／quiz-submission接線等#18後，Cloud實際操作及人工驗收保持待辦。每個可測增量依先前偏好commit，不自行push或合併。
+
+## 交付映射補記（2026-11-28）
+
+原基底a8c7b8f為規劃時快照；交付時fetch／API核對最新master 788772a，已是本分支祖先，無落後或需重複合併提交。草稿實際快照採不可變activity ID、display contract version與題目／item集合，API未新增來源欄位。014原key／payload仍由QuizSubmission管理。
+
+使用者追加另一對話的教師逐次送答與單版本軟刪，屬原呈現計畫外已授權範圍；透過既有results_gateway與lecture_lifecycle接線，不新建身分或匯入系統。新軟刪表只用既有init_schema可重跑建立、歷史保留，見 parallel-integration.md；固定正式順位、勝組與result_version不重算。
+
+同學已覆核新增圖的回報、最終需求覆蓋、測試與Google狀態見delivery-review.md，不把歷史「尚未實作」文字當當前進度。實際BFCache命中及Cloud復原未執行列為證據限制，不放寬安全設定來補測。

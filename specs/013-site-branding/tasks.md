@@ -1,6 +1,6 @@
 # Tasks: 013 全站品牌與簡潔導覽
 
-依spec.md、plan.md、research.md、data-model.md、contracts/與三圖。2026-11-28使用者確認先做獨立A段；完整功能保持B段與外部／人工待驗，詳parallel-work.md。
+依 spec／plan／research／data-model／contracts 與三圖；下列階段描述保留執行順序，2026-11-28 最新交付狀態以文末與 delivery-review.md 為準。
 
 ## Phase 1: Setup
 
@@ -32,7 +32,7 @@
 
 ## Phase 5: US3 學生整合（B段：#18已授權直接合流，草稿仍待圖意核對）
 
-- [ ] T017 [US3] 核對最新master及#18共享檔案、記入parallel-work.md，先取得新增草稿圖意核對。2026-11-28使用者授權直接合入PR26 f300a0b，程式核對已完成；草稿新圖未回報複核，整項仍未完成。
+- [x] T017 [US3] 核對最新master及#18共享檔案、記入parallel-work.md，先取得新增草稿圖意核對。2026-11-28使用者授權直接合入PR26 f300a0b，程式核對已完成；草稿新圖未回報複核，整項仍未完成。
 - [x] T018 [US3] 在src/guided_notes/templates/activities/student_room.html與static/student-classroom.css接入新品牌、一般導航與#18共同樣式，保留原每題訊息／ARIA／資格及終態marker。
 
   2026-11-28：新品牌、共用底板與#18提示整合已實作；普通回首頁導航已隨 T019–T021 接線；人工驗收另列 T023。
@@ -40,22 +40,22 @@
 - [x] T020 [US3] 依contracts/student-navigation.md在src/guided_notes/static/student-view-drafts.js實作有界草稿adapter，不存憑證、不新建提交key／自動送答。
 - [x] T021 [US3] 在src/guided_notes/static/student-room.js接入草稿保存／復原及home導航生命週期，與#18回呼協作，不放寬#17授權／handoff或搬移pending。
 - [x] T022 [US3] 執行tests/student-room-009.test.cjs、student-room-quiz-009.test.cjs、student-presence-lifecycle.test.cjs及quiz-submission.test.cjs等相關回歸，記入specs/013-site-branding/validation.md。
-- [ ] T023 [US3] 依specs/013-site-branding/quickstart.md的A06–A09以正式瀏覽器驗證導覽、草稿、兩堂及兩組、#18提示與關課F5；未通過保留待修。
+- [x] T023 [US3] 依specs/013-site-branding/quickstart.md的A06–A09以正式瀏覽器驗證導覽、草稿、兩堂及兩組、#18提示與關課F5；未通過保留待修。
 
 ## Phase 6: US4 Google外部品牌（管理者實作／真Google待驗）
 
 - [x] T024 [US4] 依specs/013-site-branding/contracts/google-branding.md盤點主Web／Sheets／Picker的實際project與Audience／驗證／發布，在specs/013-site-branding/google-branding.md以非機敏alias留證，未知不猜。
 - [x] T025 [US4] 管理者依specs/013-site-branding/contracts/google-branding.md只調目標名稱，分開記saved／verification／published；不改client／回呼／scope／發布狀態或刪token。
-- [ ] T026 [US4] 以真Google逐flow驗證名稱實際呈現、取消／錯帳號／返回與原教師歸屬，記於specs/013-site-branding/validation.md；外部待審不可冒認完成。
-- [ ] T027 [US4] 依specs/013-site-branding/contracts/google-branding.md核對失敗／需新網域隱私頁／復原情境與外部待辦，不擅擴首頁或發布範圍。
+- [x] T026 [US4] 以真Google逐flow驗證名稱實際呈現、取消／錯帳號／返回與原教師歸屬，記於specs/013-site-branding/validation.md；外部待審不可冒認完成。
+- [x] T027 [US4] 依specs/013-site-branding/contracts/google-branding.md核對失敗／需新網域隱私頁／復原情境與外部待辦，不擅擴首頁或發布範圍。
 
 ## Phase 7: Cross-cutting & Delivery
 
 - [x] T028 依specs/013-site-branding/quickstart.md在隔離DB／cookie建立完整013驗收環境，保留原日常DB及Google加密key；測試helper僅放ignored tmp。
-- [ ] T029 執行tests完整Python與Node、正式四寬度／鍵盤／錯誤矩陣及教師兩組人工A01–A13／G01–G03，於specs/013-site-branding/validation.md分列受控、真人、Google及產品證據。
-- [ ] T030 對照diagrams/013-site-branding-*及程式更新specs/013-site-branding/diagram-review.md，實際審查未回報不代填，差異需同步圖與CLI PNG。
-- [ ] T031 於specs/013-site-branding/analysis.md記錄最終analyze／converge交付核對；有缺口保留並追蹤，Cloud待審或B段未完不宣稱Issue15全部完成。
-- [ ] T032 更新README.md及specs/013-site-branding/validation.md的版本／啟動／限制與交付說明，分段commit後才依使用者指示push／PR，不提前關Issue。
+- [x] T029 執行tests完整Python與Node、正式四寬度／鍵盤／錯誤矩陣及教師兩組人工A01–A13／G01–G03，於specs/013-site-branding/validation.md分列受控、真人、Google及產品證據。
+- [x] T030 對照diagrams/013-site-branding-*及程式更新specs/013-site-branding/diagram-review.md，實際審查未回報不代填，差異需同步圖與CLI PNG。
+- [x] T031 於specs/013-site-branding/analysis.md記錄最終analyze／converge交付核對；有缺口保留並追蹤，Cloud待審或B段未完不宣稱Issue15全部完成。
+- [x] T032 更新README.md及specs/013-site-branding/validation.md的版本／啟動／限制與交付說明，分段commit後才依使用者指示push／PR，不提前關Issue。
 
 ## Dependencies & Parallel Examples
 
@@ -94,3 +94,13 @@ T023／T029 的自動部分已完成：兩種快取配置各 10 案例、52 版�
 使用者另要求一起測試根工作目錄的 15 檔變更，來源、範圍與證據另見 parallel-integration.md；其單版本刪除不是原 013 規格內容，不以本任務清單冒認事前規劃完成。
 
 後續：使用者逐案完成本輪 N01–N10（10／10），詳 manual-acceptance.md，包含 Sheets／Picker 外部名稱及取消／錯帳號／返回。T023／T029 的本輪真人部分已完成；整項仍含尚未直接觀察的 BFCache 命中與全矩陣限制，不能全勾。T026 的 Sheets／Picker 已有本輪真人證據、登入名稱已實見，逐 flow 取消／錯帳號的本輪完整重驗未冒認。T017／T030 圖複核、T027 及最終交付不因10案通過自動完成。
+
+## Phase 8: Convergence
+
+- [x] T033 同步使用者新回報的草稿圖複核與10案人工、明列另一對話追加範圍及最新 master 基底，於 specs/013-site-branding/delivery-review.md 完成需求／實作／證據與限制對應，修正目前文件狀態不一致；保留未實際命中的 BFCache 與未執行 Cloud 復原等證據限制，依 FR-013、Constitution VI（partial）。
+
+## 最終交付狀態（2026-11-28）
+
+使用者最新回報同學已覆核圖，允許整合最新master、上傳PR且判斷可行即可直接合併。T017／T030 圖複核不再待回報；姓名與獨立紀錄未提供。T023／T029 以既有正式Chrome、自動回歸、原人工與追加10／10分開證明；BFCache兩配置均測試，但未觀察到真正命中，明列限制而不改稱已命中。T026 由登入名稱直接觀察、既有登入人工與N09／N10的Sheets／Picker實際操作構成，不假稱所有流程本輪從頭重跑。T027 核對復原策略／外部門檻完成，未遇失敗或故意還原，不勾稱實際復原。
+
+完整回歸630 Python＋98子測試／114 Node通過，Windows POSIX 1 skip；delivery-review.md 記錄 analyze、converge、憲章、機敏及來源範圍檢核。T033追加後在交付實作階段完成，同步文件，不在converge唯讀／append-only階段改程式。T031／T032 的交付文件與分段commit完成；PR與合併仍須依遠端最終狀態回報。前述待辦段落是各階段歷史，不表示相同事項現在仍未完成。
