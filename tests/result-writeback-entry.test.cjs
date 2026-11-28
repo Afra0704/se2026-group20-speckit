@@ -54,6 +54,18 @@ test('teacher shows submitted groups once and every send in rank order',async()=
     [1,'甲組','第一答'],[2,'乙組','第二答'],[3,'甲組','<b>重送</b>']]);
 });
 
+test('CSV is available alongside writeback only for a settled teacher result',async()=>{
+  for(const [role,status,expected] of [
+    ['teacher','settled',true],['teacher','pending',false],['student','settled',false],
+  ]){
+    const {ids,context,setResult}=setup(role);
+    setResult({status,results:[]});
+    await vm.runInContext('main.dataset.classroomId="room"; selectedResult={id:"original",context:selection,currentActivity:activeId}; refreshResult()',context);
+    assert.equal(ids.results.children.some(item=>item.textContent==='下載 CSV'),expected);
+    if(expected)assert.ok(ids.results.children.some(item=>item.action==='/teacher/notes/export-previews'));
+  }
+});
+
 test('students do not receive teacher export action',async()=>{
   const {ids,context}=setup('student');
   await vm.runInContext('selectedResult={id:"original",context:selection,currentActivity:activeId}; refreshResult()',context);

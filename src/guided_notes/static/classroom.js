@@ -356,11 +356,63 @@ async function refreshResult() {
     preview.disabled = data.status !== 'settled';
     form.append(preview);
     panel.append(form);
+    if (data.status === 'settled' && main.dataset.classroomId) addCsvDownload(panel, target.id, isCurrent);
   } catch (error) {
     if (isCurrent()) report(error);
   } finally {
     target.loading = false;
   }
+}
+
+function addCsvDownload(panel, activityId, isCurrent) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = '下載 CSV';
+  const feedback = document.createElement('p');
+  feedback.setAttribute?.('role', 'status');
+  panel.append(button, feedback);
+  button.onclick = async () => {
+    if (button.disabled || !isCurrent()) return;
+    button.disabled = true;
+    feedback.textContent = '正在下載 CSV…';
+    try {
+      const response = await fetch(`/activities/${url(activityId)}/results.csv`, {
+        cache: 'no-store', headers: {'X-Activity-Role': 'teacher', Accept: 'text/csv, application/json'},
+      });
+      if (!isCurrent()) return;
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        const messages = {
+          RESULT_NOT_READY: '結果尚未結算，請稍後重試。',
+          RESULT_UNAVAILABLE: '這場活動沒有可下載的正式結果。',
+          RESULT_INVALID: '結算資料不完整，無法下載。',
+          ACTIVITY_NOT_ENDED: '活動尚未結束。',
+        };
+        throw new Error(messages[error.error] || (response.status === 401 || response.status === 403
+          ? '請確認教師登入及課堂權限。' : '下載失敗，請稍後重試。'));
+      }
+      const contentType = response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
+      const disposition = response.headers.get('Content-Disposition') || '';
+      const filename = /^attachment;\s*filename="?([a-z0-9_-]+\.csv)"?$/i.exec(disposition)?.[1];
+      if (contentType !== 'text/csv' || !filename) throw new Error('下載回覆格式不符，請稍後重試。');
+      const blob = await response.blob();
+      if (!isCurrent()) return;
+      const objectUrl = URL.createObjectURL(blob);
+      try {
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = filename;
+        link.click();
+      } finally {
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+      }
+      feedback.textContent = '';
+    } catch (error) {
+      if (isCurrent()) feedback.textContent = error instanceof TypeError ? '下載失敗，請確認連線後重試。' : error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
 }
 
 function describeResults(results = []) {
