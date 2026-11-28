@@ -26,6 +26,8 @@ message owner、原error code、可見text、scope（page／connection／questio
 
 ## DraftCheckpoint（新增前端暫存，對應FR-003）
 
+實作對應：create/capture只白名單保存context.room／group／activity／scope／snapshot、id/value items、origin、saved_at及home，不序列化呼叫端其他欄位。原API不公開import識別，固定活動已綁定原講義版本，snapshot採活動ID＋display_contract_version＋題目／item序列；不新增後端欄位。512KiB按UTF-8計算全部本分頁draft前綴的記錄，不截斷或刪其他scope。純記憶體失敗副本支援同文件恢復；canLeave反映未可靠保存項目。
+
 | 欄位 | 規則 |
 | --- | --- |
 | schema_version | 1；未知版本不當有效草稿，不讓整頁失敗 |

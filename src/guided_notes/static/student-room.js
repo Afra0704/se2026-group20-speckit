@@ -24,6 +24,18 @@
   const storageKey='classroom-tab:'+room;
   let pageToken=null, tokenExpires=0, activation=null, operationScope=null;
   let rejoining=false, revokeRequest=null, documentHandoff=null;
+  const drafts=tabProtocol?globalThis.StudentViewDrafts?.create():null;
+  let draftContext=null, draftScopeContinued=false;
+  const draftFields=new Map();
+  function captureDraft(){
+    if(!drafts||!draftContext||!draftFields.size)return true;
+    const fields=[...draftFields].filter(([,input])=>!input.readOnly).map(([id,input])=>({id,value:input.value}));
+    const saved=drafts.capture(draftContext,fields);
+    const notice=byId('draft-message');
+    if(notice)notice.textContent=saved?'':'草稿尚未可靠保存，請留在此頁再試，或先複製答案。';
+    return saved;
+  }
+  function discardDraft(){drafts?.clearRoom(room);draftFields.clear();draftContext=null;}
   function storedTab(){
     try{return JSON.parse(sessionStorage.getItem(storageKey));}
     catch{return null;}
@@ -33,8 +45,9 @@
   }
   const authErrors=['AUTH_REQUIRED','FORBIDDEN','RECOVERY_DENIED','CLASSROOM_TAB_REQUIRED','CLASSROOM_REJOIN_REQUIRED'];
   const phaseText={PREPARING:'尚未開放搶答',LIVE:'搶答中',CLOSED:'活動已結束'};
-  function clear(){content.hidden=true;byId('questions').replaceChildren();byId('results').replaceChildren();activity=null;view=null;historyKey=null;selectedResult=null;resultOutput=null;historyFailed=false;historyNotice=null;}
+  function clear(){captureDraft();draftFields.clear();draftContext=null;content.hidden=true;byId('questions').replaceChildren();byId('results').replaceChildren();activity=null;view=null;historyKey=null;selectedResult=null;resultOutput=null;historyFailed=false;historyNotice=null;}
   function ended(){
+    discardDraft();
     if(!state.closed)state.close();
     controller.abort();
     if(tabProtocol){
@@ -68,6 +81,7 @@
     if(gen!==state.generation||error.name==='AbortError')return;
     if(error.message==='CLASSROOM_CLOSED'){ended();return;}
     if(authErrors.includes(error.message)){
+      discardDraft();
       if(tabProtocol){
         pageToken=null;activation=null;scopeBlocked=true;clearStoredTab();
         byId('recover').hidden=true;
@@ -91,6 +105,7 @@
     const scope=next.continued_operation_scope&&stored.scope?stored.scope:attempt.page_id;
     sessionStorage.setItem(storageKey,JSON.stringify({resume:next.resume_id,scope}));
     operationScope=scope;
+    draftScopeContinued=next.continued_operation_scope===true;
     group=next.group_id;
     pageId=attempt.page_id;
     pageToken=next.page_token;
@@ -111,6 +126,7 @@
   function questions(data){
     const current=data.activity, id=current?.activity_id||null;
     if(activity!==id||!view){
+      captureDraft();draftFields.clear();draftContext=null;
       byId('questions').replaceChildren();activity=id;
       for(const [questionIndex,q] of (current?.questions||[]).entries()){
         const li=document.createElement('li'),form=document.createElement('form');
@@ -127,6 +143,7 @@
           notice.hidden=true;
           input.name=item.item_id;input.required=true;input.setAttribute('aria-describedby',notice.id);
           fields.set(item.item_id,{input,notice});
+          if(drafts){draftFields.set(item.item_id,input);input.addEventListener('input',captureDraft);}
           label.append(prompt,input);form.append(label,notice);
         }
         const button=document.createElement('button');button.textContent='提交';form.append(button);li.append(form);byId('questions').append(li);
@@ -137,6 +154,15 @@
           if(valid(gen,id)&&(e.message==='CLASSROOM_CLOSED'||authErrors.includes(e.message)))error(e,gen);
         };
         form.quizUpdate=QuizSubmission.attach(form,button,q.question_id,context,send,undefined,failed,fields);
+      }
+      if(drafts&&current&&operationScope&&group!==null){
+        // Activities already bind an immutable lecture version. The public API
+        // exposes the fixed activity and item IDs, not the source import fields.
+        draftContext={room,group,activity:id,scope:operationScope,snapshot:JSON.stringify([
+          id,current.display_contract_version??1,(current.questions||[]).map(q=>[q.question_id,q.items.map(i=>i.item_id)])])};
+        const restored=drafts.restore(draftContext,{verified:true,scopeContinued:draftScopeContinued,
+          navigation:globalThis.performance?.getEntriesByType('navigation')[0]?.type});
+        for(const item of restored||[]){const input=draftFields.get(item.id);if(input)input.value=item.value;}
       }
     }
     view=current;
@@ -249,6 +275,7 @@
       if(!state.accept(data,gen))return;
       if(state.closed){ended();return;}
       if(group!==null&&data.activity?.group_id!=null&&group!==data.activity.group_id){
+        discardDraft();
         scopeBlocked=true;state.invalidate();clear();byId('access-notice').hidden=false;byId('recover').hidden=true;
         byId('state').textContent='組別資格已變更，請返回加入頁重新加入。';return;
       }
@@ -294,6 +321,7 @@
       try{
         await api(roomPath+'/tab-access/revoke',{request_id:revokeRequest});
         scopeBlocked=true;pageToken=null;clearStoredTab();
+        discardDraft();
         QuizSubmission.clearScope(room,operationScope);clear();
         window.location.assign('/student');
       }catch(e){
@@ -303,6 +331,18 @@
     };
   }
   function suspend(){state.invalidate();controller.abort();controller=new AbortController();clear();}
+  const home=byId('student-home');
+  if(home&&drafts)home.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.button>0){captureDraft();return;}
+    if(!captureDraft()||!drafts.markHome(draftContext)){
+      event.preventDefault();
+      const notice=byId('draft-message');
+      if(notice)notice.textContent='草稿尚未可靠保存，請留在此頁再試，或先複製答案。';
+    }
+  });
+  window.addEventListener('beforeunload',event=>{
+    if(!captureDraft()||!drafts?.canLeave()){if(drafts){event.preventDefault();event.returnValue='';}}
+  });
   function resume(){suspend();refresh();}
   let leavePresence=()=>{},restorePresence=()=>{};
   window.addEventListener('pagehide',()=>{leavePresence();suspend();});

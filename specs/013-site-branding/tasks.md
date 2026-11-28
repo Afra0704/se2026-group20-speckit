@@ -33,13 +33,13 @@
 ## Phase 5: US3 學生整合（B段：#18已授權直接合流，草稿仍待圖意核對）
 
 - [ ] T017 [US3] 核對最新master及#18共享檔案、記入parallel-work.md，先取得新增草稿圖意核對。2026-11-28使用者授權直接合入PR26 f300a0b，程式核對已完成；草稿新圖未回報複核，整項仍未完成。
-- [ ] T018 [US3] 在src/guided_notes/templates/activities/student_room.html與static/student-classroom.css接入新品牌、一般導航與#18共同樣式，保留原每題訊息／ARIA／資格及終態marker。
+- [x] T018 [US3] 在src/guided_notes/templates/activities/student_room.html與static/student-classroom.css接入新品牌、一般導航與#18共同樣式，保留原每題訊息／ARIA／資格及終態marker。
 
   2026-11-28：新品牌、共用底板與#18提示整合已實作；普通回首頁導航等待T019–T021草稿保留後提供，不能代勾整項。
-- [ ] T019 [US3] 在tests/student-navigation-drafts.test.cjs撰寫原堂／組／版本、BFCache／非BFCache、複製、儲存失敗、pending不搬移與清除邊界測試，先驗新需求失敗。
-- [ ] T020 [US3] 依contracts/student-navigation.md在src/guided_notes/static/student-view-drafts.js實作有界草稿adapter，不存憑證、不新建提交key／自動送答。
-- [ ] T021 [US3] 在src/guided_notes/static/student-room.js接入草稿保存／復原及home導航生命週期，與#18回呼協作，不放寬#17授權／handoff或搬移pending。
-- [ ] T022 [US3] 執行tests/student-room-009.test.cjs、student-room-quiz-009.test.cjs、student-presence-lifecycle.test.cjs及quiz-submission.test.cjs等相關回歸，記入specs/013-site-branding/validation.md。
+- [x] T019 [US3] 在tests/student-navigation-drafts.test.cjs撰寫原堂／組／版本、BFCache／非BFCache、複製、儲存失敗、pending不搬移與清除邊界測試，先驗新需求失敗。
+- [x] T020 [US3] 依contracts/student-navigation.md在src/guided_notes/static/student-view-drafts.js實作有界草稿adapter，不存憑證、不新建提交key／自動送答。
+- [x] T021 [US3] 在src/guided_notes/static/student-room.js接入草稿保存／復原及home導航生命週期，與#18回呼協作，不放寬#17授權／handoff或搬移pending。
+- [x] T022 [US3] 執行tests/student-room-009.test.cjs、student-room-quiz-009.test.cjs、student-presence-lifecycle.test.cjs及quiz-submission.test.cjs等相關回歸，記入specs/013-site-branding/validation.md。
 - [ ] T023 [US3] 依specs/013-site-branding/quickstart.md的A06–A09以正式瀏覽器驗證導覽、草稿、兩堂及兩組、#18提示與關課F5；未通過保留待修。
 
 ## Phase 6: US4 Google外部品牌（管理者實作／真Google待驗）

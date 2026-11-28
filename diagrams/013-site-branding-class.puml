@@ -21,7 +21,7 @@
    原答案／順位／勝組
  }
  class "本頁草稿檢查點" as Draft {
-   原堂／組／活動／匯入版本
+   原堂／組／固定活動與題目快照
    原operation_scope與home意圖
    合法item的未送原字串
    保存／封存／復原／清理
@@ -45,6 +45,7 @@
  note bottom of Draft
  不存憑證，不以marker當授權
  新scope只fork未送文字，不搬pending
+ 固定活動已綁定講義版本，不新增API欄位
  end note
  note bottom of External
  不包含client secret、token或API key

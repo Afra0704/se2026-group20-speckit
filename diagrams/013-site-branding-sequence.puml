@@ -33,7 +33,7 @@
  UI -> UI : 清DOM前保存本頁未送草稿與home意圖
  UI --> User : 角色入口，不登出／revoke／清pending
  User -> UI : 返回原課堂
- UI -> Existing : 原資格與原堂／組／活動／版本核對
+ UI -> Existing : 原資格與原堂／組／固定活動快照核對
  Existing --> UI : 原授權及快照／scope延續證據
  alt 合法原情境
  UI -> UI : 還原本頁草稿；新scope僅fork未送文字

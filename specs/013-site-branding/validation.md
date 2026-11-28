@@ -110,3 +110,11 @@ master已同步至788772a（含PR26交付）；本輪使用者接受未知鎖定
 品牌整合版另跑tests/integration/test_site_branding.py 7 passed（1.27秒）、完整Node104 passed（480.32毫秒），再以本分支來源啟動014隔離服務並重跑Chrome7組檢查通過；evidence/pending-390.png已更新為整合品牌頁。這是整合版的相關回歸，不冒認再次跑完整628 Python，也不把受控Chrome當真人。#15修改保留，無DB／Google設定變更。
 
 後續使用者在875d0c9逐一完成014人工6案例並回報通過，包含429／503／A1三種子情境，詳specs/014-submission-confirmation/manual-acceptance.md。014人工不再待執行；#15的一般未送草稿返回與Google品牌仍未完成，原任務不代勾。本次只保存文件，不push或合併master。
+
+## 本輪一般草稿實作
+
+使用者再次指定implement，品質requirements.md16／16通過，無extensions hooks；程序限定feature為013、NO_PERSIST=1，不改根目錄指標。新增student-view-drafts.js，白名單context／items、512KiB UTF-8界限、記憶體與sessionStorage、合法scope延續／home意圖的未送文字fork、清除範圍及保存失敗阻止home。student-room在input／清DOM／pagehide前保存、原驗權及快照後復原；014唯讀pending不capture，不改原key／body／資格協定。
+
+新增8項草稿模組測試先8失敗，實作後完整Node112通過；正式HTML7項通過（1.45秒）。Chrome158停用BFCache模式，正式Flask／原tab API／暫存DB與合成Google／Sheets，10組草稿案例通過，見implementation-evidence/drafts-cache-disabled.json。回首頁後pagehide會再保存曾清掉home標記，已修正並加測；測試工具補新文件載入等待、Window回傳值不序列化及新增分頁導覽等待。教師關課fixture曾漏CSRF遭403，補帶原CSRF後通過，未放寬產品安全。
+
+學生API未直接含import ID／版本，以固定活動及題目快照維持原版本關聯；圖／模型／契約已同步此實作映射，CLI重繪另記。尚不將BFCache實際命中、使用者人工或Google外部呈現記為完成。

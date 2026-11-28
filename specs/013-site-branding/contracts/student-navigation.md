@@ -2,6 +2,8 @@
 
 > 後續014規則優先：結果未知期間作答框顯示原pending答案並唯讀，確認原操作完成後才可改答；一般草稿adapter不能覆蓋未決原文。本文只規劃普通未送文字保存／home返回，尚未實作，不把014的同scope payload還原當成通用草稿完成。
 
+2026-11-28實作補記：adapter及首頁導覽現已實作並進行正式頁驗證。原學生API不含import_id／import_version，因此以其已固定綁定講義版本的activity_id＋display_contract_version＋題目／item識別序列作snapshot比對，配合原後端驗權，不新增API欄位或猜測版本。正文「匯入版本核對」依此固定活動快照落實；不改原活動可變性或授權。新scope返回只fork未送文字，014的pending原文不納入capture。
+
 ## C-NAV-01 普通home與副作用操作
 
 普通回首頁為同來源GET導覽，不呼叫教師logout、學生revoke、QuizSubmission.clearScope或清`classroom-tab:*`；原#17 cookie及原堂綁定保持。可用瀏覽器返回原URL，不能在角色首頁加第三個「恢復」主入口破壞兩入口規格。
