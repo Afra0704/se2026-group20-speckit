@@ -1,5 +1,7 @@
 # 013 Student Navigation & Draft Contract
 
+> 後續014規則優先：結果未知期間作答框顯示原pending答案並唯讀，確認原操作完成後才可改答；一般草稿adapter不能覆蓋未決原文。本文只規劃普通未送文字保存／home返回，尚未實作，不把014的同scope payload還原當成通用草稿完成。
+
 ## C-NAV-01 普通home與副作用操作
 
 普通回首頁為同來源GET導覽，不呼叫教師logout、學生revoke、QuizSubmission.clearScope或清`classroom-tab:*`；原#17 cookie及原堂綁定保持。可用瀏覽器返回原URL，不能在角色首頁加第三個「恢復」主入口破壞兩入口規格。

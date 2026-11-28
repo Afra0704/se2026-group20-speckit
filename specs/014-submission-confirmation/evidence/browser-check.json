@@ -1,0 +1,14 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "source": "real Flask template and SQLite / synthetic Google and recorded Sheets",
+  "cases": [
+    "group readonly and original visible after real accepted response loss",
+    "other question still editable",
+    "F5 restores original scope payload without automatic sending",
+    "390px screenshot",
+    "confirmation reuses original operation: DB count stays one",
+    "success unlocks",
+    "new edit uses new key and latest text: DB count becomes two"
+  ],
+  "passed": true
+}

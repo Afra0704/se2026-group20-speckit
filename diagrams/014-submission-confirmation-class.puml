@@ -1,0 +1,26 @@
+@startuml
+class Scope {
+ 課堂、活動、組、題、本頁scope
+}
+class PendingOperation {
+ key
+ body.items
+ conflict
+}
+class AnswerField {
+ item_id
+ value
+ readOnly
+}
+class QuestionFeedback {
+ busy
+ hasAccepted
+ confirming
+ message
+}
+Scope "1" -- "0..1" PendingOperation
+Scope "1" -- "1..*" AnswerField
+Scope "1" -- "1" QuestionFeedback
+PendingOperation --> AnswerField : 未決回填原文並唯讀
+QuestionFeedback --> AnswerField : 已確認後才可編輯
+@enduml
