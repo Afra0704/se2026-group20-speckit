@@ -35,7 +35,7 @@
 - [ ] T017 [US3] 核對最新master及#18共享檔案、記入parallel-work.md，先取得新增草稿圖意核對。2026-11-28使用者授權直接合入PR26 f300a0b，程式核對已完成；草稿新圖未回報複核，整項仍未完成。
 - [x] T018 [US3] 在src/guided_notes/templates/activities/student_room.html與static/student-classroom.css接入新品牌、一般導航與#18共同樣式，保留原每題訊息／ARIA／資格及終態marker。
 
-  2026-11-28：新品牌、共用底板與#18提示整合已實作；普通回首頁導航等待T019–T021草稿保留後提供，不能代勾整項。
+  2026-11-28：新品牌、共用底板與#18提示整合已實作；普通回首頁導航已隨 T019–T021 接線；人工驗收另列 T023。
 - [x] T019 [US3] 在tests/student-navigation-drafts.test.cjs撰寫原堂／組／版本、BFCache／非BFCache、複製、儲存失敗、pending不搬移與清除邊界測試，先驗新需求失敗。
 - [x] T020 [US3] 依contracts/student-navigation.md在src/guided_notes/static/student-view-drafts.js實作有界草稿adapter，不存憑證、不新建提交key／自動送答。
 - [x] T021 [US3] 在src/guided_notes/static/student-room.js接入草稿保存／復原及home導航生命週期，與#18回呼協作，不放寬#17授權／handoff或搬移pending。
@@ -44,8 +44,8 @@
 
 ## Phase 6: US4 Google外部品牌（管理者實作／真Google待驗）
 
-- [ ] T024 [US4] 依specs/013-site-branding/contracts/google-branding.md盤點主Web／Sheets／Picker的實際project與Audience／驗證／發布，在specs/013-site-branding/google-branding.md以非機敏alias留證，未知不猜。
-- [ ] T025 [US4] 管理者依specs/013-site-branding/contracts/google-branding.md只調目標名稱，分開記saved／verification／published；不改client／回呼／scope／發布狀態或刪token。
+- [x] T024 [US4] 依specs/013-site-branding/contracts/google-branding.md盤點主Web／Sheets／Picker的實際project與Audience／驗證／發布，在specs/013-site-branding/google-branding.md以非機敏alias留證，未知不猜。
+- [x] T025 [US4] 管理者依specs/013-site-branding/contracts/google-branding.md只調目標名稱，分開記saved／verification／published；不改client／回呼／scope／發布狀態或刪token。
 - [ ] T026 [US4] 以真Google逐flow驗證名稱實際呈現、取消／錯帳號／返回與原教師歸屬，記於specs/013-site-branding/validation.md；外部待審不可冒認完成。
 - [ ] T027 [US4] 依specs/013-site-branding/contracts/google-branding.md核對失敗／需新網域隱私頁／復原情境與外部待辦，不擅擴首頁或發布範圍。
 
@@ -84,3 +84,11 @@ MVP是A段可驗證的新入口與教師／notes；學生已加入頁、草稿�
 | FR010 | T004、T015–T016、T029 |
 | FR011／FR012／SC006 | T024–T027 |
 | FR013／SC005 | T017、T023、T028–T032 |
+
+## 本輪進度補記（2026-11-28）
+
+T024／T025 已實際完成：P1 的主 Web／Sheets／Picker 同專案，名稱已儲存並重載核對；Google 登入帳號輸入頁實際顯示新名稱。發布狀態仍為外部／測試，資料存取驗證未另盤點。T026／T027 保持未完成，詳 google-branding.md。
+
+T023／T029 的自動部分已完成：兩種快取配置各 10 案例、52 版面＋2 鍵盤＋2 提示；兩次均未觀察實際 BFCache 命中，不能當作命中驗收。T030 程式對圖已記錄，新增草稿圖的獨立同學複核未回報，保持未完成。T031／T032 已補當前交付狀態，但完整人工與外部驗收仍未結案，整項不代勾。
+
+使用者另要求一起測試根工作目錄的 15 檔變更，來源、範圍與證據另見 parallel-integration.md；其單版本刪除不是原 013 規格內容，不以本任務清單冒認事前規劃完成。

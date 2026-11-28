@@ -118,3 +118,15 @@ master已同步至788772a（含PR26交付）；本輪使用者接受未知鎖定
 新增8項草稿模組測試先8失敗，實作後完整Node112通過；正式HTML7項通過（1.45秒）。Chrome158停用BFCache模式，正式Flask／原tab API／暫存DB與合成Google／Sheets，10組草稿案例通過，見implementation-evidence/drafts-cache-disabled.json。回首頁後pagehide會再保存曾清掉home標記，已修正並加測；測試工具補新文件載入等待、Window回傳值不序列化及新增分頁導覽等待。教師關課fixture曾漏CSRF遭403，補帶原CSRF後通過，未放寬產品安全。
 
 學生API未直接含import ID／版本，以固定活動及題目快照維持原版本關聯；圖／模型／契約已同步此實作映射，CLI重繪另記。尚不將BFCache實際命中、使用者人工或Google外部呈現記為完成。
+
+## 2026-11-28 本輪整合與外部品牌現況
+
+一般草稿可測增量已提交 `266cfa3`。Chrome 158.0.8127.37 再以允許 BFCache 配置完整執行 10 案例通過，證據為 implementation-evidence/drafts-cache-enabled.json；兩種配置的 `bfcacheActuallyObserved` 均為 false。可證明實際非 BFCache 返回、F5、複製、兩堂、容量失敗、pending 隔離與關課清除，不冒稱實際 BFCache 命中或真人通過。
+
+另一對話 15 檔修改已整合，來源 root master a8c7b8f，根目錄原稿未變。完整 Python 修正公式提醒後 629 passed、98 subtests passed、1 Windows POSIX skip（138.81 秒）；新增可重跑資料相容測試後，相關刪除／預覽／結算 26 passed（11.52 秒）；完整 Node 114 passed。後者不是額外完整 Python 630 項的執行證據，不相加。詳 parallel-integration.md。
+
+正式 HTML 受控 Chrome 再跑 13 頁×四寬度，共 52 組，2 鍵盤與2學生提示通過；教師歷史逐次送答表實際載入，表格局部捲動。更新 layout-check.json、講義／回填／學生截圖；Codex 已目視講義長名稱與刪除版本按鈕截圖。僅使用合成／暫存資料，5015／5016 測試服務於取證後停止，不停止使用者的 5000 服務。
+
+真 Cloud 專案 P1 名稱已只改為「超級有料的搶答系統」，儲存後重載核對；Audience 仍外部／測試，未改 client／scope／發布／測試使用者。獨立瀏覽器從老師登入入口到 Google 輸入帳號頁，已實見新名稱，沒有輸入帳密或授權。Sheets／Picker 外部名稱、取消／錯帳號及返回仍待驗收；見 google-branding.md，不把名稱保存當三 flow 全部完成。
+
+requirements checklist 16／16 狀態不變；未改 reviewer checklist。after_implement 檢查無 .specify/extensions.yml，無後置 hook 可執行。T017 新草稿圖同學複核、T023／T029 剩餘真人、T026／T027 真 Google、T030 最終互審與交付仍保留未完成；不 push、開 PR、合併 master 或關 Issue #15。

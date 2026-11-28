@@ -27,6 +27,13 @@ student=app.test_client()
 group=post(student,'/classroom-memberships',code=room['code'],group_name='1').json
 endpoint=f"/teacher/classrooms/{room['classroom_id']}/activities"
 aid=post(teacher,endpoint,import_id=catalog['import_id'],import_version=1,title='版面核對活動').json['activity_id']
+assert post(teacher,f'{endpoint}/{aid}/start').status_code==200
+from uuid import uuid4
+for question in catalog['questions']:
+    submitted=student.post(f'/activities/{aid}/submissions',json={'question_id':question['question_id'],
+        'items':[{'item_id':item['item_id'],'answer_text':'QA-'+('LongAnswerWithoutSpaces'*10)} for item in question['items']]},
+        headers={'X-CSRF-Token':student.get('/csrf').json['csrf'],'Idempotency-Key':str(uuid4())})
+    assert submitted.status_code==201,submitted.text
 assert post(teacher,f'{endpoint}/{aid}/finish').status_code==200
 snapshot={'contract_version':1,'activity_id':aid,'import_id':catalog['import_id'],'import_version':1,'result_version':'synthetic-layout','ended':True,'units':[{'question_id':q['question_id'],'winner_group_id':str(group['group_id']),'no_winner':False,'answers':[{'item_id':i['item_id'],'blank_id':i['blank_id'],'answer_text':'QA-'+('LongAnswerWithoutSpaces'*10)} for i in q['items']]} for q in catalog['questions']]}
 app.config['GET_SETTLED_RESULTS']=lambda db,value: {'snapshot':snapshot,'results':[]} if value==aid else None

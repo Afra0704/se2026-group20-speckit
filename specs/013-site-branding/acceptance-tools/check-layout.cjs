@@ -36,6 +36,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await send('Page.navigate',{url:base+pages[name]},p.sid);
    await wait(p,`location.pathname===${JSON.stringify(pages[name].split('?')[0])}&&document.readyState==='complete'`);
    if(name==='student')await wait(p,`document.querySelector('#questions input')`);
+   if(name==='classroom'){
+    await wait(p,`[...document.querySelectorAll('#activities button')].some(b=>b.textContent==='查看 版面核對活動 結果')`);
+    await evaluate(p,`[...document.querySelectorAll('#activities button')].find(b=>b.textContent==='查看 版面核對活動 結果').click()`);
+    await wait(p,`document.querySelector('#results table')`);
+   }
    if(name==='error'){await evaluate(p,`(async()=>{const response=await fetch(location.href,{headers:{Accept:'text/html'}});if(!response.headers.get('content-type').includes('text/html'))throw Error('HTML error representation unavailable');const html=await response.text();document.open();document.write(html);document.close();return true;})()`);await wait(p,`document.readyState==='complete'`);}
    await evaluate(p,`document.fonts.ready.then(()=>true)`);await sleep(120);
    const dims=await evaluate(p,`(()=>{const d=document.documentElement;return {width:innerWidth,clientWidth:d.clientWidth,pageWidth:d.scrollWidth,title:document.title,mains:document.querySelectorAll('main').length,tables:[...document.querySelectorAll('table')].map(t=>({wrapped:!!t.closest('.table-scroll,.scroll'),width:t.scrollWidth})),hiddenErrors:[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').length}})()`);

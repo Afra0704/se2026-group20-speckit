@@ -270,8 +270,8 @@
     {
       "page": "overview",
       "width": 390,
-      "clientWidth": 375,
-      "pageWidth": 375,
+      "clientWidth": 390,
+      "pageWidth": 390,
       "title": "課程總覽 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
       "mains": 1,
       "tables": [],
@@ -385,7 +385,16 @@
       "pageWidth": 305,
       "title": "課堂活動 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
       "mains": 1,
-      "tables": [],
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 540
+        },
+        {
+          "wrapped": true,
+          "width": 540
+        }
+      ],
       "hiddenErrors": 0
     },
     {
@@ -395,7 +404,16 @@
       "pageWidth": 375,
       "title": "課堂活動 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
       "mains": 1,
-      "tables": [],
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 540
+        },
+        {
+          "wrapped": true,
+          "width": 540
+        }
+      ],
       "hiddenErrors": 0
     },
     {
@@ -405,7 +423,16 @@
       "pageWidth": 753,
       "title": "課堂活動 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
       "mains": 1,
-      "tables": [],
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 540
+        },
+        {
+          "wrapped": true,
+          "width": 540
+        }
+      ],
       "hiddenErrors": 0
     },
     {
@@ -415,7 +442,16 @@
       "pageWidth": 1351,
       "title": "課堂活動 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
       "mains": 1,
-      "tables": [],
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 862
+        },
+        {
+          "wrapped": true,
+          "width": 862
+        }
+      ],
       "hiddenErrors": 0
     },
     {

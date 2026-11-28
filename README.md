@@ -1,10 +1,12 @@
 # se2026-group20-speckit
 
-## Issue #15 A段：共用品牌與教師介面（分支驗證中）
+## Issue #15：品牌、導覽及草稿（整合分支驗證中）
 
-`codex/013-site-branding`已完成共用品牌、極簡角色首頁、老師登入、學生加入頁與教師／講義／回填介面的呈現整理。原POST／CSRF、資料／版本與返回契約保留；學生已加入頁、草稿／pending整合等待#18，Google外部應用名稱與真人驗收仍待辦，不代表全站功能已結案。
+`codex/013-site-branding` 已整合 #18、014 送答確認及一般未送草稿保存。品牌統一為「超級有料的搶答系統」；普通回首頁再返回與 F5 可在驗權後恢復原活動草稿，未知送答仍唯讀確認，不搬移 pending 或放寬分頁資格。Google 專案名稱已保存，真登入頁已觀察到新名稱；Sheets／Picker 外部品牌及本輪剩餘人工仍待驗收，不代表 Issue #15 已結案。
 
-完整自動回歸Python625項及98子測試、Node90項通過，1項Windows POSIX測試略過；之後樣式精簡相關40項重驗及正式HTML48組尺寸／2項鍵盤檢查通過。來源、微調與證據限制見[013驗證紀錄](specs/013-site-branding/validation.md)，本機啟動見[013指南](specs/013-site-branding/quickstart.md)。
+另一個對話的教師作答組別／逐次送答紀錄、單版本講義刪除及預覽文字精簡已一起整合，見 [整合紀錄](specs/013-site-branding/parallel-integration.md)。目前完整 Python 629 通過、98 子測試通過、1 Windows POSIX 略過；其後新增相容測試的相關 26 項通過，完整 Node 114 項通過。受控正式頁 52 組尺寸、2 鍵盤、2 提示與兩次各 10 個草稿案例通過；實際 BFCache 命中仍未觀察。來源與限制見 [驗證紀錄](specs/013-site-branding/validation.md)。
+
+本機 CMD 先停止原 5000 服務，再執行 `call D:\os_final\tmp\start-qa-013-branding.cmd`。此 helper 指向 013 worktree、專用 QA DB／cookie，沿用既有授權，初始化必要的新軟刪表，不清空資料。不要從根目錄未提交的舊 master 啟動本整合驗收；手動環境與案例見 [操作指南](specs/013-site-branding/quickstart.md)。
 
 ## Issue #19／#20 統一開發版本
 
