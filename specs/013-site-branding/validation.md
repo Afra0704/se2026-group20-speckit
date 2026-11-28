@@ -96,3 +96,7 @@ T028已建立本機ignored tmp/start-qa-013-branding.cmd，來源013 worktree、
 - [學生正式頁390px](implementation-evidence/student-390.png)及layout-check.json已更新。本套使用合成Google、recorded Sheets、臨時DB，不是真Google或真人兩組驗收。首次Chrome與sandbox內服務無法互連，未視為產品失敗；將受控服務與瀏覽器置同一執行環境後完整重跑成功。
 
 PR26的A1更新時序圖仍待同學複核；教師加兩組、受控回覆遺失的真人操作、真Google及本功能草稿返回尚未完成。Issue15、Issue18不關閉；本次只保存本機整合提交，不push或合併master。
+
+### 本聊天室後續人工驗收
+
+使用者已依3f55492逐項完成本次18案例並回報通過，含12一般及6受控異常；[逐案紀錄及限制](manual-acceptance.md)。此更新取代前述本輪人工完全未執行的歷史狀態；不將18案例擴張為全部規格矩陣、草稿返回、Google改名或圖審完成。原自動結果不重複計數，未修改產品程式，文件更新無需重跑全套。

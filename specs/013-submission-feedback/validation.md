@@ -26,3 +26,5 @@ python -m pytest tests -q -p no:cacheprovider --tb=short
 ## 2026-11-28 #15 整合工作樹重新驗證
 
 使用者授權在codex/013-site-branding融入本PR f300a0b。保留同學原送答／pending／A1程式，另接品牌底板及相容樣式。完整Python628通過、98子測試通過、1Windows POSIX skip；Node95通過。隔離Chrome13頁四寬度52組、2鍵盤及2本題送答提示案例通過，詳見[整合驗證](../013-site-branding/validation.md)。這些為本次實際重跑，不將前述同學工作樹結果當成本分支證據。教師兩組真人、受控未知結果真人及更新後時序圖複核仍待完成，T017–T019不代勾。
+
+後續同日，使用者完成本次整合18項人工案例，涵蓋真教師登入、兩組學生、欄位驗空、每題提示、原樣重試、受控回覆遺失／限流／503／A1／401／409及跨活動晚回，逐項回報通過。詳見[人工驗收紀錄](../013-site-branding/manual-acceptance.md)，區分真請求、合成回應與尚未重驗矩陣。本次未人工覆蓋全部pending交接／複製、同scope新pending競態等情境，不能只憑18/18勾完整交付；A1圖複核及Converge仍未完成。
