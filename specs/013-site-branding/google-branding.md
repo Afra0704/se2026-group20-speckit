@@ -57,8 +57,8 @@ name_saved: true
 branding_published: not_executed_testing_unchanged
 observations:
   login: target_name_observed_before_google_account_entry
-  sheets: not_checked_this_round
-  picker: not_checked_this_round
+  sheets: target_name_and_cancel_return_user_reported_pass_N09
+  picker: target_name_account_mismatch_and_cancel_return_user_reported_pass_N10
 unchanged_configuration:
   clients: not_modified
   callbacks_and_origins: not_modified
@@ -75,3 +75,5 @@ Console Branding 原名稱為 Guided Notes，只改名稱，儲存後看到成�
 另以獨立瀏覽器工作階段從正式老師登入頁按 Google 登入；Google 輸入帳號頁實際顯示「繼續使用『超級有料的搶答系統』」。未輸入帳號或密碼、未完成授權、未改動既有教師 session；取證後關閉暫存分頁。這只能證明登入 flow 外部名稱，不能代替 Sheets／Picker 畫面、取消、錯帳號及返回驗收。
 
 目前未遇到要求新公開網域／隱私頁或禁止編輯的情況，無須擴充範圍。若後續名稱異常，先對照 P1 與以上狀態；復原目標為原名稱 Guided Notes，只還原名稱，不刪 token、DB 或重建 client。實際復原與失敗注入未執行，不標通過。T026 三 flow 完整外部驗收及相關人工仍未完成，Issue #15 不結案。
+
+後續真人更新：使用者完成本輪 N09／N10，明確回報 Sheets／Picker 兩項通過，外部名稱與取消／錯帳號／返回依各案記錄更新；先前 `not_checked_this_round` 已被取代。Google 登入名稱由 Codex 實見，其成功／取消基本行為另有前輪人工證據，但不冒稱本輪重新逐項驗證。Cloud 實際復原、失敗注入及驗證／發布狀態仍沿前述限制；不為測試改發布或撤銷授權。

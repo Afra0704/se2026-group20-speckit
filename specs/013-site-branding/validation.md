@@ -130,3 +130,9 @@ master已同步至788772a（含PR26交付）；本輪使用者接受未知鎖定
 真 Cloud 專案 P1 名稱已只改為「超級有料的搶答系統」，儲存後重載核對；Audience 仍外部／測試，未改 client／scope／發布／測試使用者。獨立瀏覽器從老師登入入口到 Google 輸入帳號頁，已實見新名稱，沒有輸入帳密或授權。Sheets／Picker 外部名稱、取消／錯帳號及返回仍待驗收；見 google-branding.md，不把名稱保存當三 flow 全部完成。
 
 requirements checklist 16／16 狀態不變；未改 reviewer checklist。after_implement 檢查無 .specify/extensions.yml，無後置 hook 可執行。T017 新草稿圖同學複核、T023／T029 剩餘真人、T026／T027 真 Google、T030 最終互審與交付仍保留未完成；不 push、開 PR、合併 master 或關 Issue #15。
+
+## 整合新版10案人工完成
+
+使用者於 `ca33c48` 依本聊天室逐項執行追加10案，全部回報通過；詳 manual-acceptance.md 的 N01–N10。涵蓋 F5／home／隱藏草稿、pending 分離、兩堂及重入／關課、兩組逐次送答、單版本移除、文字／公式預覽及 Sheets／Picker 名稱、取消、錯帳號與返回。雲端選檔初因同 CMD 缺 API key 未通過；安全診斷定位後由使用者補入並重啟，後續兩個 Google 案例另明確回報通過。沒有保存金鑰或改產品憑證規則。
+
+本段更新「剩餘10案真人尚未執行」的歷史狀態，不擴張為全部規格矩陣完成；實際 BFCache 命中、新草稿圖獨立複核與最後交付仍需分開處理。這次只補文件，本輪無新產品程式修改，不重跑已通過全套。未 push 或關 Issue。
