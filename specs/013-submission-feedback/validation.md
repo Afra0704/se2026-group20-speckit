@@ -32,3 +32,7 @@ python -m pytest tests -q -p no:cacheprovider --tb=short
 ### 最後交付檢核（2026-11-28）
 
 已完成本次Analyze及Converge核對，詳見[交付檢核與補測指南](delivery-check.md)。12/12 FR／SC有任務及程式／測試對應，無新增規格衝突或功能程式阻斷缺陷；重跑Python7與Node36通過，PlantUML三圖語法及既有PNG簽章正常。Converge結果tasks_appended，追加T020未決操作真人三項及T021 A1圖複核，T017–T019保持未完成。補齊自動檢查不等同已交付；未修改產品、DB或Google設定，也未操作遠端PR／Issue。
+
+### 最後證據補齊
+
+同日使用者逐項回報S1–S3通過，再回報同學已審核，詳見delivery-check.md最後段及整合manual-acceptance.md。pending的F5、複製、取消／確認重新加入已取得人工證據；原草稿F5消失如實保留，屬#15範圍。更新圖審不代填姓名或GitHub review。最後Converge無剩餘缺口、未追加新任務，隨後交付整理勾選T017–T021；全21項Issue18任務完成。18原案例＋3補測均為使用者回報通過，不將受控回應當真服務故障，不推定所有額外測試矩陣皆人工執行。產品未改，沿用原完整及相關測試結果，遠端PR／Issue仍未操作。
