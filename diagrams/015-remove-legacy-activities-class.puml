@@ -1,0 +1,33 @@
+@startuml
+title 015 正式操作關聯與舊資料留存
+class "課程" as Course
+class "課堂" as Room
+class "課堂活動關聯" as Link
+class "活動記錄" as Activity
+class "回填情境" as Context {
+  原教師／課堂／活動
+  固定講義版本
+}
+class "預覽／報告／恢復" as Writeback
+class "共享身分／講義／來源保護" as Shared
+class "舊獨立記錄" as Legacy {
+  活動／答案／資格
+  未完成作業／來源鎖
+}
+Course "1" -- "0..*" Room
+Room "1" -- "0..*" Link
+Link "1" -- "1" Activity : 正式關聯
+Context --> Activity : 驗正式關聯及教師
+Context --> Writeback : 原情境續接
+Writeback --> Shared : 保留原授權及來源保護
+Activity --> Shared
+Legacy ..> Shared : 可共享來源，原值保留
+note bottom of Legacy
+無正式產品操作入口，不自動轉資格或恢復
+不刪資料，不以舊紀錄存在阻止整站啟動
+與正式寫入來源衝突時沿既有保護拒絕
+end note
+note bottom of Context
+概念責任，沿既有資料結構，不新增資料表
+end note
+@enduml

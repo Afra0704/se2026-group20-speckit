@@ -1,0 +1,35 @@
+@startuml
+title 015 活動結果回填、舊入口退場與資料保留
+actor 老師 as Teacher
+participant "正式介面" as UI
+participant "正式活動／權限" as Activity
+participant "回填服務" as Notes
+database "既有資料（含舊記錄）" as Data
+participant "Google Sheets" as Sheets
+Teacher -> UI : 登入並查看指定活動結果
+UI -> Activity : 原課堂／活動識別與身分
+Activity -> Data : 核對正式關聯與教師歸屬
+Activity --> UI : 原活動／固定講義版本
+Teacher -> UI : 從該活動按回填
+UI -> Notes : POST 預覽（原 activity_id／CSRF）
+Notes -> Data : 重驗原情境及來源保護
+alt 無權限／舊獨立ID／來源受保護
+  Notes --> UI : 沿既有安全錯誤，不刪舊鎖或改作業
+else 可操作正式活動
+  Notes -> Sheets : 沿原授權建立預覽
+  Notes --> UI : 預覽及必要覆寫確認
+  Teacher -> UI : 確認回填
+  UI -> Notes : 原預覽／確認
+  Notes -> Sheets : 寫入並回讀
+  Notes --> UI : 報告／必要恢復，返回原活動
+end
+group 舊入口與舊資料
+  Teacher -> UI : 舊帳密／獨立活動／無情境回填首頁
+  UI --> Teacher : 一般拒絕或無情境GET回我的課程，不執行舊操作
+  note over UI,Data
+  舊資料全部保留，不提供清理工具
+  啟動結算恢復先限定正式活動再LIMIT
+  不自動恢復舊作業，不改舊紀錄或來源鎖
+  end note
+end
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+title 015 唯一正式介面與活動情境回填（資料保留）
+skinparam componentStyle rectangle
+actor 老師 as Teacher
+actor 學生 as Student
+component "Google 教師登入／角色首頁" as Entry
+component "課程／講義／課堂工作區" as Workspace
+component "學生課堂與本頁資格" as Access
+component "正式活動／送答／結果／CSV" as Activity
+component "原活動回填\n預覽／確認／報告／恢復" as Notes
+component "已退場介面\n舊帳密／獨立活動／無情境回填首頁" as Retired #EEEEEE
+database "既有資料全部保留\n正式與舊活動／授權／回填作業／鎖" as Data
+cloud "Google Sheets" as Sheets
+Teacher --> Entry
+Entry --> Workspace
+Student --> Access
+Workspace --> Activity
+Access --> Activity : 原堂原組驗權
+Activity --> Notes : 從指定活動結果進入
+Activity --> Data : 僅正式關聯可操作
+Notes --> Data : 保留來源保護及原活動情境
+Notes --> Sheets : 既有授權／覆寫／回讀
+note right of Retired
+不註冊舊成功操作，不提供模式開關
+不移除正式預覽／報告／恢復共用服務
+end note
+note bottom of Data
+不清理、不刪庫、不改舊作業或鎖
+啟動恢復只處理正式課堂活動
+end note
+@enduml

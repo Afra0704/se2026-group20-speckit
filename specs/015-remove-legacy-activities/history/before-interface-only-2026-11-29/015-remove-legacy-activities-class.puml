@@ -1,0 +1,48 @@
+@startuml
+title 015 資料分類與清理邊界（概念圖）
+class "正式課程" as Course
+class "正式課堂" as Room
+class "活動記錄" as Activity {
+  活動識別
+  固定講義版本
+  階段
+}
+class "課堂活動關聯" as Link {
+  課堂識別
+  活動識別
+}
+class "活動專屬資料" as Owned {
+  題目／快照
+  作答／結算
+  舊學生資格
+}
+class "共享保留資料" as Shared {
+  教師與授權
+  講義與來源
+  正式歷史／回填恢復
+}
+class "清理範圍與結果" as Scope {
+  指定資料來源
+  候選／保留／阻擋數量
+  備份與恢復依據
+  完成或失敗
+}
+Course "1" -- "0..*" Room
+Room "1" -- "0..*" Link
+Link "0..1" -- "1" Activity : 正式活動必須存在
+Activity "1" -- "0..*" Owned
+Activity --> Shared : 可共享，不連帶全刪
+Scope --> Activity : 分類舊獨立候選
+Scope --> Owned : 僅安全的專屬依賴
+Scope ..> Shared : 驗證保留不變
+note bottom of Activity
+有課堂關聯：保留全部正式歷史
+無課堂關聯：舊獨立候選，須核對依賴
+不能虛構 activities.classroom_id 欄位
+end note
+note bottom of Scope
+跨正式共享鏈、歸屬不明或不明結構：停止
+停服務後舊專屬未知回填與鎖可丟棄
+概念責任，不表示已建立新表或類別
+end note
+@enduml
