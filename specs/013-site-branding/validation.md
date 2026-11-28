@@ -108,3 +108,5 @@ master已同步至788772a（含PR26交付）；本輪使用者接受未知鎖定
 014獨立版完整Python621＋98子測試、Node104通過，1Windows POSIX skip；受控Chrome7組真模板／真受理與F5／新改答檢查通過。詳細命令、三圖及證據見specs/014-submission-confirmation/。#15普通草稿保存／home返回、Google品牌、其餘原任務未代勾。014人工仍待使用者操作。
 
 品牌整合版另跑tests/integration/test_site_branding.py 7 passed（1.27秒）、完整Node104 passed（480.32毫秒），再以本分支來源啟動014隔離服務並重跑Chrome7組檢查通過；evidence/pending-390.png已更新為整合品牌頁。這是整合版的相關回歸，不冒認再次跑完整628 Python，也不把受控Chrome當真人。#15修改保留，無DB／Google設定變更。
+
+後續使用者在875d0c9逐一完成014人工6案例並回報通過，包含429／503／A1三種子情境，詳specs/014-submission-confirmation/manual-acceptance.md。014人工不再待執行；#15的一般未送草稿返回與Google品牌仍未完成，原任務不代勾。本次只保存文件，不push或合併master。

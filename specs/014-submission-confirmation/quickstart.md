@@ -2,7 +2,7 @@
 
 本輪來源codex/014-submission-confirmation；其功能整合進013-site-branding後，沿原ignored `D:/os_final/tmp/start-qa-013-branding.cmd`啟動即可，需先在原5000 CMD按Ctrl+C再重啟。該啟動器保留原013隔離DB／cookie與原Google設定，不會改日常DB。未整合前不要把舊013啟動器當014證據。
 
-## 真人驗收（尚未執行）
+## 真人驗收（2026-11-28整合版已完成，詳manual-acceptance.md）
 
 1. 老師建新活動並開始，學生填單題／題組A，提交後用既有一次性fetch包裝模擬真201回覆遺失。
 2. 未知期間應顯示原A且唯讀，另一題仍可填。按鈕為確認送答結果，說明核對或補送原答案。
