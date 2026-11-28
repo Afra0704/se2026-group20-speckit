@@ -2,6 +2,7 @@ import csv
 from io import StringIO
 import json
 from uuid import uuid4
+import pytest
 
 from catalog_support import seed_published
 from conftest import post
@@ -80,3 +81,45 @@ def test_export_pins_effective_answers_and_original_empty_items(
     assert new_room.status_code == 201 and new_room.json['code'] == room['code']
     assert classroom_teacher.get(path).data == response.data
     assert classroom_teacher.get(f'/activities/{other["activity_id"]}/results.csv').data != response.data
+
+
+@pytest.mark.parametrize('layout,expected_items', [('single', 1), ('moved', 3)])
+def test_csv_reads_pinned_import_for_other_layouts(classroom_app, classroom_teacher, layout, expected_items):
+    from test_import_routes import MutableSheets, URL
+
+    gateway = MutableSheets()
+    gateway.sheet = gateway.layouts[layout]
+    classroom_app.config.update(NOTES_GATEWAY=gateway, LIST_COURSE_CATALOGS=None,
+                               GET_COURSE_CATALOG=None, GET_CATALOG=None)
+    course = post(classroom_teacher, '/teacher/courses', title='CSV版型回歸').json
+    preview = post(classroom_teacher, '/teacher/notes/import-previews', spreadsheet_url=URL,
+                   sheet_id=7, course_id=course['course_id'])
+    assert preview.status_code == 201, preview.text
+    saved = post(classroom_teacher,
+                 f"/teacher/notes/import-previews/{preview.json['preview_id']}/confirm", confirm=True)
+    assert saved.status_code == 200, saved.text
+    catalog = saved.json
+    room = post(classroom_teacher, f"/teacher/courses/{course['course_id']}/classrooms", title=layout).json
+    root = f"/teacher/classrooms/{room['classroom_id']}/activities"
+    created = post(classroom_teacher, root, import_id=catalog['import_id'], import_version=1, title=layout)
+    assert created.status_code == 201, created.text
+    aid = created.json['activity_id']
+    student = classroom_app.test_client()
+    assert post(student, '/classroom-memberships', code=room['code'], group_name='1').status_code == 201
+    assert post(classroom_teacher, f'{root}/{aid}/start').status_code == 200
+    literal = '  中文,"保留"\n第二行  '
+    for question in catalog['questions']:
+        assert submit_question(student, aid, question, answer=literal).status_code == 201
+    assert post(classroom_teacher, f'{root}/{aid}/finish').status_code == 200
+    path = f'/activities/{aid}/results.csv'
+    response = classroom_teacher.get(path)
+    assert response.status_code == 200, response.text
+    rows = list(csv.DictReader(StringIO(response.data.decode('utf-8-sig'), newline='')))
+    assert len(rows) == expected_items
+    assert all(len(row) == 14 and row['答案'] == literal and row['組別'] == '第 1 組'
+               and row['搶答順位'] == '1' and row['是否勝組'] == '是' for row in rows)
+    assert [row['小題識別'] for row in rows] == [item['item_id'] for q in catalog['questions'] for item in q['items']]
+    calls = list(gateway.calls)
+    gateway.sheet = gateway.layouts['mixed']
+    assert classroom_teacher.get(path).data == response.data
+    assert gateway.calls == calls  # CSV neither rereads nor writes the changed source.

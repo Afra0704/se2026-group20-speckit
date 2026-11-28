@@ -1,5 +1,9 @@
 # se2026-group20-speckit
 
+## Issue #27：教師下載單場CSV
+
+最新master5992e8d與原PR28已整合；教師可從選定目前／歷史結果下載14欄CSV，只含各組最終有效答案與原順位／勝組，空題保留小題列。未知送答、草稿、品牌及原回填入口保持。637 Python＋98子測試、117 Node及真人8／8通過，1 Windows POSIX略過；Excel2019 MSO 64位版本16.0.20625.20102已實測中文、多行及公式安全。額外single／移位講義為自動回歸，不冒認第二份真人。見[交付檢核](specs/014-csv-results-export/delivery-review.md)與[人工紀錄](specs/014-csv-results-export/manual-acceptance.md)，啟動用 `call D:\os_final\tmp\start-qa-pr28-csv.cmd`。PR／Issue最終狀態以GitHub為準。
+
 ## Issue #15：品牌、導覽及草稿（整合分支驗證中）
 
 `codex/013-site-branding` 已整合 #18、014 送答確認及一般未送草稿保存。品牌統一為「超級有料的搶答系統」；普通回首頁再返回與 F5 可在驗權後恢復原活動草稿，未知送答仍唯讀確認，不搬移 pending 或放寬分頁資格。Google 專案名稱已保存，真登入頁已觀察到新名稱；使用者另完成本輪10個人工案例，包含 Sheets／Picker 外部名稱、草稿與另一對話修改，詳 [人工紀錄](specs/013-site-branding/manual-acceptance.md)。使用者已回報同學覆核新增草稿圖；最終自動回歸與合併前核對見 [交付檢核](specs/013-site-branding/delivery-review.md)，Issue／PR狀態以GitHub為準。

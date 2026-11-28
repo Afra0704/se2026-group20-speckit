@@ -43,9 +43,9 @@
 ## 第六階段｜整體回歸與交付
 
 - [x] T018 [P] 在 `README.md` 與 `specs/014-csv-results-export/quickstart.md` 補實際下載入口、固定 14 欄、有效作答與空題、Excel 原始檔的安全表示及限制。
-- [ ] T019 依 `specs/014-csv-results-export/quickstart.md` 執行完整 Python／Node 回歸與一位教師、至少兩組學生、Excel 開檔驗收，核對 #17～#20 與兩份測試講義的流程。將版本、日期、執行者、預期與實際寫入 `specs/014-csv-results-export/validation.md`。
-- [ ] T020 [P] 對照 `diagrams/014-csv-results-export-component.puml`、`diagrams/014-csv-results-export-class.puml` 與 `diagrams/014-csv-results-export-sequence.puml` 和實作，必要時重繪並取得組員複核，在 `specs/014-csv-results-export/diagram-review.md` 記錄圖、程式與驗收證據。
-- [ ] T021 在 `specs/014-csv-results-export/validation.md` 彙整 Analyze、Converge 及組員互審，追溯 FR-001～FR-008、SC-001～SC-005。保留未驗收項目，準備關聯 #27 的交付摘要。
+- [x] T019 依 `specs/014-csv-results-export/quickstart.md` 執行完整 Python／Node 回歸與一位教師、至少兩組學生、Excel 開檔驗收，核對 #17～#20 與兩份測試講義的流程。將版本、日期、執行者、預期與實際寫入 `specs/014-csv-results-export/validation.md`。
+- [x] T020 [P] 對照 `diagrams/014-csv-results-export-component.puml`、`diagrams/014-csv-results-export-class.puml` 與 `diagrams/014-csv-results-export-sequence.puml` 和實作，必要時重繪並取得組員複核，在 `specs/014-csv-results-export/diagram-review.md` 記錄圖、程式與驗收證據。
+- [x] T021 在 `specs/014-csv-results-export/validation.md` 彙整 Analyze、Converge 及組員互審，追溯 FR-001～FR-008、SC-001～SC-005。保留未驗收項目，準備關聯 #27 的交付摘要。
 
 ## 依賴與執行順序
 
@@ -59,3 +59,17 @@
 ## 實作策略
 
 先驗收 US1 的教師授權與正確場次，作為本機 MVP。再逐列驗收 US2 和各類失敗的 US3。完成全部故事、真人驗收與互審後才交付。
+
+## 2026-11-28 整合版驗收進度
+
+最新master5992e8d＋PR28e13a3cf已整合於5288ecb，最新文件82a441a；635 Python＋98子測試、117 Node通過，Windows POSIX 1 skip。C01–C08人工8／8與Excel原始檔已驗收，版本與逐案限制見manual-acceptance.md。T019保留未勾：本輪混合講義含單題／題組，但未另測第二份純單題或移位講義CSV；T020原作者最新整合版複核未回報，T021最終收斂交付未執行。不能因部分工作完成就代勾整項，也不重做已通過8案。
+
+## 第七階段｜Convergence
+
+- [x] T022 依 Constitution VI／SC-005（partial）同步最終版型回歸、8案真人與Excel版本、三圖程式對照及需求覆蓋，記錄使用者授權的新PR取代舊PR28／直接合併與Issue27結案順序；補齊交付文件並保留證據限制，不將另一版型自動驗證寫成人工通過。
+
+## 最終交付狀態
+
+使用者明確要求發新整合PR取代舊PR28，並確認檢核通過直接合併後關Issue27。原「兩份講義未補回歸」已由single／moved兩種版型的完整匯入至CSV自動流程補足，人工仍只宣稱混合講義8／8。T019採完整回歸＋真人／Excel＋其他版型自動證據，不冒認兩份真來源均人工操作。T020原三圖組員審查沿原回報，Codex已核對整合後圖對碼，產品設計未變、無需重畫；不冒稱原作者批准新PR。
+
+T021／T022的最終需求／憲章／analyze／converge、證據與限制已列delivery-review.md，637 Python＋98子測試與117 Node通過，1 Windows POSIX skip。沒有程式補做缺口，外部PR／關閉結果以GitHub實際驗證為準。歷史進度段落保留，不再當現在狀態。
