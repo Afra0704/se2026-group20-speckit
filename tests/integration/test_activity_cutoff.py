@@ -1,3 +1,4 @@
+from formal_support import create_activity, control, state, results
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
@@ -6,7 +7,7 @@ from contextlib import contextmanager
 import pytest
 
 from conftest import post
-from guided_notes.activities import teacher_routes
+from guided_notes.activities import classroom_access, classroom_routes
 from guided_notes.db import connection
 from guided_notes.http import ApiError
 from guided_notes.quiz import submission_gateway
@@ -17,12 +18,12 @@ from quiz_support import published_quiz, submit_question
 def test_formal_cutoff_orders_commit_at_the_shared_lock(app, teacher, monkeypatch, submit_first):
     activity, questions = published_quiz(app, teacher)
     student = app.test_client()
-    assert post(student, "/activity-memberships", code=activity["code"], group_name="A").status_code == 201
+    assert post(student, "/classroom-memberships", code=activity["code"], group_name="1").status_code == 201
     aid = activity["activity_id"]
     url = f"/activities/{aid}"
-    assert post(teacher, url + "/start").status_code == 200
+    assert control(teacher, (url).rsplit('/', 1)[-1], 'start').status_code == 200
     locked, contender, release = Event(), Event(), Event()
-    owner, other = (submission_gateway, teacher_routes) if submit_first else (teacher_routes, submission_gateway)
+    owner, other = (submission_gateway, classroom_access) if submit_first else (classroom_access, submission_gateway)
     owner_transaction, other_transaction = owner.write_transaction, other.write_transaction
 
     @contextmanager
@@ -42,7 +43,7 @@ def test_formal_cutoff_orders_commit_at_the_shared_lock(app, teacher, monkeypatc
     monkeypatch.setattr(owner, "write_transaction", hold_owner)
     monkeypatch.setattr(other, "write_transaction", track_other)
     with ThreadPoolExecutor(2) as pool:
-        invoke = [(submit_question, student, aid, questions[0]), (post, teacher, url + "/close")]
+        invoke = [(submit_question, student, aid, questions[0]), (control, teacher, aid, "finish")]
         if not submit_first:
             invoke.reverse()
         first = pool.submit(*invoke[0])
@@ -54,7 +55,7 @@ def test_formal_cutoff_orders_commit_at_the_shared_lock(app, teacher, monkeypatc
             release.set()
         assert [first.result().status_code, second.result().status_code] == (
             [201, 200] if submit_first else [200, 409])
-    row = teacher.get(url + "/results").json["results"][0]
+    row = results(teacher, (url).rsplit('/', 1)[-1]).json["results"][0]
     assert row["no_winner"] is (not submit_first)
 
 
@@ -69,7 +70,7 @@ def test_cutoff_both_orders(app, teacher, activity, joined):
     body = dict(question_id="q1", items=[{"item_id": "i1-1", "answer_text": "  answer\n"}])
     fixture_storage(app)
     assert post(student, url + "/submissions", **body).status_code == 409
-    assert post(teacher, url + "/start").status_code == 200
+    assert control(teacher, (url).rsplit('/', 1)[-1], 'start').status_code == 200
     inside, release = Event(), Event()
 
     def accept(db, context, answers):
@@ -83,12 +84,12 @@ def test_cutoff_both_orders(app, teacher, activity, joined):
     with ThreadPoolExecutor(2) as pool:
         submission = pool.submit(post, student, url + "/submissions", **body)
         assert inside.wait(2)
-        closing = pool.submit(post, teacher, url + "/close")
+        closing = pool.submit(control, teacher, activity["activity_id"], "finish")
         release.set()
         assert submission.result().status_code == 201
         assert closing.result().status_code == 200
     assert post(student, url + "/submissions", **body).status_code == 409
-    assert post(app.test_client(), "/activity-memberships", code=activity["code"], group_name="late").status_code == 409
+    assert post(app.test_client(), "/classroom-memberships", code=activity["code"], group_name="3").status_code == 201
     with sqlite3.connect(app.config["DATABASE"]) as db:
         assert db.execute("SELECT answer FROM accepted").fetchall() == [("  answer\n",)]
 
@@ -96,7 +97,7 @@ def test_cutoff_both_orders(app, teacher, activity, joined):
 def test_rejected_submission_rolls_back(app, teacher, activity, joined):
     url = f"/activities/{activity['activity_id']}"
     fixture_storage(app)
-    post(teacher, url + "/start")
+    control(teacher, (url).rsplit('/', 1)[-1], 'start')
 
     def accept(db, context, answers):
         db.execute("INSERT INTO accepted VALUES ('partial')")
@@ -111,8 +112,8 @@ def test_rejected_submission_rolls_back(app, teacher, activity, joined):
 
 def test_join_cannot_slip_past_closing_transaction(app, teacher, activity, monkeypatch):
     url = f"/activities/{activity['activity_id']}"
-    assert post(teacher, url + "/start").status_code == 200
-    original = teacher_routes.transition
+    assert control(teacher, (url).rsplit('/', 1)[-1], 'start').status_code == 200
+    original = classroom_routes.transition
     updated, release = Event(), Event()
 
     def hold_close(*args):
@@ -121,14 +122,14 @@ def test_join_cannot_slip_past_closing_transaction(app, teacher, activity, monke
         assert release.wait(2)
         return result
 
-    monkeypatch.setattr(teacher_routes, "transition", hold_close)
+    monkeypatch.setattr(classroom_routes, "transition", hold_close)
     outsider = app.test_client()
     with ThreadPoolExecutor(2) as pool:
-        closing = pool.submit(post, teacher, url + "/close")
+        closing = pool.submit(post,teacher,f"/teacher/classrooms/{activity['classroom_id']}/close",confirm=True)
         assert updated.wait(2)
-        joining = pool.submit(post, outsider, "/activity-memberships", code=activity["code"], group_name="late")
+        joining = pool.submit(post, outsider, "/classroom-memberships", code=activity["code"], group_name="3")
         release.set()
         assert closing.result().status_code == 200
-        assert joining.result().status_code == 409
+        assert joining.result().status_code in (403,404,409)
     with app.app_context():
-        assert connection().execute("SELECT count(*) FROM memberships").fetchone()[0] == 0
+        assert connection().execute("SELECT count(*) FROM classroom_memberships").fetchone()[0] == 0

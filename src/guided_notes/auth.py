@@ -32,36 +32,25 @@ def check_csrf():
         raise ApiError(403, "INVALID_CSRF")
 
 
-def issue_grant(db, *, teacher_id=None, membership_id=None, read_only=False):
-    grant = secrets.token_urlsafe(32)
-    db.execute(
-        "INSERT INTO grants VALUES (?, ?, ?, ?, ?)",
-        (digest(grant), teacher_id, membership_id, int(time.time()) + current_app.config["AUTH_SECONDS"], read_only),
-    )
-    return grant
+def issue_grant(db, *, teacher_id):
+    token=secrets.token_urlsafe(32)
+    db.execute("INSERT INTO grants VALUES (?, ?, NULL, ?, 0)",
+               (digest(token),teacher_id,int(time.time())+current_app.config['AUTH_SECONDS']))
+    return token
 
 
-def grant(db, role=None):
-    role = role or request.headers.get("X-Activity-Role")
-    if role not in (None, "teacher", "student"):
-        raise ApiError(400, "INVALID_REQUEST")
-    if role is None:
-        token = session.get("student_grant") or session.get("teacher_grant")
-    else:
-        token = session.get(f"{role}_grant")
-    token = token or session.get("grant")
+def grant(db, role="teacher"):
+    # Student access belongs to classroom_tabs/classroom_membership exclusively.
+    if role != "teacher":
+        raise ApiError(403,"FORBIDDEN")
+    token=session.get("teacher_grant")
     if not token:
-        if role and (session.get("teacher_grant") or session.get("student_grant")):
-            raise ApiError(403, "FORBIDDEN")
-        raise ApiError(401, "AUTH_REQUIRED")
-    row = db.execute(
-        "SELECT * FROM grants WHERE token = ? AND expires > ?", (digest(token), int(time.time()))
-    ).fetchone()
+        raise ApiError(401,"AUTH_REQUIRED")
+    row=db.execute("SELECT * FROM grants WHERE token=? AND expires>?",(digest(token),int(time.time()))).fetchone()
     if row is None:
-        raise ApiError(401, "AUTH_REQUIRED")
-    if (role == "teacher" and row["teacher_id"] is None
-            or role == "student" and row["membership_id"] is None):
-        raise ApiError(403, "FORBIDDEN")
+        raise ApiError(401,"AUTH_REQUIRED")
+    if row['teacher_id'] is None:
+        raise ApiError(403,"FORBIDDEN")
     return row
 
 

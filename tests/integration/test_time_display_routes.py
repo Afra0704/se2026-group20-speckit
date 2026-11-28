@@ -81,7 +81,8 @@ def test_notes_html_uses_events_but_keeps_json_original(app,teacher,writable,mon
     aid,catalog,snapshot=ended_activity(app,teacher)
     preview=create(teacher,aid).json
     json_before=copy.deepcopy(preview)
-    for path in ('/teacher/notes','/teacher/notes/export-previews',preview['preview_url']):
+    assert teacher.get('/teacher/notes/export-previews').status_code==303
+    for path in ('/teacher/notes',preview['preview_url']):
         page=teacher.get(path)
         assert page.status_code==200
         assert '2026-11-27 11:04' in page.text and 'UTC+08:00' in page.text

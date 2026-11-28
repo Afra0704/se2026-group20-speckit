@@ -8,8 +8,8 @@ def test_notes_requires_teacher_and_csrf(app, teacher, joined):
     assert anonymous.get("/teacher/notes").status_code == 401
     browser = anonymous.get("/teacher/notes", headers={"Accept": "text/html"})
     assert browser.status_code == 401
-    assert "教師活動管理" in browser.get_data(as_text=True)
-    assert joined[0].get("/teacher/notes").status_code == 403
+    assert "我的課程" in browser.get_data(as_text=True)
+    assert joined[0].get("/teacher/notes").status_code == 401
     response = teacher.post("/teacher/notes/import-previews", json={})
     assert response.status_code == 403
     assert response.json["error"]["code"] == "CSRF_INVALID"

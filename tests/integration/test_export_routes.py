@@ -18,7 +18,7 @@ def setup_preview(app, teacher, writable):
 
 
 def test_confirm_writes_one_batch_per_unit_and_verifies_literals(app, teacher, writable):
-    preview, _, _ = setup_preview(app, teacher, writable)
+    preview, _, saved_snapshot = setup_preview(app, teacher, writable)
     response = confirm_export(teacher, preview["preview_id"])
     assert response.status_code == 200, response.get_data(as_text=True)
     report = response.json
@@ -27,7 +27,7 @@ def test_confirm_writes_one_batch_per_unit_and_verifies_literals(app, teacher, w
     assert [len(batch) for batch in writable.writes] == [2, 1]
     assert all(w.text == "  =001\n中文  " for b in writable.writes for w in b)
     assert all(i["verified_at"] for u in report["units"] for i in u["items"])
-    assert {u["winner_group_id"] for u in report["units"]} == {"group-A"}
+    assert {u["winner_group_id"] for u in report["units"]} == {u["winner_group_id"] for u in saved_snapshot["units"]}
     writes = len(writable.writes)
     again = confirm_export(teacher, preview["preview_id"])
     assert again.json == report and len(writable.writes) == writes

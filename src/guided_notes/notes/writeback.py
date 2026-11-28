@@ -60,8 +60,15 @@ def _snapshot(teacher, preview):
 def _claim_lease(db, row, operation_id, *, root=None):
     current = db.execute("SELECT * FROM notes_source_leases WHERE spreadsheet_id=? AND sheet_id=?",
                          (row["spreadsheet_id"], row["sheet_id"])).fetchone()
-    if current is not None and current["expires_at"] > time.time():
-        raise ApiError(409, "SOURCE_BUSY")
+    if current is not None:
+        formal_owner = db.execute("""SELECT 1 FROM notes_write_operations o
+            JOIN notes_export_previews p USING(preview_id)
+            JOIN classroom_activities ca ON ca.activity_id=p.activity_id
+            WHERE o.operation_id=?""", (current['operation_id'],)).fetchone()
+        # Retired rows remain evidence, including their lease; never silently
+        # recycle an expired legacy lease into a current classroom operation.
+        if formal_owner is None or current["expires_at"] > time.time():
+            raise ApiError(409, "SOURCE_BUSY")
     blockers = db.execute("""SELECT o.operation_id,o.root_operation_id FROM notes_write_operations o
         JOIN notes_export_previews p USING(preview_id) JOIN notes_sources s USING(source_id)
         WHERE s.spreadsheet_id=? AND s.sheet_id=? AND o.blocks_source=1 AND o.operation_id!=?""",

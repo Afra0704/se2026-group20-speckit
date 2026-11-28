@@ -22,7 +22,7 @@ function ui(file) {
   vm.runInContext(fs.readFileSync(`src/guided_notes/static/${file}.js`,'utf8'),context);
   return {ids,context};
 }
-for(const file of ['classroom','activity-sync']) {
+for(const file of ['classroom']) {
   test(`${file}: safe full text, one form per question, identity and phase preservation`,()=>{
     const {ids,context}=ui(file);
     const prompts=['  中文\n<script>alert(1)</script> Ω🙂  ','長'.repeat(5000)];

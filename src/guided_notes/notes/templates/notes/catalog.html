@@ -8,12 +8,7 @@
 <p>已保存此課程的講義版本。請回<a href="{{ url_for('teacher.page') }}">教師課程管理</a>，選擇這門課的課堂與講義版本，再建立活動。</p></section>
 {% else %}
 <section class="card"><h2>開始課堂活動</h2><p>活動會固定使用此版本，更換講義版本不會改動既有活動。</p>
-  <form data-activity-form>
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <input type="hidden" name="import_id" value="{{ catalog.import_id }}">
-    <input type="hidden" name="import_version" value="{{ catalog.import_version }}">
-    <button>使用這份講義建立活動</button><p data-feedback role="status"></p>
-  </form>
+  <a href="/teacher/workspace">返回我的課程，選擇課堂建立活動</a>
 </section>
 {% endif %}
 <section class="card"><h2>題目清單</h2>

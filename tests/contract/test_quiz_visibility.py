@@ -1,3 +1,4 @@
+from formal_support import create_activity, control, state as formal_state, results
 import pytest
 
 from conftest import post
@@ -10,27 +11,27 @@ def test_results_are_scoped_and_not_published_early(app, teacher, activity, join
     app.config["GET_SETTLED_RESULTS"] = None
     a, b = joined
     url = f"/activities/{activity['activity_id']}"
-    a_id, b_id = [client.get(url + "/state").json["group_id"] for client in joined]
-    assert post(teacher, url + "/start").status_code == 200
+    a_id, b_id = [formal_state(client, (url).rsplit('/', 1)[-1]).json["activity"]["group_id"] for client in joined]
+    assert control(teacher, (url).rsplit('/', 1)[-1], 'start').status_code == 200
     app.config["GET_PROGRESS"] = lambda db, activity_id: [
-        {"group_name": "乙組", "question_id": "q1", "submitted": True, "answer": "private"}
+        {"group_name": "第 2 組", "question_id": "q1", "submitted": True, "answer": "private"}
     ]
-    assert teacher.get(url + "/results").json["results"][0]["submitted"]
-    assert a.get(url + "/results").json["results"] == []
-    assert b.get(url + "/results").json["results"] == []
+    assert results(teacher, (url).rsplit('/', 1)[-1]).json["results"][0]["submitted"]
+    assert results(a, (url).rsplit('/', 1)[-1]).json["results"] == []
+    assert results(b, (url).rsplit('/', 1)[-1]).json["results"] == []
     assert b"private" not in a.get("/").data
-    assert post(teacher, url + "/close").status_code == 200
-    assert a.get(url + "/results").json == {"status": "pending"}
+    assert control(teacher, (url).rsplit('/', 1)[-1], 'finish').status_code == 200
+    assert results(a, (url).rsplit('/', 1)[-1]).json == {"status": "pending"}
     app.config["GET_SETTLED_RESULTS"] = lambda db, activity_id: {"results": [{
-        "question_id": "q1", "winner_name": "甲組", "winner_answer": "winning",
+        "question_id": "q1", "winner_name": "第 1 組", "winner_answer": "winning",
         "groups": [
-            {"group_id": a_id, "group_name": "甲組", "answer": "winning", "rank": 1},
-            {"group_id": b_id, "group_name": "乙組", "answer": "private", "rank": 2},
+            {"group_id": a_id, "group_name": "第 1 組", "answer": "winning", "rank": 1},
+            {"group_id": b_id, "group_name": "第 2 組", "answer": "private", "rank": 2},
         ],
     }]}
-    assert "private" not in a.get(url + "/results").get_data(as_text=True)
-    assert b.get(url + "/results").json["results"][0]["own"] == {"answer": "private", "rank": 2}
-    assert len(teacher.get(url + "/results").json["results"][0]["groups"]) == 2
+    assert "private" not in results(a, (url).rsplit('/', 1)[-1]).get_data(as_text=True)
+    assert results(b, (url).rsplit('/', 1)[-1]).json["results"][0]["own"] == {"answer": "private", "rank": 2}
+    assert len(results(teacher, (url).rsplit('/', 1)[-1]).json["results"][0]["groups"]) == 2
 
 
 def test_ended_snapshot_requires_settlement_and_management(app, teacher, activity):
@@ -38,14 +39,14 @@ def test_ended_snapshot_requires_settlement_and_management(app, teacher, activit
     activity_id = activity["activity_id"]
     url = f"/activities/{activity_id}"
     with teacher:
-        teacher.get(url + "/state")
+        formal_state(teacher, (url).rsplit('/', 1)[-1])
         with pytest.raises(ApiError) as not_ended:
             get_ended_snapshot(TeacherContext(1), activity_id)
         assert (not_ended.value.status, not_ended.value.code) == (409, "ACTIVITY_NOT_ENDED")
-    post(teacher, url + "/start")
-    post(teacher, url + "/close")
+    control(teacher, (url).rsplit('/', 1)[-1], 'start')
+    control(teacher, (url).rsplit('/', 1)[-1], 'finish')
     with teacher:
-        teacher.get(url + "/state")
+        formal_state(teacher, (url).rsplit('/', 1)[-1])
         with pytest.raises(ApiError) as not_ready:
             get_ended_snapshot(TeacherContext(1), activity_id)
         assert (not_ready.value.status, not_ready.value.code) == (409, "RESULT_NOT_READY")
@@ -53,7 +54,7 @@ def test_ended_snapshot_requires_settlement_and_management(app, teacher, activit
         "snapshot": {"activity_id": key, "result_version": 1, "ended": True}
     }
     with teacher:
-        teacher.get(url + "/state")
+        formal_state(teacher, (url).rsplit('/', 1)[-1])
         assert get_ended_snapshot(TeacherContext(1), activity_id)["result_version"] == 1
         with pytest.raises(ApiError) as denied:
             get_ended_snapshot(TeacherContext(2), activity_id)

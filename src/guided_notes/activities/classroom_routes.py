@@ -16,7 +16,7 @@ from . import classroom_tabs
 from .display_service import save_display
 from .classroom_membership import group_for, group_label, group_number, identity_for, join, recover
 from .course_service import get_owned_course
-from .state_routes import state_view
+from .activity_state import state_view
 from .teacher import store_activity, transition, validate_catalog
 
 rooms = Blueprint("classrooms", __name__)

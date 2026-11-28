@@ -220,7 +220,7 @@ def cancel(fid):
 
 
 def preview_context(db,pid):
-    if not current_app.config.get('CLASSROOM_MODE') or current_app.config.get('TEACHER_AUTH_MODE')!='google':return None
+    if current_app.config.get('TEACHER_AUTH_MODE') != 'google':return None
     return db.execute('SELECT flow_id FROM workspace_preview_flows WHERE preview_id=?',(pid,)).fetchone()
 
 

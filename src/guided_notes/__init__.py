@@ -20,8 +20,6 @@ def create_app(test_config=None):
     http.init_app(app)
 
     from .activities.init_teacher import init_teacher
-    from .activities.state_routes import state
-    from .activities.student_routes import student
     from .activities.teacher_routes import teacher
     from .quiz.activity_routes import quiz
     from .quiz.repository import accept, progress
@@ -32,12 +30,9 @@ def create_app(test_config=None):
     app.config.setdefault("GET_SETTLED_RESULTS", settled)
 
     app.cli.add_command(init_teacher)
-    if app.config["CLASSROOM_MODE"]:
-        from .activities.classroom_routes import rooms
+    from .activities.classroom_routes import rooms
 
-        blueprints = (teacher, rooms, quiz)
-    else:
-        blueprints = (teacher, student, state, quiz)
+    blueprints = (teacher, rooms, quiz)
     for blueprint in blueprints:
         app.register_blueprint(blueprint)
     notes = app.config.get("NOTES_BLUEPRINT")
@@ -64,7 +59,7 @@ def create_app(test_config=None):
         def identity_context():
             return {'google_session': safe_status()}
 
-    if app.config["TEACHER_AUTH_MODE"] == "google" and app.config["CLASSROOM_MODE"]:
+    if app.config['TEACHER_AUTH_MODE'] == 'google':
         from .workspace.repository import initialize as initialize_workspace
         with app.app_context():
             initialize_workspace()
@@ -73,23 +68,17 @@ def create_app(test_config=None):
 
     @app.get("/")
     def index():
-        if app.config['TEACHER_AUTH_MODE'] == 'google':
-            return render_template('identity/home.html')
-        return student_entry()
+        return render_template('identity/home.html')
 
     @app.get('/student')
     def student_entry():
-        template = "activities/student_join.html" if app.config["CLASSROOM_MODE"] else "activities/student.html"
+        template = 'activities/student_join.html'
         page = render_template(template, csrf=csrf_token(), role="student")
-        if app.config["CLASSROOM_MODE"]:
-            from .activities.classroom_tabs import set_browser_cookie
-            return set_browser_cookie(app.make_response(page))
-        return page
+        from .activities.classroom_tabs import set_browser_cookie
+        return set_browser_cookie(app.make_response(page))
 
     @app.get('/student/classrooms/<classroom_id>')
     def student_room(classroom_id):
-        if not app.config['CLASSROOM_MODE']:
-            raise http.ApiError(404, 'CLASSROOM_NOT_FOUND')
         return render_template('activities/student_room.html', classroom_id=classroom_id, csrf=csrf_token())
 
     @app.get("/csrf")
@@ -98,8 +87,6 @@ def create_app(test_config=None):
 
     @app.before_request
     def protect_writes():
-        if app.config["CLASSROOM_MODE"] and request.endpoint in {"teacher.create", "teacher.start", "teacher.close"}:
-            raise http.ApiError(404, "ACTIVITY_NOT_FOUND")
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
             check_csrf()
 

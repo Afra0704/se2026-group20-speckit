@@ -1,12 +1,6 @@
+"""Safe, fixed question projection shared by formal classroom state."""
 import json
-
-from flask import Blueprint
-
-from ..db import connection
-from .membership import activity_scope
 from .display_service import read_display
-
-state = Blueprint("state", __name__)
 
 
 def state_view(db, activity, group):
@@ -25,10 +19,3 @@ def state_view(db, activity, group):
     if group is not None:
         body.update(group_id=group["id"], group_name=group["name"])
     return body
-
-
-@state.get("/activities/<activity_id>/state")
-def view(activity_id):
-    db = connection()
-    activity, group = activity_scope(db, activity_id)
-    return state_view(db, activity, group)

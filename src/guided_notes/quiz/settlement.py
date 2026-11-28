@@ -30,6 +30,8 @@ def settled(db, activity_id):
 
 
 def publish(db, activity_id):
+    if not db.execute('SELECT 1 FROM classroom_activities WHERE activity_id=?', (activity_id,)).fetchone():
+        return
     activity = db.execute("SELECT * FROM activities WHERE id=? AND phase='CLOSED'", (activity_id,)).fetchone()
     if activity is None or status(db, activity_id) != "pending":
         return
@@ -86,6 +88,8 @@ def try_pending(activity_id):
     if current_app.config.get("GET_SETTLED_RESULTS") is not settled:
         return
     try:
+        if not connection().execute("SELECT 1 FROM classroom_activities WHERE activity_id=?", (activity_id,)).fetchone():
+            return
         if status(connection(), activity_id) == "pending":
             with write_transaction() as db:
                 publish(db, activity_id)
@@ -98,7 +102,7 @@ def recover_pending(limit=16):
     if current_app.config.get("GET_SETTLED_RESULTS") is not settled:
         return
     rows = connection().execute(
-        "SELECT activity_id FROM quiz_settlements WHERE result_version IS NULL ORDER BY rowid LIMIT ?", (limit,),
+        "SELECT s.activity_id FROM quiz_settlements s JOIN classroom_activities ca ON ca.activity_id=s.activity_id WHERE s.result_version IS NULL ORDER BY s.rowid LIMIT ?", (limit,),
     ).fetchall()
     for row in rows:
         try_pending(row["activity_id"])

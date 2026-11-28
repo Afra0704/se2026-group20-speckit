@@ -62,7 +62,7 @@ def test_teacher_can_initialize_four_character_password(classroom_app):
 
 def test_both_classroom_pages_load_shared_styles(classroom_app):
     client = classroom_app.test_client()
-    for path in ("/teacher", "/"):
+    for path in ("/teacher", "/student"):
         response = client.get(path)
         assert response.status_code == 200
         assert b"/static/classroom.css" in response.data
