@@ -30,10 +30,12 @@
 - [x] T015 [US2] 在tests/integration/test_site_branding.py補教師／notes實際渲染、原版本／return_to及CSRF／checkbox／DOM驗證，條件式模板只統一可見品牌不刪原模式。
 - [x] T016 [US2] 執行A段Python／Node回歸及正式頁真瀏覽器四寬度／鍵盤／長文字檢查，在specs/013-site-branding/validation.md記錄真實結果、保護檔案不變與限制，提交A段增量；不把A段當全站已完成。
 
-## Phase 5: US3 學生整合（B段：等待#18）
+## Phase 5: US3 學生整合（B段：#18已授權直接合流，草稿仍待圖意核對）
 
-- [ ] T017 [US3] 待#18合併後核對最新master及src/guided_notes/static/student-room.js／quiz-submission.js／templates/activities/student_room.html修改區塊，記入specs/013-site-branding/parallel-work.md，先取得新增草稿圖意核對。
+- [ ] T017 [US3] 核對最新master及#18共享檔案、記入parallel-work.md，先取得新增草稿圖意核對。2026-11-28使用者授權直接合入PR26 f300a0b，程式核對已完成；草稿新圖未回報複核，整項仍未完成。
 - [ ] T018 [US3] 在src/guided_notes/templates/activities/student_room.html與static/student-classroom.css接入新品牌、一般導航與#18共同樣式，保留原每題訊息／ARIA／資格及終態marker。
+
+  2026-11-28：新品牌、共用底板與#18提示整合已實作；普通回首頁導航等待T019–T021草稿保留後提供，不能代勾整項。
 - [ ] T019 [US3] 在tests/student-navigation-drafts.test.cjs撰寫原堂／組／版本、BFCache／非BFCache、複製、儲存失敗、pending不搬移與清除邊界測試，先驗新需求失敗。
 - [ ] T020 [US3] 依contracts/student-navigation.md在src/guided_notes/static/student-view-drafts.js實作有界草稿adapter，不存憑證、不新建提交key／自動送答。
 - [ ] T021 [US3] 在src/guided_notes/static/student-room.js接入草稿保存／復原及home導航生命週期，與#18回呼協作，不放寬#17授權／handoff或搬移pending。
@@ -59,7 +61,7 @@
 
 A段：T001→T002→T003→T004→T005→{T007–T010、T011–T015}→T006／T016。T006可因原模板未接共同底板而延後至T010，須如實記錄。
 
-B段：#18合併＋新草稿圖核對→T017→T018→T019→T020→T021→T022→T023。T028可在A段自動檢查後準備，但完整人工仍等B段及Cloud。
+B段：使用者已授權#18直接合流與品牌呈現先行（見parallel-work.md）；新增草稿圖核對→T017其餘→T019→T020→T021→T018普通導航→T022→T023。T028可在A段自動檢查後準備，但完整人工仍等B段及Cloud。
 
 Google：T024→T025→T026→T027；不可讓外部待審阻止A段文件保存，但不可宣稱整體完成。最終T028→T029→T030→T031→T032。
 

@@ -34,6 +34,10 @@ preview=post(teacher,'/teacher/notes/export-previews',activity_id=aid)
 assert preview.status_code==201,preview.text
 pid=preview.json['preview_id']
 pages={'home':'/','login':'/teacher/login?error=access_denied','join':'/student','welcome':'/teacher','courses':'/teacher/workspace','overview':f'/teacher/workspace/courses/{cid}','lectures':f'/teacher/workspace/courses/{cid}/lectures','classrooms':f'/teacher/workspace/courses/{cid}/classrooms','classroom':f'/teacher/workspace/courses/{cid}/classrooms/{room["classroom_id"]}','notes':'/teacher/notes','export':f'/teacher/notes/export-previews/{pid}','error':'/teacher/notes/operations/missing'}
+live=post(teacher,endpoint,import_id=catalog['import_id'],import_version=1,title='送答提示整合檢查').json['activity_id']
+assert post(teacher,f'{endpoint}/{live}/start').status_code==200
+pages['student']=f'/student/classrooms/{room["classroom_id"]}'
+(RUN/'student-code.json').write_text(json.dumps({'code':room['code']}),encoding='utf-8')
 (RUN/'pages.json').write_text(json.dumps(pages),encoding='utf-8')
 logging.getLogger('werkzeug').setLevel(logging.ERROR)
 print('Controlled temporary DB / fake Google / recorded Sheets; no real credentials or cloud writes.',flush=True)

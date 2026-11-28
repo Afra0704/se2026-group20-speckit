@@ -23,12 +23,19 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const {browserContextId}=await send('Target.createBrowserContext');
   const {targetId}=await send('Target.createTarget',{url:'about:blank',browserContextId});const p=await attach(targetId);
   if(authenticated){await send('Page.navigate',{url:base+'/_qa/login'},p.sid);await wait(p,`location.pathname==='/teacher/workspace'&&document.readyState==='complete'`);}
-  const names=authenticated?Object.keys(pages).filter(k=>!['home','login','join'].includes(k)):['home','login','join'];
+  const names=authenticated?Object.keys(pages).filter(k=>!['home','login','join','student'].includes(k)):['home','login','join','student'];
   for(const name of names)for(const width of [320,390,768,1366]){
    await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false},p.sid);
+   if(name==='student'&&width===320){
+    await send('Page.navigate',{url:base+'/student'},p.sid);await wait(p,`document.querySelector('#join')&&document.readyState==='complete'`);
+    const code=JSON.parse(fs.readFileSync(path.join(run,'student-code.json'),'utf8')).code;
+    await evaluate(p,`(()=>{document.querySelector('[name="code"]').value=${JSON.stringify(code)};document.querySelector('[name="group_name"]').value='2';document.querySelector('#join').requestSubmit();})()`);
+    await wait(p,`location.pathname===${JSON.stringify(pages.student)}&&document.querySelector('#questions input')`);
+   }
    if(name==='error'){await send('Network.enable',{},p.sid);await send('Network.setExtraHTTPHeaders',{headers:{Accept:'text/html'}},p.sid);}
    await send('Page.navigate',{url:base+pages[name]},p.sid);
    await wait(p,`location.pathname===${JSON.stringify(pages[name].split('?')[0])}&&document.readyState==='complete'`);
+   if(name==='student')await wait(p,`document.querySelector('#questions input')`);
    if(name==='error'){await evaluate(p,`(async()=>{const response=await fetch(location.href,{headers:{Accept:'text/html'}});if(!response.headers.get('content-type').includes('text/html'))throw Error('HTML error representation unavailable');const html=await response.text();document.open();document.write(html);document.close();return true;})()`);await wait(p,`document.readyState==='complete'`);}
    await evaluate(p,`document.fonts.ready.then(()=>true)`);await sleep(120);
    const dims=await evaluate(p,`(()=>{const d=document.documentElement;return {width:innerWidth,clientWidth:d.clientWidth,pageWidth:d.scrollWidth,title:document.title,mains:document.querySelectorAll('main').length,tables:[...document.querySelectorAll('table')].map(t=>({wrapped:!!t.closest('.table-scroll,.scroll'),width:t.scrollWidth})),hiddenErrors:[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').length}})()`);
@@ -39,12 +46,21 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    }
    assert.ok(dims.tables.every(t=>t.wrapped),name+' unwrapped table');
    let screenshot=null;
-   if((['home','login','export'].includes(name)&&width===390)||(name==='lectures'&&width===1366)){
+   if((['home','login','export','student'].includes(name)&&width===390)||(name==='lectures'&&width===1366)){
     screenshot=name+'-'+width+'.png';const image=await send('Page.captureScreenshot',{format:'png'},p.sid);fs.writeFileSync(dir+'/'+screenshot,Buffer.from(image.data,'base64'));
    }
    observations.push({page:name,...(name==='error'?{representation:'real HTML error response explicitly fetched with Accept:text/html'}:{}),...dims,...(screenshot?{screenshot}:{})});
   }
   if(!authenticated){
+   await send('Page.navigate',{url:base+pages.student},p.sid);await wait(p,`document.querySelector('#questions input')`);
+   const inline=await evaluate(p,`(()=>{const f=document.querySelector('#questions form');const inputs=[...f.querySelectorAll('input')];inputs.forEach(i=>i.value=' ');f.requestSubmit();return {invalid:inputs.every(i=>i.getAttribute('aria-invalid')==='true'),focus:document.activeElement===inputs[0],notice:inputs.every(i=>{const n=document.getElementById(i.getAttribute('aria-describedby'));return n&&!n.hidden&&getComputedStyle(n).display!=='none'&&n.textContent==='答案不可為空';}),button:f.querySelector('button').textContent,global:document.querySelector('#message').textContent};})()`);
+   assert.deepEqual(inline,{invalid:true,focus:true,notice:true,button:'提交',global:''});
+   observations.push({feedback:'blank input has visible local errors and focus; never accepted or resubmit',passed:true});
+   await evaluate(p,`(()=>{const f=document.querySelector('#questions form');f.querySelectorAll('input').forEach((i,n)=>{i.value=' 原文 '+n+' ';i.dispatchEvent(new Event('input',{bubbles:true}));});f.requestSubmit();})()`);
+   await wait(p,`document.querySelector('#questions .submission-feedback').textContent==='答案已受理'`);
+   assert.equal(await evaluate(p,`document.querySelector('#message').textContent`),'');
+   assert.equal(await evaluate(p,`document.querySelector('#questions form button').textContent`),'重新提交');
+   observations.push({feedback:'accepted response remains in its question and enables resubmit',passed:true});
    await send('Page.navigate',{url:base+'/'},p.sid);await wait(p,`location.pathname==='/'&&document.readyState==='complete'`);
    const tabTargets=[];
    for(let n=0;n<3;n++){
@@ -63,6 +79,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  }
  const result={browser:(await send('Browser.getVersion')).product,source:'controlled real Flask templates / synthetic Google and Sheets / temporary DB',observations};
  fs.writeFileSync(dir+'/layout-check.json',JSON.stringify(result,null,2));
- console.log(JSON.stringify({browser:result.browser,layout_cases:observations.filter(v=>v.page).length,keyboard_cases:2,passed:true},null,2));
+ console.log(JSON.stringify({browser:result.browser,layout_cases:observations.filter(v=>v.page).length,keyboard_cases:2,feedback_cases:observations.filter(v=>v.feedback).length,passed:true},null,2));
  }finally{socket?.close();child.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;child.kill();});

@@ -78,3 +78,21 @@ T028已建立本機ignored tmp/start-qa-013-branding.cmd，來源013 worktree、
 ### 範圍與待辦
 
 三個共享學生檔案SHA256仍等同實作前；未新增student-view-drafts.js、未改pending／重新加入或#18狀態機。已加入學生頁仍待B段統一品牌／導覽；其CSS由既有classroom相容import取得共用樣式，後續整合再清理重複載入。Cloud專案盤點、名稱改動／驗證／發布與真Google觀察尚未執行。人工A01–A13／G01–G03與全功能converge／互審保留未完成，不關Issue15、不push或合併。原有「本輪只規劃」及尚未實作文字是前一階段歷史，以此段當前進度為準。
+
+## 2026-11-28：整合 PR26／Issue18
+
+使用者授權一次融入同學已完成的#18。從本分支6562581合入PR26 f300a0b，雙方基底master a8c7b8f；唯一文字衝突是shared-requirements兩份追加紀錄，完整保留。前述「保護三檔不變」只描述A段，已被本次授權的整合取代，不再作為當前狀態。
+
+審查同學差異：後端只為已驗證題目回傳invalid_item_ids，仍用strip驗空、原字串保存；前端以題目／活動／組／operationScope及當次attempt防晚回清除新操作。未知結果保留原key與內容，A1衝突阻止新提交／重試，仍沿用#17重新加入。未發現阻止本機整合的程式問題，這不是GitHub正式approve或人工驗收。
+
+本分支額外將student_room接入共用品牌底板，保持原DOM／CSRF／page protocol與兩個腳本順序；移除未保證草稿保存的一般首頁捷徑，明確重新加入與終態返回入口保持。普通首頁返回與新草稿adapter仍待審／實作，不代勾T017–T023。Google真設定不操作。
+
+### 本機重新執行結果（非沿用同學回報）
+
+- 完整Python：628 passed、1 skipped、98 subtests passed，112.61秒，退出碼0。Windows POSIX跨時區測試仍略過。
+- 完整Node：95 passed，0 failed／skipped，退出碼0；包含欄位驗空、題組缺答、原文、未知結果、原樣重試、A1衝突、晚到201／409、新活動與#17分頁／重新加入回歸。
+- 新增正式學生HTML整合測試：新品牌、唯一main、page protocol／CSRF、必要DOM及腳本先後；已包含於上述628，不重複加總。
+- 隔離Chrome158.0.8127.37：13頁×四寬度共52組，2項鍵盤、2項正式學生送答介面檢查通過。實際走數字組號加入、正式受理端點；空白紅字可見、aria-invalid／describedby／首欄聚焦、按鈕仍為提交；成功後僅本題顯示答案已受理與重新提交，全域message不殘留受理文字。
+- [學生正式頁390px](implementation-evidence/student-390.png)及layout-check.json已更新。本套使用合成Google、recorded Sheets、臨時DB，不是真Google或真人兩組驗收。首次Chrome與sandbox內服務無法互連，未視為產品失敗；將受控服務與瀏覽器置同一執行環境後完整重跑成功。
+
+PR26的A1更新時序圖仍待同學複核；教師加兩組、受控回覆遺失的真人操作、真Google及本功能草稿返回尚未完成。Issue15、Issue18不關閉；本次只保存本機整合提交，不push或合併master。

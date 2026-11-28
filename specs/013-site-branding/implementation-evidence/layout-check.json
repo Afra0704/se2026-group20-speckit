@@ -125,6 +125,55 @@
       "hiddenErrors": 0
     },
     {
+      "page": "student",
+      "width": 320,
+      "clientWidth": 305,
+      "pageWidth": 305,
+      "title": "學生課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "student",
+      "width": 390,
+      "clientWidth": 375,
+      "pageWidth": 375,
+      "title": "學生課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0,
+      "screenshot": "student-390.png"
+    },
+    {
+      "page": "student",
+      "width": 768,
+      "clientWidth": 753,
+      "pageWidth": 753,
+      "title": "學生課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "student",
+      "width": 1366,
+      "clientWidth": 1351,
+      "pageWidth": 1351,
+      "title": "學生課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "feedback": "blank input has visible local errors and focus; never accepted or resubmit",
+      "passed": true
+    },
+    {
+      "feedback": "accepted response remains in its question and enables resubmit",
+      "passed": true
+    },
+    {
       "keyboard": "home brand / teacher / student Tab order, visible focus, Enter joins entry",
       "passed": true
     },
@@ -518,8 +567,5 @@
       "keyboard": "teacher identity disclosure opens with Enter; forms retained",
       "passed": true
     }
-  ],
-  "tested_base_commit": "f5c144a",
-  "source_snapshot_sha256": "14c0d68fc7a21a6bbbad9a9681f3e3d2cc76dd467a3488702be62b639083ba17",
-  "evidence_kind": "controlled automatic real-HTML browser evidence, not human or real OAuth acceptance"
+  ]
 }

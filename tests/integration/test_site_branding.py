@@ -110,3 +110,19 @@ def test_json_endpoints_do_not_inject_brand_markup(google_teacher):
     assert response.status_code == 200
     assert set(response.json) == {'courses'}
     assert BRAND not in response.get_data(as_text=True)
+
+
+def test_joined_student_preserves_feedback_protocol_and_script_order(classroom_app, classroom_setup):
+    _, room = classroom_setup
+    response = classroom_app.test_client().get('/student/classrooms/' + room['classroom_id'])
+    doc = branded(response)
+    main = doc.elements('main')[0]
+    assert main['data-classroom-id'] == room['classroom_id']
+    assert main['data-page-protocol'] == '1' and main['data-csrf']
+    assert {'state', 'message', 'questions', 'rejoin', 'recover', 'closed-notice',
+            'access-notice', 'room-content', 'results'} <= {a.get('id') for _, a in doc.nodes}
+    scripts = [s.get('src') for s in doc.elements('script')]
+    assert scripts == ['/static/quiz-submission.js', '/static/student-room.js']
+    # Ordinary home navigation remains gated by the draft-preservation review.
+    assert '/' not in [a.get('href') for a in doc.elements('a')]
+    assert 'Guided Notes' not in doc.text

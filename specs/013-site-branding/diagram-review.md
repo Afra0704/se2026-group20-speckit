@@ -60,3 +60,5 @@ plan靜態盤點發現未送草稿只存在input，pagehide／visibility清DOM�
 Brand→各頁對應branding.py、site/base與site.css；教師workspace保留原唯一main／data／JS順序，notes底板與表格保持原表單及回填服務。Class的BrandPolicy／PageContext／UiMessage為呈現資料，沒有DB遷移。Sequence入口維持原POST／CSRF與角色返回。Google按鈕以官方完整素材維持原外觀。
 
 未送草稿adapter／DraftCheckpoint與已加入學生頁的home導覽屬B段，未實作；Cloud品牌變更屬管理者後續操作，未執行。三圖是整體目標藍圖，不把圖中的待做元件當本輪已交付。A段未改圖意，無需為樣式收合重畫授權流程；新增草稿圖複核及最終全功能程式圖對照仍依T017／T030待辦。
+
+2026-11-28後續：使用者授權直接整合PR26 f300a0b。#18共享檔案及品牌樣式已在parallel-work.md核對，不再等待其先合入master。學生題目頁接共同品牌底板，沿用#18每題提示與#17資格／終態；沒有新增圖意差異，故不重繪。普通home導航與草稿adapter仍未交付；本功能新增草稿圖與#18 A1更新時序圖仍未收到複核回報，不能宣稱最終圖意審查完成。
