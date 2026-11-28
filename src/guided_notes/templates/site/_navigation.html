@@ -1,0 +1,10 @@
+<header class="site-nav">
+  <a class="brand" href="{{ url_for('teacher.page') if nav_mode == 'teacher' else url_for('index') }}">{{ site_brand_name }}</a>
+  {% if nav_mode == 'teacher' %}<nav aria-label="教師導覽">
+    <a href="{{ url_for('workspace.courses') if config.TEACHER_AUTH_MODE == 'google' and config.CLASSROOM_MODE else url_for('teacher.page') }}">我的課程</a>
+    {% if google_session is defined and google_session.authenticated %}
+      <span class="site-user">{{ google_session.teacher.display_name or google_session.teacher.email or '老師' }}</span>
+      <form method="post" action="{{ url_for('google_login.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary">登出</button></form>
+    {% endif %}
+  </nav>{% elif nav_mode == 'entry' %}<nav aria-label="返回"><a href="{{ url_for('index') }}">{{ site_labels.home }}</a></nav>{% endif %}
+</header>

@@ -1,0 +1,13 @@
+@startuml
+actor 學生
+component "題目表單／唯讀答案" as Form
+component "QuizSubmission：狀態與原操作" as Pending
+component "#17 原頁作用域" as Scope
+component "既有送答API／冪等受理" as Server
+學生 --> Form : 提交／確認／確認後改答
+Form --> Pending
+Pending --> Scope : 只取已確認的本頁scope
+Pending --> Form : 原文回填、鎖定／解除唯讀
+Pending --> Server : 原UUID／payload確認；新改答另建操作
+Server --> Pending : 201／拒絕／未知／衝突
+@enduml

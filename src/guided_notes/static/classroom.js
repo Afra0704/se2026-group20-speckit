@@ -299,7 +299,43 @@ async function refreshResult() {
     const title = document.createElement("h3");
     title.textContent = target.title || "活動結果";
     panel.replaceChildren(title);
-    for (const text of summary || !data.results?.length ? [summary || "沒有已公布的結果。"] :
+    if (data.submissions) {
+      for (const row of data.submissions) {
+        const section = document.createElement('section');
+        section.className = 'classroom-result-card';
+        const heading = document.createElement('h4');
+        heading.textContent = `題目 ${row.display_number ?? row.question_id}`;
+        const progress = document.createElement('p');
+        const groups = [...(row.groups || [])].sort((a, b) => a.rank - b.rank);
+        const names = [...new Set(groups.map(group => group.group_name))];
+        progress.textContent = names.length ? `已作答組別：${names.join('、')}` : '尚無組別作答';
+        section.append(heading, progress);
+        if (groups.length) {
+          const table = document.createElement('table');
+          const head = document.createElement('tr');
+          for (const label of ['送答順序', '組別', '答案']) {
+            const cell = document.createElement('th');cell.textContent = label;head.append(cell);
+          }
+          const thead = document.createElement('thead');thead.append(head);table.append(thead);
+          const body = document.createElement('tbody');
+          for (const group of groups) {
+            const line = document.createElement('tr');
+            const answer = group.items.map(item => [item.subitem_label, item.answer_text].filter(value => value != null && value !== '').join(' ')).join('、');
+            for (const value of [group.rank, group.group_name, answer]) {
+              const cell = document.createElement('td');cell.textContent = value;line.append(cell);
+            }
+            body.append(line);
+          }
+          table.append(body);
+          const scroll=document.createElement('div');
+          scroll.className='table-scroll';scroll.tabIndex=0;
+          scroll.setAttribute?.('role','region');
+          scroll.setAttribute?.('aria-label',`題目 ${row.display_number ?? row.question_id} 送答紀錄`);
+          scroll.append(table);section.append(scroll);
+        }
+        panel.append(section);
+      }
+    } else for (const text of summary || !data.results?.length ? [summary || "沒有已公布的結果。"] :
       data.results.map(row => describeResults([row]))) {
       const card = document.createElement("p");
       card.className = "classroom-result-card";

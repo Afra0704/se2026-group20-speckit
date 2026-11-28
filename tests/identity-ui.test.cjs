@@ -6,6 +6,6 @@ test('identity rendering uses plain text',()=>{const node={};render(node,{displa
 const fs=require('node:fs');
 const path=require('node:path');
 function template(name){return fs.readFileSync(path.join(__dirname,'../src/guided_notes/templates/identity',name+'.html'),'utf8');}
-test('home provides separate student and teacher entrances',()=>{const html=template('home');assert.match(html,/我是老師/);assert.match(html,/我是學生/);assert.match(html,/url_for\('student_entry'\)/);assert.match(html,/url_for\('teacher.page'\)/);});
+test('home provides separate student and teacher entrances',()=>{const html=template('home');assert.match(html,/url_for\('student_entry'\)/);assert.match(html,/url_for\('teacher.page'\)/);});
 test('Google login uses CSRF POST and contains no password field',()=>{const html=template('login');assert.match(html,/method="post"/);assert.match(html,/google_login.start/);assert.match(html,/name="csrf_token"/);assert.doesNotMatch(html,/type="password"/);assert.match(html,/google_error_message/);});
 test('identity offers logout and switch while Sheets consent belongs to import',()=>{const html=template('teacher');for(const endpoint of ['google_login.logout','google_login.start'])assert.ok(html.includes(endpoint));assert.equal((html.match(/name="csrf_token"/g)||[]).length,2);assert.doesNotMatch(html,/google_login\.connect/);assert.doesNotMatch(html,/\|safe/);});

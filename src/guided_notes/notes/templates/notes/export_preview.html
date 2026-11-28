@@ -12,17 +12,17 @@
   <p>預覽時間：{{ event_time(preview.created_at, event_kind='preview_created').text }} · {{ time_zone_notice }}</p>
   <p>待寫入 {{ preview.counts.write }} 格 · 已為相同文字 {{ preview.counts.already_matches }} 格 · 無勝組略過 {{ preview.counts.skip }} 格 · 需覆寫確認 {{ preview.counts.requires_overwrite_confirmation }} 格</p>
 </section>
-<section class="card scroll"><table>
+<section class="card scroll"><div class="table-scroll" role="region" aria-label="講義資料表" tabindex="0"><table>
   <thead><tr><th>題號／小題</th><th>勝組</th><th>答案範圍</th><th>原始內容</th><th>預定答案</th><th>預定動作</th></tr></thead>
   <tbody>{% for item in items %}{% set data = preview['items'][loop.index0] %}{% set value = item.original_user_value %}
   <tr><td>{{ data.display_number }} {{ data.subitem_label or '' }}</td>
     <td>{{ group_labels.get(data.item_id, data.winner_group_id) if data.winner_group_id is not none else '無勝組' }}</td>
     <td>{{ item.binding.answer_range|notes_a1 }}</td>
-    <td>{% if 'formulaValue' in value %}公式：{{ value.formulaValue }}{% elif 'stringValue' in value %}文字：{{ value.stringValue }}{% elif 'numberValue' in value %}數字：{{ value.numberValue }}{% elif 'boolValue' in value %}布林值：{{ value.boolValue }}{% else %}空白{% endif %}</td>
+    <td>{% if 'formulaValue' in value %}公式：{{ value.formulaValue }}{% elif 'stringValue' in value %}{{ value.stringValue }}{% elif 'numberValue' in value %}{{ value.numberValue }}{% elif 'boolValue' in value %}{{ value.boolValue }}{% else %}空白{% endif %}</td>
     <td>{{ item.proposed_text if item.proposed_text is not none else '—' }}</td>
     <td>{% if item.action == 'write' and item.original_user_value and preview.origin_operation_id %}待覆寫（沿用前次同意，原內容未變）{% else %}{{ {'write':'待寫入','already_matches':'已為相同文字（預覽觀察）','skip':'無勝組，略過','requires_overwrite_confirmation':'需要覆寫確認'}[item.action] }}{% endif %}</td></tr>
   {% endfor %}</tbody>
-</table></section>
+</table></div></section>
 {% if preview.counts.skip == preview.answer_item_count %}<p role="status">沒有勝組可回填，所有題目均略過。</p>{% endif %}
 {% if preview.status == 'ready' and not preview.context_error and preview.counts.skip != preview.answer_item_count %}
 <section class="card"><form data-writeback-confirm method="post" action="{{ url_for('notes.confirm_export_preview', preview_id=preview.preview_id) }}">

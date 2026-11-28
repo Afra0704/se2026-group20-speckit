@@ -155,7 +155,9 @@ def index():
         CASE WHEN n.name_mode='custom' THEN n.custom_title ELSE s.display_title END AS display_title
         FROM notes_catalogs c JOIN notes_imports i USING(import_id)
         JOIN notes_sources s USING(source_id) LEFT JOIN notes_catalog_names n ON n.import_id=c.import_id AND n.version=c.version
-        WHERE s.teacher_id=? AND NOT EXISTS(SELECT 1 FROM notes_lecture_removals r WHERE r.import_id=i.import_id) ORDER BY c.confirmed_at DESC""",
+        WHERE s.teacher_id=? AND NOT EXISTS(SELECT 1 FROM notes_lecture_removals r WHERE r.import_id=i.import_id)
+        AND NOT EXISTS(SELECT 1 FROM notes_version_removals r WHERE r.import_id=c.import_id AND r.version=c.version)
+        ORDER BY c.confirmed_at DESC""",
         (teacher.teacher_id,)).fetchall()
     configured = (current_app.config.get("NOTES_GATEWAY") is not None or (
         current_app.config.get("NOTES_GOOGLE_TEACHER_ID") == teacher.teacher_id
@@ -455,11 +457,12 @@ def recover_export(operation_id):
 
 
 @notes.post('/courses/<course_id>/lectures/<import_id>/remove')
-def remove_lecture(course_id,import_id):
-    from .lecture_lifecycle import remove
+@notes.post('/courses/<course_id>/lectures/<import_id>/versions/<int:version>/remove')
+def remove_lecture(course_id,import_id,version=None):
+    from .lecture_lifecycle import remove, remove_version
     data=dict(payload());data.pop('csrf_token',None)
     if set(data)!={'confirm'} or (data['confirm'] is not True if request.is_json else data['confirm']!='true'):
         raise ApiError(400,'INVALID_REQUEST')
-    result=remove(require_teacher(),course_id,import_id)
+    result=remove(require_teacher(),course_id,import_id) if version is None else remove_version(require_teacher(),course_id,import_id,version)
     if api_request():return jsonify(result)
     return redirect(url_for('workspace.lectures',course_id=course_id),code=303)

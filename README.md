@@ -1,5 +1,13 @@
 # se2026-group20-speckit
 
+## Issue #15：品牌、導覽及草稿（整合分支驗證中）
+
+`codex/013-site-branding` 已整合 #18、014 送答確認及一般未送草稿保存。品牌統一為「超級有料的搶答系統」；普通回首頁再返回與 F5 可在驗權後恢復原活動草稿，未知送答仍唯讀確認，不搬移 pending 或放寬分頁資格。Google 專案名稱已保存，真登入頁已觀察到新名稱；使用者另完成本輪10個人工案例，包含 Sheets／Picker 外部名稱、草稿與另一對話修改，詳 [人工紀錄](specs/013-site-branding/manual-acceptance.md)。使用者已回報同學覆核新增草稿圖；最終自動回歸與合併前核對見 [交付檢核](specs/013-site-branding/delivery-review.md)，Issue／PR狀態以GitHub為準。
+
+另一個對話的教師作答組別／逐次送答紀錄、單版本講義刪除及預覽文字精簡已一起整合，見 [整合紀錄](specs/013-site-branding/parallel-integration.md)。合併前重新執行完整 Python 630 通過、98 子測試通過、1 Windows POSIX 略過；完整 Node 114 項通過。受控正式頁 52 組尺寸、2 鍵盤、2 提示與兩次各 10 個草稿案例通過；實際 BFCache 命中仍未觀察。來源與限制見 [驗證紀錄](specs/013-site-branding/validation.md)。
+
+本機 CMD 先停止原 5000 服務，再執行 `call D:\os_final\tmp\start-qa-013-branding.cmd`。此 helper 指向 013 worktree、專用 QA DB／cookie，沿用既有授權，初始化必要的新軟刪表，不清空資料。不要從根目錄未提交的舊 master 啟動本整合驗收；手動環境與案例見 [操作指南](specs/013-site-branding/quickstart.md)。
+
 ## Issue #19／#20 統一開發版本
 
 人工驗收、兩份真Google Sheets副本回填／回讀、Chrome及Linux POSIX三時區驗證已完成；執行者與證據限制見[交付檢核](docs/issues-19-20-delivery-review.md)。PR #23 已由 itsusername15 核准並合併至 master（2708ebe），Issue #19／#20 已 Completed；正式審查與最終收斂見交付檢核。

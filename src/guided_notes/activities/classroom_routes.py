@@ -134,7 +134,7 @@ def create_activity(classroom_id):
     questions = validate_catalog(get_catalog(teacher, course["course_id"], import_id, version), import_id, version)
     display = get_display_content(teacher, course['course_id'], import_id, version, questions)
     from ..notes.lecture_lifecycle import require_active_import
-    require_active_import(connection(), teacher.teacher_id, import_id, course['course_id'])
+    require_active_import(connection(), teacher.teacher_id, import_id, course['course_id'], version)
     title = data.get("title", "")
     if not isinstance(title, str) or len(title) > 128:
         raise ApiError(400, "INVALID_REQUEST")

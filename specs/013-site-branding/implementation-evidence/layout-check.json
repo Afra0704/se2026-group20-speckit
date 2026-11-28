@@ -1,0 +1,607 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "source": "controlled real Flask templates / synthetic Google and Sheets / temporary DB",
+  "observations": [
+    {
+      "page": "home",
+      "width": 320,
+      "clientWidth": 320,
+      "pageWidth": 320,
+      "title": "首頁 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "clientWidth": 390,
+      "pageWidth": 390,
+      "title": "首頁 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0,
+      "screenshot": "home-390.png"
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "clientWidth": 768,
+      "pageWidth": 768,
+      "title": "首頁 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "home",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "首頁 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "login",
+      "width": 320,
+      "clientWidth": 320,
+      "pageWidth": 320,
+      "title": "老師登入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "login",
+      "width": 390,
+      "clientWidth": 390,
+      "pageWidth": 390,
+      "title": "老師登入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0,
+      "screenshot": "login-390.png"
+    },
+    {
+      "page": "login",
+      "width": 768,
+      "clientWidth": 768,
+      "pageWidth": 768,
+      "title": "老師登入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "login",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "老師登入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "join",
+      "width": 320,
+      "clientWidth": 320,
+      "pageWidth": 320,
+      "title": "加入課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "join",
+      "width": 390,
+      "clientWidth": 390,
+      "pageWidth": 390,
+      "title": "加入課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "join",
+      "width": 768,
+      "clientWidth": 768,
+      "pageWidth": 768,
+      "title": "加入課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "join",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "加入課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "student",
+      "width": 320,
+      "clientWidth": 305,
+      "pageWidth": 305,
+      "title": "學生課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "student",
+      "width": 390,
+      "clientWidth": 375,
+      "pageWidth": 375,
+      "title": "學生課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0,
+      "screenshot": "student-390.png"
+    },
+    {
+      "page": "student",
+      "width": 768,
+      "clientWidth": 753,
+      "pageWidth": 753,
+      "title": "學生課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "student",
+      "width": 1366,
+      "clientWidth": 1351,
+      "pageWidth": 1351,
+      "title": "學生課堂 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "feedback": "blank input has visible local errors and focus; never accepted or resubmit",
+      "passed": true
+    },
+    {
+      "feedback": "accepted response remains in its question and enables resubmit",
+      "passed": true
+    },
+    {
+      "keyboard": "home brand / teacher / student Tab order, visible focus, Enter joins entry",
+      "passed": true
+    },
+    {
+      "page": "welcome",
+      "width": 320,
+      "clientWidth": 320,
+      "pageWidth": 320,
+      "title": "歡迎 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "welcome",
+      "width": 390,
+      "clientWidth": 390,
+      "pageWidth": 390,
+      "title": "歡迎 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "welcome",
+      "width": 768,
+      "clientWidth": 768,
+      "pageWidth": 768,
+      "title": "歡迎 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "welcome",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "歡迎 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "courses",
+      "width": 320,
+      "clientWidth": 320,
+      "pageWidth": 320,
+      "title": "我的課程 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "courses",
+      "width": 390,
+      "clientWidth": 390,
+      "pageWidth": 390,
+      "title": "我的課程 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "courses",
+      "width": 768,
+      "clientWidth": 768,
+      "pageWidth": 768,
+      "title": "我的課程 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "courses",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "我的課程 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "overview",
+      "width": 320,
+      "clientWidth": 305,
+      "pageWidth": 305,
+      "title": "課程總覽 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "overview",
+      "width": 390,
+      "clientWidth": 390,
+      "pageWidth": 390,
+      "title": "課程總覽 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "overview",
+      "width": 768,
+      "clientWidth": 768,
+      "pageWidth": 768,
+      "title": "課程總覽 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "overview",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "課程總覽 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "lectures",
+      "width": 320,
+      "clientWidth": 305,
+      "pageWidth": 305,
+      "title": "講義管理 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "lectures",
+      "width": 390,
+      "clientWidth": 375,
+      "pageWidth": 375,
+      "title": "講義管理 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "lectures",
+      "width": 768,
+      "clientWidth": 768,
+      "pageWidth": 768,
+      "title": "講義管理 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "lectures",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "講義管理 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0,
+      "screenshot": "lectures-1366.png"
+    },
+    {
+      "page": "classrooms",
+      "width": 320,
+      "clientWidth": 305,
+      "pageWidth": 305,
+      "title": "課堂管理 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "classrooms",
+      "width": 390,
+      "clientWidth": 375,
+      "pageWidth": 375,
+      "title": "課堂管理 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "classrooms",
+      "width": 768,
+      "clientWidth": 753,
+      "pageWidth": 753,
+      "title": "課堂管理 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "classrooms",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "課堂管理 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "classroom",
+      "width": 320,
+      "clientWidth": 305,
+      "pageWidth": 305,
+      "title": "課堂活動 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 540
+        },
+        {
+          "wrapped": true,
+          "width": 540
+        }
+      ],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "classroom",
+      "width": 390,
+      "clientWidth": 375,
+      "pageWidth": 375,
+      "title": "課堂活動 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 540
+        },
+        {
+          "wrapped": true,
+          "width": 540
+        }
+      ],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "classroom",
+      "width": 768,
+      "clientWidth": 753,
+      "pageWidth": 753,
+      "title": "課堂活動 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 540
+        },
+        {
+          "wrapped": true,
+          "width": 540
+        }
+      ],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "classroom",
+      "width": 1366,
+      "clientWidth": 1351,
+      "pageWidth": 1351,
+      "title": "課堂活動 · 軟體工程與跨領域專題實務：長課程名稱 / LongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseNameLongCourseName · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 862
+        },
+        {
+          "wrapped": true,
+          "width": 862
+        }
+      ],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "notes",
+      "width": 320,
+      "clientWidth": 305,
+      "pageWidth": 305,
+      "title": "講義匯入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "notes",
+      "width": 390,
+      "clientWidth": 375,
+      "pageWidth": 375,
+      "title": "講義匯入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "notes",
+      "width": 768,
+      "clientWidth": 753,
+      "pageWidth": 753,
+      "title": "講義匯入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "notes",
+      "width": 1366,
+      "clientWidth": 1351,
+      "pageWidth": 1351,
+      "title": "講義匯入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "export",
+      "width": 320,
+      "clientWidth": 305,
+      "pageWidth": 305,
+      "title": "勝組答案回填預覽 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 560
+        }
+      ],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "export",
+      "width": 390,
+      "clientWidth": 375,
+      "pageWidth": 375,
+      "title": "勝組答案回填預覽 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 560
+        }
+      ],
+      "hiddenErrors": 0,
+      "screenshot": "export-390.png"
+    },
+    {
+      "page": "export",
+      "width": 768,
+      "clientWidth": 753,
+      "pageWidth": 753,
+      "title": "勝組答案回填預覽 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 651
+        }
+      ],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "export",
+      "width": 1366,
+      "clientWidth": 1351,
+      "pageWidth": 1351,
+      "title": "勝組答案回填預覽 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [
+        {
+          "wrapped": true,
+          "width": 998
+        }
+      ],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "error",
+      "representation": "real HTML error response explicitly fetched with Accept:text/html",
+      "width": 320,
+      "clientWidth": 320,
+      "pageWidth": 320,
+      "title": "講義匯入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "error",
+      "representation": "real HTML error response explicitly fetched with Accept:text/html",
+      "width": 390,
+      "clientWidth": 390,
+      "pageWidth": 390,
+      "title": "講義匯入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "error",
+      "representation": "real HTML error response explicitly fetched with Accept:text/html",
+      "width": 768,
+      "clientWidth": 768,
+      "pageWidth": 768,
+      "title": "講義匯入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "page": "error",
+      "representation": "real HTML error response explicitly fetched with Accept:text/html",
+      "width": 1366,
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "title": "講義匯入 · 超級有料的搶答系統",
+      "mains": 1,
+      "tables": [],
+      "hiddenErrors": 0
+    },
+    {
+      "keyboard": "teacher identity disclosure opens with Enter; forms retained",
+      "passed": true
+    }
+  ]
+}

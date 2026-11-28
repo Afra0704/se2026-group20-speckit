@@ -1,0 +1,19 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "cacheEnabled": false,
+  "bfcacheActuallyObserved": false,
+  "source": "real Flask templates / real tab APIs / temporary DB and synthetic Google/Sheets",
+  "cases": [
+    "online lifecycle",
+    "F5 unsent text",
+    "ordinary home/history back",
+    "copy isolation",
+    "two-room isolation",
+    "new navigation does not borrow old draft",
+    "storage failure blocks silent home",
+    "pending and draft coexist without moving key/body",
+    "home return keeps pending archived or continued",
+    "closed clears only its room, F5 terminal"
+  ],
+  "passed": true
+}

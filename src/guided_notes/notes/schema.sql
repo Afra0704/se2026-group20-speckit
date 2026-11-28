@@ -182,6 +182,15 @@ CREATE TABLE IF NOT EXISTS notes_lecture_removals (
 CREATE TRIGGER IF NOT EXISTS notes_removed_no_catalog
 BEFORE INSERT ON notes_catalogs WHEN EXISTS(SELECT 1 FROM notes_lecture_removals WHERE import_id=NEW.import_id)
 BEGIN SELECT RAISE(ABORT,'lecture_removed'); END;
+CREATE TABLE IF NOT EXISTS notes_version_removals (
+ import_id TEXT NOT NULL, version INTEGER NOT NULL,
+ removed_by INTEGER NOT NULL REFERENCES teachers(id), removed_at TEXT NOT NULL,
+ PRIMARY KEY(import_id,version),
+ FOREIGN KEY(import_id,version) REFERENCES notes_catalogs(import_id,version)
+);
+CREATE TRIGGER IF NOT EXISTS notes_removed_version_no_activity
+BEFORE INSERT ON activities WHEN EXISTS(SELECT 1 FROM notes_version_removals WHERE import_id=NEW.import_id AND version=NEW.import_version)
+BEGIN SELECT RAISE(ABORT,'lecture_removed'); END;
 CREATE TRIGGER IF NOT EXISTS notes_removed_no_activity
 BEFORE INSERT ON activities WHEN EXISTS(SELECT 1 FROM notes_lecture_removals WHERE import_id=NEW.import_id)
 BEGIN SELECT RAISE(ABORT,'lecture_removed'); END;

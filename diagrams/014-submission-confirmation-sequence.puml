@@ -1,0 +1,32 @@
+@startuml
+actor 學生
+participant 表單
+participant 原操作
+participant 既有API
+學生 -> 表單 : 提交A
+表單 -> 原操作 : 保存UUID與A；唯讀顯示A
+原操作 -> 既有API : UUID+A
+alt 已受理
+ 既有API --> 原操作 : 201
+ 原操作 --> 表單 : 已受理；解除唯讀
+else 未確認
+ 原操作 --> 表單 : 顯示原A；鎖定；提供確認送答結果
+ opt F5後原scope已確認延續
+  原操作 --> 表單 : 從pending還原原A；不自動送答
+ end
+ 學生 -> 表單 : 確認送答結果
+ 表單 -> 既有API : 同UUID+原A核對／補送
+ alt 201
+  既有API --> 表單 : 已受理；解除唯讀
+ else 429／5xx仍未知
+  既有API --> 表單 : 保留原A與鎖定，可再確認
+ else A1衝突
+  既有API --> 表單 : 保留鎖定，停止確認，提示核對／重新加入
+ end
+end
+opt 確認後改答
+ 學生 -> 表單 : 改B並重新提交
+ 表單 -> 既有API : 新UUID+B
+end
+note over 表單,既有API : 原權限、階段、查重、順位、晚回與重新加入邊界保持
+@enduml

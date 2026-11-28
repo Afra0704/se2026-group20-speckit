@@ -7,7 +7,7 @@ from guided_notes.db import connection
 def test_role_home_and_student_without_google(google_app):
     client=google_app.test_client()
     html=client.get('/').get_data(as_text=True)
-    assert '我是老師' in html and '我是學生' in html
+    assert '你是？' in html and '>老師</a>' in html and '>學生</a>' in html
     assert client.get('/student').status_code == 200
     assert client.get('/teacher').location == '/teacher/login'
     assert client.get('/teacher/session').json == {'authenticated':False,'teacher':None,'sheets':None}
