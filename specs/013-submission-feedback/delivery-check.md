@@ -2,6 +2,10 @@
 
 記錄日期2026-11-28（Asia/Taipei）。執行者Codex；人工回報者為本聊天室使用者，姓名未提供。核對整合版本3f55492與人工紀錄提交8f9f392；未將此份文件冒認已在PR26遠端。
 
+## PR26交付副本
+
+依使用者指示，從PR26 f300a0b建立獨立文件分支，將已完成的驗收與交付證據同步至本目錄，不合入#15的品牌程式。人工記錄置於integration-manual-acceptance.md，保留整合版本與受控工具限制。http.py、submission_gateway.py、repository.py、quiz-submission.js與student-room.js的SHA256逐檔比對與已驗收整合版相同；PR原版完整測試另記validation.md。下文「尚未同步／遠端未操作」為本機核對時點紀錄，GitHub實際狀態以PR／Issue操作結果為準。
+
 ## 結論
 
 已完成文件一致性分析、實作對照、需求追溯及重跑相關測試，未找到新增功能程式阻斷缺陷。前次Converge結果為`tasks_appended`，追加T020–T021兩項交付證據；後續使用者已完成S1–S3並回報同學已審核更新圖。最後Converge結果為`converged`，沒有新任務，T017–T021已依證據補齊。這表示本機Issue18範圍可交付，不表示已執行GitHub approve、merge或close；文件仍須同步遠端PR26。
@@ -48,7 +52,7 @@ node --test tests/quiz-submission.test.cjs tests/student-room-quiz-009.test.cjs 
 
 結果：Python7 passed（2.47秒），Node36 passed／0 failed／skip。這些是相關子集，不加到先前完整628 Python＋98子測試、95 Node數目，也沒有宣稱本次再跑全套。產品程式自3f55492後未變，故沿用既有完整回歸證據；Windows1項POSIX skip保持。
 
-人工18/18已回報通過，細節見整合功能的manual-acceptance.md。與本Issue直接相關：06–08驗空及本題提示、09兩組順位、10清舊提示、11草稿重新加入、12窄視窗／鍵盤／關課F5、13–18受控錯誤。真201延遲／遺失與未送後端的合成429／503／409／401分開記錄，不以畫面推定DB筆數。
+人工18/18已回報通過，細節見integration-manual-acceptance.md。與本Issue直接相關：06–08驗空及本題提示、09兩組順位、10清舊提示、11草稿重新加入、12窄視窗／鍵盤／關課F5、13–18受控錯誤。真201延遲／遺失與未送後端的合成429／503／409／401分開記錄，不以畫面推定DB筆數。
 
 ## 補測步驟（T020）
 
