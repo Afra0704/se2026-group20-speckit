@@ -203,7 +203,7 @@ def history_lecture(activity_id):
     room=owned_classroom(db,teacher,activity['classroom_id'])
     course=get_owned_course(teacher,room['course_id'])
     catalog=catalog_row(db,teacher.teacher_id,activity['import_id'],activity['import_version'])
-    removed=db.execute('SELECT 1 FROM notes_lecture_removals WHERE import_id=?',(activity['import_id'],)).fetchone() is not None
+    removed=db.execute('SELECT 1 FROM notes_lecture_removals WHERE import_id=? UNION ALL SELECT 1 FROM notes_version_removals WHERE import_id=? AND version=?',(activity['import_id'],activity['import_id'],activity['import_version'])).fetchone() is not None
     return page('history_lecture',course=course,section='classrooms',removed=removed,recognized=unpack_recognition(catalog['recognized']),activity=activity)
 
 

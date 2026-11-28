@@ -64,7 +64,9 @@ def list_course_catalogs(teacher_context, course_id):
         FROM notes_import_courses a JOIN notes_imports i USING(import_id)
         JOIN notes_sources s USING(source_id) JOIN notes_catalogs c USING(import_id)
         LEFT JOIN notes_catalog_names n ON n.import_id=c.import_id AND n.version=c.version
-        WHERE a.course_id=? AND s.teacher_id=? AND NOT EXISTS(SELECT 1 FROM notes_lecture_removals r WHERE r.import_id=i.import_id) ORDER BY c.confirmed_at DESC,c.version DESC""",
+        WHERE a.course_id=? AND s.teacher_id=? AND NOT EXISTS(SELECT 1 FROM notes_lecture_removals r WHERE r.import_id=i.import_id)
+        AND NOT EXISTS(SELECT 1 FROM notes_version_removals r WHERE r.import_id=c.import_id AND r.version=c.version)
+        ORDER BY c.confirmed_at DESC,c.version DESC""",
         (course_id, teacher_context.teacher_id)).fetchall()
     lectures = {}
     for row in rows:
@@ -110,5 +112,5 @@ def get_course_display_content(teacher_context, course_id, import_id, import_ver
     if import_course_id(connection(), import_id) != course_id:
         raise ApiError(404, 'CATALOG_NOT_FOUND')
     from .lecture_lifecycle import require_active_import
-    require_active_import(connection(), teacher_context.teacher_id, import_id, course_id)
+    require_active_import(connection(), teacher_context.teacher_id, import_id, course_id, import_version)
     return get_display_content(teacher_context, import_id, import_version)

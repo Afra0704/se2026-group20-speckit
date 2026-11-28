@@ -7,6 +7,26 @@ from ..auth import require_teacher
 from ..db import connection, read_view
 from ..http import ApiError
 from .settlement import settled, status, try_pending
+from .repository import activity_groups
+import json
+
+
+def teacher_submissions(db, activity_id, label):
+    """Every accepted send, including resubmissions, in per-question order."""
+    names = {row['id']: label(row['name']) for row in activity_groups(db, activity_id)}
+    results = []
+    for record in db.execute('SELECT content FROM questions WHERE activity_id=? ORDER BY position', (activity_id,)):
+        question = json.loads(record['content'])
+        entries = []
+        for rank, row in enumerate(db.execute(
+                'SELECT group_id,answers FROM quiz_submissions WHERE activity_id=? AND question_id=? ORDER BY accept_seq',
+                (activity_id, question['question_id'])), 1):
+            answers = json.loads(row['answers'])
+            entries.append({'group_name': names[row['group_id']], 'rank': rank,
+                            'items': [{'subitem_label': item['subitem_label'], 'answer_text': answers[item['item_id']]}
+                                      for item in question['items']]})
+        results.append({'question_id': question['question_id'], 'display_number': question['display_number'], 'groups': entries})
+    return results
 
 
 def results_for(activity_id):
@@ -48,13 +68,19 @@ def read_results(activity_id):
         for row in results:
             if "group_name" in row:
                 row["group_name"] = label(row["group_name"])
-        return {"status": "active", "results": results}
+        response = {"status": "active", "results": results}
+        if group is None:
+            response['submissions'] = teacher_submissions(db, activity_id, label)
+        return response
     published = snapshot(db, activity_id)
     if published is None:
         if current_app.config.get("GET_SETTLED_RESULTS") is settled and status(db, activity_id) == "unavailable":
             return {"status": "unavailable"}
         return {"status": "pending"}
-    return {"status": "settled", "results": [project(row, group, label) for row in published["results"]]}
+    response = {"status": "settled", "results": [project(row, group, label) for row in published["results"]]}
+    if group is None:
+        response['submissions'] = teacher_submissions(db, activity_id, label)
+    return response
 
 
 def snapshot(db, activity_id):

@@ -91,7 +91,7 @@ def get_catalog(teacher_context, import_id, import_version):
     if type(import_version) is not int or import_version <= 0:
         raise ApiError(400, "INVALID_REQUEST")
     from .lecture_lifecycle import require_active_import
-    require_active_import(connection(), teacher_context.teacher_id, import_id)
+    require_active_import(connection(), teacher_context.teacher_id, import_id, version=import_version)
     return validate_catalog(json.loads(catalog_row(connection(), teacher_context.teacher_id,
                                                    import_id, import_version)["dto"]))
 
@@ -138,7 +138,7 @@ def confirm_preview(teacher_context, preview_id, gateway_factory, existing_impor
         if row["status"] == "confirmed":
             if row["requested_import_id"] != existing_import_id:
                 raise ApiError(409, "PREVIEW_STALE")
-            require_active_import(db, teacher_context.teacher_id, row["confirmed_import_id"])
+            require_active_import(db, teacher_context.teacher_id, row["confirmed_import_id"], version=row["confirmed_version"])
             return validate_catalog(json.loads(repo.catalog_row(db, teacher_context.teacher_id,
                 row["confirmed_import_id"], row["confirmed_version"])["dto"]))
         if row["status"] != "ready":

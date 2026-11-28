@@ -42,9 +42,16 @@ def test_effective_order_and_immutable_results(app, teacher, replace):
     assert submit_question(a, aid, questions[0], key=key).status_code == 201
     assert submit_question(b, aid, questions[0], answer="B").status_code == 201
     assert submit_question(a, aid, questions[0], key=None if replace else key).status_code == 201
+    sends = teacher.get(url + '/results').json['submissions'][0]['groups']
+    assert [g['group_name'] for g in sends] == (['甲組', '乙組', '甲組'] if replace else ['甲組', '乙組'])
+    assert [g['rank'] for g in sends] == list(range(1, len(sends) + 1))
+    assert sends[1]['items'][0]['answer_text'] == 'B'
+    assert 'submissions' not in a.get(url + '/results').json
     assert post(teacher, url + "/close").status_code == 200
     result = teacher.get(url + "/results").json
     assert result["status"] == "settled"
+    assert result['submissions'][0]['groups'] == sends
+    assert 'submissions' not in a.get(url + '/results').json
     assert result["results"][0]["winner_name"] == ("乙組" if replace else "甲組")
     assert [g["rank"] for g in result["results"][0]["groups"]] == [1, 2]
     assert any(row["no_winner"] for row in result["results"])

@@ -39,6 +39,21 @@ test('pending result keeps selected activity but disables preview action',async(
   assert.equal(ids.results.children.find(x=>x.tag==='form').children.at(-1).disabled,true);
 });
 
+test('teacher shows submitted groups once and every send in rank order',async()=>{
+  const {ids,context,setResult}=setup();
+  const entry=(name,rank,answer)=>({group_name:name,rank,items:[{subitem_label:null,answer_text:answer}]});
+  setResult({status:'active',results:[],submissions:[{display_number:'1',groups:[
+    entry('甲組',3,'<b>重送</b>'),entry('甲組',1,'第一答'),entry('乙組',2,'第二答')]}]});
+  await vm.runInContext('selectedResult={id:"original",context:selection,currentActivity:activeId}; refreshResult()',context);
+  const section=ids.results.children.find(x=>x.tag==='section');
+  assert.equal(section.children[1].textContent,'已作答組別：甲組、乙組');
+  const scroll=section.children.find(x=>x.className==='table-scroll');
+  assert.equal(scroll.tabIndex,0);
+  const rows=scroll.children.find(x=>x.tag==='table').children[1].children;
+  assert.deepEqual(rows.map(row=>row.children.map(cell=>cell.textContent)),[
+    [1,'甲組','第一答'],[2,'乙組','第二答'],[3,'甲組','<b>重送</b>']]);
+});
+
 test('students do not receive teacher export action',async()=>{
   const {ids,context}=setup('student');
   await vm.runInContext('selectedResult={id:"original",context:selection,currentActivity:activeId}; refreshResult()',context);
