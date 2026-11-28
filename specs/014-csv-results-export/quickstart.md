@@ -32,3 +32,15 @@ node --test $nodeTests
 3. 匯出含中文、逗號、引號、換行與前後空白的答案，用 Excel 開啟原始檔並檢查欄位及安全文字表示；以解析器核對原始表示及長答案。用無副作用的公式樣式測試文字分類。
 4. 用受控案例測未登入、學生、其他教師、錯誤 ID、狀態未就緒及晚到回應，確認無附件、錯誤可辨識。以受控恢復案例驗證最終重新授權。
 5. 記錄版本、日期、執行者、情境、預期、實際結果及 Excel 版本。自動、受控及真人證據分開，未測如實記錄。
+
+## 最新master＋PR28的本機隔離啟動
+
+本次工作目錄 `D:/os_final/tmp/integrate-pr28-csv`，來源master5992e8d及PR28e13a3cf。先在舊5000服務CMD按Ctrl+C，於同CMD執行：
+
+```cmd
+call D:\os_final\tmp\start-qa-pr28-csv.cmd
+```
+
+開 http://127.0.0.1:5000/ ，原Google教師登入並以兩個獨立瀏覽器工作階段加入測試課堂。使用專用QA DB／cookie；首次只讀SQLite backup從原013隔離QA保留資料，教師需重新登入、學生需重新加入，舊DB及授權加密key不改。重啟不再複製或重建資料。CSV不需要Picker設定或新Google授權。
+
+CMD中的原Picker環境變數若需雲端匯入可沿用，不要求貼出。驗收依 manual-acceptance.md 的8案逐項記錄，準備步驟不算案例通過。此helper為本機ignored工具，不提交憑證；其他機器按上方既有環境／套件及正式Flask步驟啟動。
