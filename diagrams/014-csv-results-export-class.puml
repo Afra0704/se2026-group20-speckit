@@ -1,0 +1,13 @@
+@startuml
+class "原活動脈絡" as Activity
+class "正式結果版本" as Version
+class "題目與有序小題" as Question
+class "組別有效作答" as Answer
+class "CSV 資料列" as Row
+Activity "1" -- "*" Version
+Version "1" -- "*" Question
+Question "1" -- "0..*" Answer
+Row --> Version
+Row --> Question : 固定小題
+Row --> Answer : 可空，保留原順位與勝組
+@enduml
