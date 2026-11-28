@@ -1,23 +1,10 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ "教師課程管理" if role == "teacher" else "加入課堂" }} · Guided Notes</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='classroom.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='question-text.css') }}">
-</head>
-<body>
-  <header class="topbar">
-    <nav aria-label="主要導覽">
-      <a class="brand" href="{{ url_for('index') }}">Guided Notes</a>
-      <div class="nav-links">
-        <a href="{{ url_for('teacher.page') }}"{% if role == "teacher" %} aria-current="page"{% endif %}>教師管理</a>
-        <a href="{{ url_for('student_entry') }}"{% if role != "teacher" %} aria-current="page"{% endif %}>學生加入</a>
-      </div>
-    </nav>
-  </header>
-  <main data-role="{{ role }}" data-csrf="{{ csrf }}">
+{% extends 'site/base.html' %}
+{% block title %}{{ "教師課程管理" if role == "teacher" else "加入課堂" }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static',filename='classroom.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='question-text.css') }}">{% endblock %}
+{% block body_class %}site-page classroom-layout{% endblock %}
+{% block body %}
+{% with nav_mode='entry' %}{% include 'site/_navigation.html' %}{% endwith %}
+<main data-role="{{ role }}" data-csrf="{{ csrf }}">
     <header class="page-heading">
       <h1>{{ "教師課程管理" if role == "teacher" else "加入課堂" }}</h1>
       <p class="muted">{{ "選擇課程與課堂，在同一課堂依序開啟講義活動。" if role == "teacher" else "輸入教師提供的課堂碼與你的組別。加入一次即可跟上活動切換。" }}</p>
@@ -102,11 +89,11 @@
     </div>
     <section id="results" class="results" aria-label="活動結果"></section>
   </main>
-  <dialog id="feedback-dialog" aria-labelledby="feedback-title" aria-describedby="feedback-message">
+{% endblock %}
+{% block scripts %}<dialog id="feedback-dialog" aria-labelledby="feedback-title" aria-describedby="feedback-message">
     <h2 id="feedback-title"></h2>
     <p id="feedback-message"></p>
     <form method="dialog"><button autofocus>確定</button></form>
   </dialog>
   <script src="{{ url_for('static', filename='quiz-submission.js') }}"></script><script type="module" src="{{ url_for('static', filename='classroom.js') }}"></script>
-</body>
-</html>
+{% endblock %}

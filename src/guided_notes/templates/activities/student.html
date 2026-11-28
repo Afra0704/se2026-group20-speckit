@@ -1,13 +1,12 @@
-<!doctype html>
-<html lang="zh-Hant">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>學生加入活動</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='question-text.css') }}">
+{% extends 'site/base.html' %}
+{% block title %}學生加入活動{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static',filename='classroom.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='question-text.css') }}">{% endblock %}
+{% block body_class %}site-page classroom-layout{% endblock %}
+{% block body %}
+{% with nav_mode='entry' %}{% include 'site/_navigation.html' %}{% endwith %}
 <main data-role="student" data-csrf="{{ csrf }}">
   <h1>學生加入活動</h1>
-  <a href="{{ url_for('index') }}">身分首頁</a>
-  <a href="{{ url_for('teacher.page') }}">教師操作</a>
+  <a href="{{ url_for('index') }}">回首頁</a>
   <form id="join">
     <label>活動碼 <input name="code" required maxlength="32"></label>
     <label>組別 <input name="group_name" required maxlength="80"></label>
@@ -18,5 +17,5 @@
   <ol id="questions"></ol>
   {% include "activities/results.html" %}
 </main>
-<script src="{{ url_for('static', filename='quiz-submission.js') }}"></script><script type="module" src="{{ url_for('static', filename='activity-sync.js') }}"></script>
-</html>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='quiz-submission.js') }}"></script><script type="module" src="{{ url_for('static', filename='activity-sync.js') }}"></script>{% endblock %}

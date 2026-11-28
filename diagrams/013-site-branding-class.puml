@@ -1,0 +1,53 @@
+@startuml
+ title 013 品牌與頁面情境（概念模型，非新增DB表）
+ class "品牌規則" as Brand {
+   完整產品名稱
+   頁面用途標題規則
+   站內與外部顯示範圍
+ }
+ class "頁面導覽情境" as Page {
+   目前角色
+   原課程／固定課堂／活動
+   原返回位置
+ }
+ class "狀態訊息" as Message {
+   原業務狀態與必要警示
+   欄位／操作位置
+   復原與確認入口
+ }
+ class "既有教學資料與授權" as Existing {
+   原教師與分頁資格
+   固定講義／結果版本
+   原答案／順位／勝組
+ }
+ class "本頁草稿檢查點" as Draft {
+   原堂／組／活動／匯入版本
+   原operation_scope與home意圖
+   合法item的未送原字串
+   保存／封存／復原／清理
+ }
+ class "外部品牌變更紀錄" as External {
+   非機敏專案代稱
+   變更前後名稱
+   日期與操作者
+   草稿／驗證／發布／實際呈現
+ }
+ Brand "1" -- "*" Page : 統一呈現
+ Page "1" o-- "*" Message
+ Page "1" o-- "*" Draft : 本頁記憶體／sessionStorage
+ Draft --> Existing : 原授權與快照核對後才呈現
+ Page --> Existing : 唯讀呈現原情境／原服務驗權
+ Brand "1" -- "*" External : 名稱一致性與獨立證據
+ note bottom of Existing
+ 不改實體識別或資料歸屬
+ 不把品牌改名當作資料遷移
+ end note
+ note bottom of Draft
+ 不存憑證，不以marker當授權
+ 新scope只fork未送文字，不搬pending
+ end note
+ note bottom of External
+ 不包含client secret、token或API key
+ 由plan決定變更記錄方式，不預設新持久模型
+ end note
+@enduml

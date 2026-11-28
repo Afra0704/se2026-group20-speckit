@@ -1,0 +1,36 @@
+@startuml
+ title 013 全站品牌與簡潔導覽（規格提案，尚未實作）
+ actor 使用者
+ actor 專案管理者
+ component "共用品牌與呈現規則\n（責任提案）" as Brand
+ component "角色首頁／登入／學生加入" as Entry
+ component "教師工作區與課堂" as Teacher
+ component "學生課堂／題組／結果" as Student
+ component "本頁未送草稿保存\n（純前端，不是pending）" as Draft
+ component "講義／回填／報告／錯誤" as Notes
+ component "既有身分、分頁授權與教學服務" as Existing
+ cloud "Google登入與講義授權\n原用戶端及權限" as Google
+ component "Google Auth Platform\n品牌設定／驗證／發布" as CloudBrand
+ 使用者 --> Entry
+ 使用者 --> Teacher
+ 使用者 --> Student
+ 使用者 --> Notes
+ Brand ..> Entry : 統一顯示／導覽／狀態樣式
+ Brand ..> Teacher
+ Brand ..> Student
+ Brand ..> Notes
+ Entry --> Existing
+ Teacher --> Existing
+ Student --> Draft : 清DOM／導覽前保存
+ Draft ..> Existing : 復原前沿原服務驗權／快照核對
+ Student --> Existing
+ Notes --> Existing
+ Existing --> Google : 沿用既有驗證／授權
+ 專案管理者 --> CloudBrand : 僅規劃同意畫面名稱調整
+ CloudBrand ..> Google : 依實際驗證／發布狀態呈現
+ note bottom of Existing
+ 不修改內部識別、版本、順位、勝組或安全界線
+ 草稿不包含token，不修改pending／key／payload
+ 本輪specify只產規格、低保真與圖，不執行Cloud操作
+ end note
+@enduml

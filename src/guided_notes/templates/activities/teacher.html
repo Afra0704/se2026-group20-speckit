@@ -1,11 +1,11 @@
-<!doctype html>
-<html lang="zh-Hant">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>教師活動管理</title>
+{% extends 'site/base.html' %}
+{% block title %}教師活動管理{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static',filename='classroom.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='question-text.css') }}">{% endblock %}
+{% block body_class %}site-page classroom-layout{% endblock %}
+{% block body %}
+{% with nav_mode='entry' %}{% include 'site/_navigation.html' %}{% endwith %}
 <main data-role="teacher" data-csrf="{{ csrf }}">
   <h1>教師活動管理</h1>
-  <a href="{{ url_for('student_entry') }}">學生加入</a>
   <a href="/teacher/notes">匯入 Google Sheets 講義</a>
   <a href="/teacher/notes/export-previews">活動回填預覽</a>
 {% if config.TEACHER_AUTH_MODE == 'google' %}{% include 'identity/teacher.html' %}{% else %}
@@ -27,5 +27,5 @@
   <ol id="questions"></ol>
   {% include "activities/results.html" %}
 </main>
-<script src="{{ url_for('static', filename='quiz-submission.js') }}"></script><script type="module" src="{{ url_for('static', filename='activity-sync.js') }}"></script>
-</html>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='quiz-submission.js') }}"></script><script type="module" src="{{ url_for('static', filename='activity-sync.js') }}"></script>{% endblock %}

@@ -1,0 +1,33 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "observations": [
+    {
+      "file": "home.html",
+      "width": 390,
+      "pageWidth": 390,
+      "title": "首頁 · 超級有料的搶答系統｜低保真",
+      "screenshot": "home-mobile.png"
+    },
+    {
+      "file": "teacher-login.html",
+      "width": 390,
+      "pageWidth": 390,
+      "title": "老師登入 · 超級有料的搶答系統｜低保真",
+      "screenshot": "teacher-mobile.png"
+    },
+    {
+      "file": "workspace.html",
+      "width": 1366,
+      "pageWidth": 1366,
+      "title": "講義管理 · 超級有料的搶答系統｜低保真",
+      "screenshot": "workspace-desktop.png"
+    },
+    {
+      "file": "export-preview.html",
+      "width": 390,
+      "pageWidth": 375,
+      "title": "回填預覽 · 超級有料的搶答系統｜低保真",
+      "screenshot": "export-mobile.png"
+    }
+  ]
+}

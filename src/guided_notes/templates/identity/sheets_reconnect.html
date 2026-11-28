@@ -1,4 +1,4 @@
-<form method="post" action="{{ url_for('google_login.connect') }}">
+<form class="actions" method="post" action="{{ url_for('google_login.connect') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="return_to" value="{{ sheets_return_to }}">
   <button>重新連接 Google Sheets</button>

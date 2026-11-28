@@ -1,4 +1,4 @@
-{% extends 'workspace/base.html' %}
+{% extends 'workspace/base.html' %}{% block title %}講義管理{% endblock %}
 {% block content %}
 <h2>講義管理</h2>
 {% for category, message in get_flashed_messages(with_categories=true) %}
@@ -26,4 +26,4 @@
 {% else %}<p>尚無講義，按「＋匯入講義」加入。</p>{% endfor %}
 </div>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ url_for('static',filename='import-flow.js') }}"></script>{% endblock %}
+{% block workspace_scripts %}<script type="module" src="{{ url_for('static',filename='import-flow.js') }}"></script>{% endblock %}

@@ -14,6 +14,8 @@ def create_app(test_config=None):
         raise RuntimeError("Set GUIDED_NOTES_SECRET_KEY before starting the application.")
     if app.config['TEACHER_AUTH_MODE'] not in ('google','test_password') or (app.config['TEACHER_AUTH_MODE']=='test_password' and not app.testing):
         raise RuntimeError('Password authentication is only available in explicit TESTING fixtures.')
+    from .branding import template_context
+    app.context_processor(template_context)
     db.init_app(app)
     http.init_app(app)
 

@@ -1,0 +1,57 @@
+@startuml
+ title 013 入口、返回與外部品牌（規格提案）
+ actor 使用者 as User
+ participant "站內入口與共用呈現" as UI
+ participant "既有授權／教學服務" as Existing
+ participant "Google登入／講義授權" as Google
+ actor "專案管理者" as Admin
+ participant "Google品牌設定／驗證／發布" as CloudBrand
+ User -> UI : 打開首頁
+ UI --> User : 完整品牌、你是？、老師／學生
+ alt 老師
+ User -> UI : 進老師登入
+ UI --> User : Google登入、必要說明與錯誤、回首頁
+ User -> Existing : 明確開始原Google登入流程
+ Existing -> Google : 原身分驗證
+ Google --> Existing : 原成功／取消／失敗結果
+ Existing --> UI : 原教師或必要錯誤
+ UI --> User : 原工作區或可重試提示
+ else 學生
+ User -> UI : 課堂碼與數字組別
+ UI -> Existing : 原分頁加入及驗權
+ Existing --> UI : 原堂原組或欄位錯誤
+ UI --> User : 全文、原活動階段或原警示
+ end
+ opt 回填／錯誤／恢復
+ User -> UI : 原結果進預覽或復原
+ UI -> Existing : 原活動／版本及教師權限
+ Existing --> UI : 原勝組、時間及必要確認／警示
+ UI --> User : 統一外觀，返回原結果
+ end
+ opt 普通返回首頁
+ User -> UI : 回首頁
+ UI -> UI : 清DOM前保存本頁未送草稿與home意圖
+ UI --> User : 角色入口，不登出／revoke／清pending
+ User -> UI : 返回原課堂
+ UI -> Existing : 原資格與原堂／組／活動／版本核對
+ Existing --> UI : 原授權及快照／scope延續證據
+ alt 合法原情境
+ UI -> UI : 還原本頁草稿；新scope僅fork未送文字
+ UI --> User : 原活動與草稿，pending仍依原scope規則
+ else 已關課／無權限／情境變更
+ UI --> User : 原終態或明確錯誤，不套其他組草稿
+ end
+ end
+ opt 本輪後續管理者外部名稱調整（specify不執行）
+ Admin -> CloudBrand : 盤點原專案與變更前設定
+ Admin -> CloudBrand : 設定新應用顯示名稱
+ alt 需要驗證／發布且尚未完成
+ CloudBrand --> Admin : 草稿或待核可狀態
+ Admin -> UI : 交付紀錄保留外部待辦，不冒認完成
+ else 外部名稱實際生效
+ CloudBrand --> Google : 新品牌
+ User -> Google : 既有登入／授權實測
+ Google --> User : 實際名稱、原權限與返回
+ end
+ end
+@enduml
