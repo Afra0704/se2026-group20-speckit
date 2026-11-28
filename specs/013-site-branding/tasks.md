@@ -28,7 +28,7 @@
 - [x] T013 [US2] 核對src/guided_notes/notes/templates/notes/全部子模板與長表格區塊，保留原覆寫／恢復／授權／失敗警示與返回；只補必要呈現class／局部捲動。
 - [x] T014 [US2] 更新src/guided_notes/static/workspace.css與classroom.css的全域重複規則及動態卡片樣式；保留student-room.js、quiz-submission.js、student_room.html原檔不動，不重寫送答提示。
 - [x] T015 [US2] 在tests/integration/test_site_branding.py補教師／notes實際渲染、原版本／return_to及CSRF／checkbox／DOM驗證，條件式模板只統一可見品牌不刪原模式。
-- [ ] T016 [US2] 執行A段Python／Node回歸及正式頁真瀏覽器四寬度／鍵盤／長文字檢查，在specs/013-site-branding/validation.md記錄真實結果、保護檔案不變與限制，提交A段增量；不把A段當全站已完成。
+- [x] T016 [US2] 執行A段Python／Node回歸及正式頁真瀏覽器四寬度／鍵盤／長文字檢查，在specs/013-site-branding/validation.md記錄真實結果、保護檔案不變與限制，提交A段增量；不把A段當全站已完成。
 
 ## Phase 5: US3 學生整合（B段：等待#18）
 
@@ -49,7 +49,7 @@
 
 ## Phase 7: Cross-cutting & Delivery
 
-- [ ] T028 依specs/013-site-branding/quickstart.md在隔離DB／cookie建立完整013驗收環境，保留原日常DB及Google加密key；測試helper僅放ignored tmp。
+- [x] T028 依specs/013-site-branding/quickstart.md在隔離DB／cookie建立完整013驗收環境，保留原日常DB及Google加密key；測試helper僅放ignored tmp。
 - [ ] T029 執行tests完整Python與Node、正式四寬度／鍵盤／錯誤矩陣及教師兩組人工A01–A13／G01–G03，於specs/013-site-branding/validation.md分列受控、真人、Google及產品證據。
 - [ ] T030 對照diagrams/013-site-branding-*及程式更新specs/013-site-branding/diagram-review.md，實際審查未回報不代填，差異需同步圖與CLI PNG。
 - [ ] T031 於specs/013-site-branding/analysis.md記錄最終analyze／converge交付核對；有缺口保留並追蹤，Cloud待審或B段未完不宣稱Issue15全部完成。

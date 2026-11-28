@@ -1,6 +1,18 @@
 # 013 Quickstart — 實作後驗證指南
 
-**本輪只產計畫，以下是後續implement的執行指南，未執行項目全部待驗。** 不使用舊的PR24／#19／#20啟動器當作013驗收來源；它們指向不同worktree。原型也不等於正式網站。
+**目前A段已實作；以下完整功能／真Google／人工案例仍按各項實際狀態待驗。** 不使用舊的PR24／#19／#20啟動器當作013驗收來源；它們指向不同worktree。原型也不等於正式網站。
+
+## 目前A段本機啟動
+
+先停止自己舊的5000測試服務，在CMD執行：
+
+```cmd
+call D:\os_final\tmp\start-qa-013-branding.cmd
+```
+
+此本機helper已準備及--check通過，指向013程式與獨立QA庫／cookie，保留原DB及憑證。不在repo中提交機敏設定。開http://127.0.0.1:5000/看新首頁，教師登入後核對工作區與講義頁；已加入學生課堂頁／草稿／pending等#18之後，Google同意畫面名稱未改。尚未由使用者實際人工驗收。
+
+受控正式HTML尺寸重現方式另見[acceptance-tools/README.md](acceptance-tools/README.md)，它不是上述真Google人工環境。
 
 ## 1. 版本與環境
 

@@ -22,7 +22,7 @@
 {% for lecture in lectures %}
 <article class="card"><h3>{{ lecture.versions[0].title }}</h3>
 {% for v in lecture.versions %}<p><a href="/teacher/notes/catalogs/{{ lecture.import_id }}/versions/{{ v.import_version }}">版本 {{ v.import_version }}</a> · {{ v.question_count }} 題／{{ v.answer_item_count }} 格</p>{% endfor %}
-<button type="button" data-remove="{{ lecture.import_id }}" data-title="{{ lecture.versions[0].title }}">刪除講義</button></article>
+<button class="danger" type="button" data-remove="{{ lecture.import_id }}" data-title="{{ lecture.versions[0].title }}">刪除講義</button></article>
 {% else %}<p>尚無講義，按「＋匯入講義」加入。</p>{% endfor %}
 </div>
 {% endblock %}

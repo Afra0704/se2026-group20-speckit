@@ -53,3 +53,10 @@ plan靜態盤點發現未送草稿只存在input，pagehide／visibility清DOM�
 ### Plan新增三圖重渲染
 
 2026-11-28，在原檔追加未送草稿前端adapter、DraftCheckpoint概念及home→返回前先核對原授權／快照的分支。同頁返回取得新scope時僅fork未送文字，不搬pending；原授權仍由後端驗證。沿用本頁既有Java24／PlantUML1.2026.10 CLI，三檔重渲染退出碼0；PNG簽章、chunk CRC、IEND及壓縮資料解壓核對通過。此為plan設計一致性檢查，尚無產品實作可比對。新增草稿部分的同學複核仍待回報。
+
+
+## A段程式對照（2026-11-28）
+
+Brand→各頁對應branding.py、site/base與site.css；教師workspace保留原唯一main／data／JS順序，notes底板與表格保持原表單及回填服務。Class的BrandPolicy／PageContext／UiMessage為呈現資料，沒有DB遷移。Sequence入口維持原POST／CSRF與角色返回。Google按鈕以官方完整素材維持原外觀。
+
+未送草稿adapter／DraftCheckpoint與已加入學生頁的home導覽屬B段，未實作；Cloud品牌變更屬管理者後續操作，未執行。三圖是整體目標藍圖，不把圖中的待做元件當本輪已交付。A段未改圖意，無需為樣式收合重畫授權流程；新增草稿圖複核及最終全功能程式圖對照仍依T017／T030待辦。

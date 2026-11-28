@@ -1,5 +1,11 @@
 # se2026-group20-speckit
 
+## Issue #15 A段：共用品牌與教師介面（分支驗證中）
+
+`codex/013-site-branding`已完成共用品牌、極簡角色首頁、老師登入、學生加入頁與教師／講義／回填介面的呈現整理。原POST／CSRF、資料／版本與返回契約保留；學生已加入頁、草稿／pending整合等待#18，Google外部應用名稱與真人驗收仍待辦，不代表全站功能已結案。
+
+完整自動回歸Python625項及98子測試、Node90項通過，1項Windows POSIX測試略過；之後樣式精簡相關40項重驗及正式HTML48組尺寸／2項鍵盤檢查通過。來源、微調與證據限制見[013驗證紀錄](specs/013-site-branding/validation.md)，本機啟動見[013指南](specs/013-site-branding/quickstart.md)。
+
 ## Issue #19／#20 統一開發版本
 
 人工驗收、兩份真Google Sheets副本回填／回讀、Chrome及Linux POSIX三時區驗證已完成；執行者與證據限制見[交付檢核](docs/issues-19-20-delivery-review.md)。PR #23 已由 itsusername15 核准並合併至 master（2708ebe），Issue #19／#20 已 Completed；正式審查與最終收斂見交付檢核。
