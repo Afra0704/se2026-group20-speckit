@@ -1,0 +1,14 @@
+@startuml
+actor 教師
+component "選定活動結果" as View
+component "教師 CSV 下載" as Download
+component "教師與原活動歸屬" as Auth
+component "原版本正式結算" as Result
+component "CSV 列與安全表示" as Csv
+教師 --> View
+View --> Download : 固定活動識別
+Download --> Auth : 驗權
+Download --> Result : 原場已結算結果
+Download --> Csv : 完整組別及小題
+Csv --> 教師 : UTF-8 BOM 附件
+@enduml

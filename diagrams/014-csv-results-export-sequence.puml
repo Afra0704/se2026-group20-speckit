@@ -1,0 +1,24 @@
+@startuml
+actor 教師
+participant "結果面板" as View
+participant "下載入口" as Download
+participant "原活動與結算" as Result
+教師 -> View : 下載所選活動 CSV
+View -> Download : 固定活動識別
+Download -> Result : 驗權及確認階段
+alt 無權或未結束
+ Download --> View : 顯示原因
+else 有權且已結束
+ opt 有待恢復結算
+  Download -> Result : 原流程恢復
+ end
+ Download -> Result : 重新驗權並讀固定版本
+ alt 已結算且資料完整
+  Result --> Download : 各題、小題、有效組別
+  Download --> View : 安全列與 CSV 附件
+  View --> 教師 : 下載原活動結果
+ else 尚未結算或不可用
+  Download --> View : 顯示原因及適用的重試入口
+ end
+end
+@enduml
