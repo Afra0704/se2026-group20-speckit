@@ -39,7 +39,7 @@ globalThis.QuizSubmission = (() => {
   const attempts = new Map();
   // Match Python str.strip() for validation without changing the submitted text.
   const blank = /^[\u0009-\u000d\u001c-\u001f\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*$/u;
-  const unknown = "送答結果未確認，伺服器可能已受理。";
+  const unknown = "送答結果未確認，伺服器可能已受理。答案暫時鎖定，請確認送答結果；若先前未送達，會補送原答案。";
   const conflict = "無法核對原送答，請向老師確認，或使用「重新加入課堂」。";
 
   function rejection(error) {
@@ -65,10 +65,11 @@ globalThis.QuizSubmission = (() => {
     feedback.setAttribute?.("role", "status");
     const retry = document.createElement("button");
     retry.type = "button";
-    retry.textContent = "重試此次送答";
+    retry.textContent = "確認送答結果";
     form.append(feedback);
     form.append(retry);
     let busy = false;
+    let confirming = false;
     let hasAccepted = false;
     let message = "";
     const scopeOf = value => JSON.stringify(value.operationScope
@@ -102,11 +103,21 @@ globalThis.QuizSubmission = (() => {
       const awaiting = value && read(scopeOf(value));
       const blocked = awaiting?.conflict;
       const inactive = !value || value.live === false;
+      // Pending is the submitted snapshot, never a replacement with edited text.
+      // Only the already-authorized operation scope can restore these values.
+      for (const [id, field] of fields) {
+        const original = awaiting?.body?.items?.find(item => item.item_id === id);
+        if (original && typeof original.answer_text === "string") {
+          field.input.value = original.answer_text;
+        }
+        field.input.readOnly = busy || !!awaiting;
+      }
       retry.hidden = !awaiting;
       retry.disabled = inactive || busy || !awaiting || !!blocked;
+      retry.textContent = busy && confirming ? "確認中…" : "確認送答結果";
       submit.disabled = inactive || busy || !!(value?.operationScope && awaiting);
       submit.textContent = busy ? "送出中…" : hasAccepted ? "重新提交" : "提交";
-      const text = busy ? "送出中" : blocked ? conflict : message || (awaiting ? unknown : "");
+      const text = busy ? (confirming ? "正在確認送答結果…" : "送出中") : blocked ? conflict : message || (awaiting ? unknown : "");
       if (feedback.textContent !== text) feedback.textContent = text;
     }
 
@@ -139,6 +150,7 @@ globalThis.QuizSubmission = (() => {
         return current && scopeOf(current) === scope;
       };
       busy = true;
+      confirming = retrying;
       update();
       try {
         await send(value.activity, operation.body, operation.key);
@@ -167,6 +179,7 @@ globalThis.QuizSubmission = (() => {
       } finally {
         if (attempts.get(scope) === attempt) attempts.delete(scope);
         busy = false;
+        confirming = false;
         update();
       }
     }

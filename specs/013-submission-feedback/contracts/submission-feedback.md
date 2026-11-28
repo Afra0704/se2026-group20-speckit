@@ -1,5 +1,7 @@
 # 送答回饋介面契約
 
+> 此為PR26歷史契約。2026-11-28確認的新UI規則見[014](../../014-submission-confirmation/spec.md)：未知原文唯讀，「確認送答結果」仍使用原操作核對／補送，完成後才可改答。下文未知仍可編輯及舊按鈕字詞不再是新版執行規則；後端與作用域契約不變。
+
 ## 既有 HTTP
 
 `POST /activities/{activity_id}/submissions` 沿用 CSRF、課堂分頁憑證、`Idempotency-Key`、`question_id` 與 `items`。正式路徑成功為 201 且 `status=accepted`。重試沿用同一 UUID 及內容。舊客戶端仍可只讀 `error`。

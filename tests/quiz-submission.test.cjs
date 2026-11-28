@@ -128,7 +128,7 @@ for (const oldStatus of [201, 409]) {
   });
 }
 
-test("manual retry preserves edited text and blocks further submission after replay conflict", async () => {
+test("confirmation locks original text and blocks further submission after replay conflict", async () => {
   const storage = new Map(), sent = [];
   const browser = {
     crypto: {randomUUID: () => "original-key"},
@@ -136,13 +136,14 @@ test("manual retry preserves edited text and blocks further submission after rep
       removeItem: k => storage.delete(k)},
     document: {createElement: () => ({})},
     FormData: class {
-      constructor(form) { this.answer = form.answer; }
+      constructor(form) { this.answer = form.input.value; }
       *[Symbol.iterator]() { yield ["i", this.answer]; }
     },
   };
   function load(answer) {
     vm.runInNewContext(fs.readFileSync("src/guided_notes/static/quiz-submission.js", "utf8"), browser);
-    const form = {answer, children: [], append(node) { this.children.push(node); }};
+    const input = {value: answer, addEventListener() {}, setAttribute() {}, removeAttribute() {}};
+    const form = {input, children: [], append(node) { this.children.push(node); }};
     const button = {};
     browser.QuizSubmission.attach(form, button, "q", () => ({room: "r", activity: "a", group: 1, operationScope: "page", live: true}),
       async (activity, body, key) => {
@@ -150,13 +151,13 @@ test("manual retry preserves edited text and blocks further submission after rep
         if (sent.length === 1) throw new TypeError("lost response");
         if (sent.length === 2) throw Object.assign(new Error("TOO_MANY_ATTEMPTS"), {status: 429});
         throw Object.assign(new Error("SUBMISSION_REPLAY_CONFLICT"), {status: 409});
-      }, () => {}, () => {})();
+      }, () => {}, () => {}, new Map([["i", {input, notice: {}}]]))();
     return {form, button, status: form.children[0], retry: form.children.at(-1)};
   }
   const event = {preventDefault() {}};
   const page = load(" 台北 ");
   await page.form.onsubmit(event);
-  page.form.answer = "新北";
+  assert.equal(page.form.input.readOnly, true);
   assert.equal(page.button.disabled, true);
   await page.form.onsubmit(event);
   assert.equal(sent.length, 1);
@@ -165,13 +166,15 @@ test("manual retry preserves edited text and blocks further submission after rep
   await page.retry.onclick();
   assert.deepEqual(sent[0], sent[1]);
   assert.deepEqual(sent[0], sent[2]);
-  assert.equal(page.form.answer, "新北");
+  assert.equal(page.form.input.value, " 台北 ");
   assert.equal(page.retry.disabled, true);
   assert.match(page.status.textContent, /無法核對原送答/);
   const reloaded = load("another draft");
   assert.equal(reloaded.button.disabled, true);
   assert.equal(reloaded.retry.disabled, true);
   assert.match(reloaded.status.textContent, /無法核對原送答/);
+  assert.equal(reloaded.form.input.value, " 台北 ");
+  assert.equal(reloaded.form.input.readOnly, true);
   await reloaded.retry.onclick();
   assert.equal(sent.length, 3);
 });
