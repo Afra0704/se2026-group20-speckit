@@ -31,4 +31,6 @@ Codex新增受控測試`test_reused_classroom_code_does_not_transfer_wall_or_stu
 
 2026-11-29：`PYTHONPATH=src; D:/os_final/.venv/Scripts/python.exe -m pytest tests/integration/test_discussion.py -q --tb=short`，12 passed，4.79秒。`git diff --check`通過。原全套Python661＋98子測試／Node120結果維持為前次證據；本次只新增測試與驗收文件，未改產品程式，不把前次全套宣稱為含新測試的662項重跑。
 
-M01–M07按上述實際操作範圍全部通過，M03三輪同步約1秒為使用者估計。真人操作者記為本聊天室使用者，未提供姓名／瀏覽器版本及逐次精密計時。版本記為基底b425981＋本分支工作樹，原始碼摘要存於evidence/source-manifest.json；未聲稱有新的產品commit。可交接程式PR互審；尚未commit／push／建立PR／合併master。
+M01–M07按上述實際操作範圍全部通過，M03三輪同步約1秒為使用者估計。真人操作者記為本聊天室使用者，未提供姓名／瀏覽器版本及逐次精密計時。驗收當時版本為基底b425981＋本分支工作樹，原始碼摘要存於evidence/source-manifest.json。
+
+其後交付已提交產品commit `474ec1168e03f08e4ab9f70d9ca97bb087358e03`並建立[PR #32](https://github.com/Afra0704/se2026-group20-speckit/pull/32)。唯一後續產品補強為T017教師回覆亂序，另經Node回歸驗證；不冒稱已重做真人案例。最終審查與合併狀態見[交付檢核](../../docs/016-anonymous-discussion-delivery.md)。

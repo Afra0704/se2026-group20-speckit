@@ -14,4 +14,4 @@
 6. 新活動、關課、碼重用及重新加入無殘留。錯堂、匿名、學生管理請求與錯CSRF拒絕。
 7. 窄螢幕、中文換行長答案與HTML文字正常，不執行內容；題組不漏小題。答案自含組名由老師預覽時檢查。
 
-2026-11-29本聊天室使用者已逐例回報M01–M07通過，M03三輪同步約1秒；範圍及來源限制見[manual-acceptance.md](manual-acceptance.md)。課堂碼重用另以隔離自動測試補驗，不混稱真人操作。原始碼仍在獨立分支工作樹，程式PR互審／合併未執行。
+2026-11-29本聊天室使用者已逐例回報M01–M07通過，M03三輪同步約1秒；範圍及來源限制見[manual-acceptance.md](manual-acceptance.md)。課堂碼重用另以隔離自動測試補驗，不混稱真人操作。交付已建立[PR #32](https://github.com/Afra0704/se2026-group20-speckit/pull/32)，產品commit為474ec11；最終審查與合併狀態見[交付檢核](../../docs/016-anonymous-discussion-delivery.md)。

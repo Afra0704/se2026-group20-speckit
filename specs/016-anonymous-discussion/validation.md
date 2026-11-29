@@ -4,6 +4,8 @@
 
 **交付更新**：使用者已授權整理、commit／push／PR及審查後直接合併；最終狀態、最新master與審查差異見[交付檢核](../../docs/016-anonymous-discussion-delivery.md)。本輪完整重跑為Python662＋98子測試（1 Windows POSIX略過）、Node121通過；T017教師舊回覆防護已補強。下方未提交／待PR文字保留為原階段紀錄，不代表最新交付狀態。
 
+PR已建立：[#32](https://github.com/Afra0704/se2026-group20-speckit/pull/32)，產品及首輪交付提交`474ec1168e03f08e4ab9f70d9ca97bb087358e03`。之後補連結的提交僅改文件，產品及交付manifest相同；最終合併狀態以PR及交付檢核為準。
+
 ## 最新狀態：本機實作及本輪人工驗收完成，待程式PR互審／合併
 
 2026-11-29本聊天室使用者已逐例回報M01–M07通過，M03按指示三輪換題／換答案／關閉／再發布均通過，同步估計約1秒。詳細預期、實際、操作者與證據限制見[真人驗收紀錄](manual-acceptance.md)。操作者記為本聊天室使用者，未提供姓名與瀏覽器版本；不冒認Codex執行真人操作。版本為基底b425981＋本分支未提交工作樹，原始碼摘要見[evidence/source-manifest.json](evidence/source-manifest.json)。
