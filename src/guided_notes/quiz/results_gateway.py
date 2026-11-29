@@ -55,6 +55,9 @@ def closed_for_results(activity_id):
 def read_results(activity_id):
     db = connection()
     activity, group = result_scope(db, activity_id)
+    from ..discussion.service import visible
+    if group is not None and visible(db, activity['classroom_id']):
+        return {'status':'discussion', 'results':[]}
     label = group_label
     if activity["phase"] != "CLOSED":
         progress = current_app.config.get("GET_PROGRESS")

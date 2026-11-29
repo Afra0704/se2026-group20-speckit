@@ -20,6 +20,11 @@
   let historyRequest=null;
   let historyFailed=false,historyNotice=null;
   let scopeBlocked=false;
+  let wallActive=false, wallEpoch=0;
+  const wallPanel=byId('discussion-wall');
+  const wallView=wallPanel&&globalThis.DiscussionWall?.create(wallPanel,()=>{
+    suspend();polling=false;byId('state').textContent='連線中斷，正在重新確認講評狀態…';
+  });
   const tabProtocol=main.dataset.pageProtocol==='1', roomPath=`/classrooms/${encodeURIComponent(room)}`;
   const storageKey='classroom-tab:'+room;
   let pageToken=null, tokenExpires=0, activation=null, operationScope=null;
@@ -45,7 +50,16 @@
   }
   const authErrors=['AUTH_REQUIRED','FORBIDDEN','RECOVERY_DENIED','CLASSROOM_TAB_REQUIRED','CLASSROOM_REJOIN_REQUIRED'];
   const phaseText={PREPARING:'尚未開放搶答',LIVE:'搶答中',CLOSED:'活動已結束'};
-  function clear(){captureDraft();draftFields.clear();draftContext=null;content.hidden=true;byId('questions').replaceChildren();byId('results').replaceChildren();activity=null;view=null;historyKey=null;selectedResult=null;resultOutput=null;historyFailed=false;historyNotice=null;}
+  function clear(){wallView?.clear();wallActive=false;wallEpoch++;captureDraft();draftFields.clear();draftContext=null;content.hidden=true;byId('questions').replaceChildren();byId('results').replaceChildren();activity=null;view=null;historyKey=null;selectedResult=null;resultOutput=null;historyFailed=false;historyNotice=null;}
+  function setWall(data){
+    const next=Boolean(data?.visible);
+    if(next!==wallActive){
+      wallActive=next;wallEpoch++;historyKey=null;selectedResult=null;resultOutput=null;
+      historyFailed=false;historyNotice=null;byId('results').replaceChildren();byId('message').textContent='';
+    }
+    byId('results').hidden=wallActive;
+    if(data)wallView?.update(data);
+  }
   function ended(){
     discardDraft();
     if(!state.closed)state.close();
@@ -170,7 +184,7 @@
     for(const form of byId('questions').querySelectorAll('form'))form.quizUpdate?.();
   }
   async function results(gen){
-    if(historyFailed||historyRequest?.generation===gen)return;
+    if(wallActive||historyFailed||historyRequest?.generation===gen)return;
     const request={generation:gen};
     historyRequest=request;
     try{await loadHistory(gen);}
@@ -203,8 +217,10 @@
     return resultOutput;
   }
   async function loadHistory(gen){
+    const revision=wallEpoch;
     const list=await api(`/classrooms/${encodeURIComponent(room)}/results`);
-    if(!valid(gen))return;
+    if(!valid(gen)||wallActive||revision!==wallEpoch)return;
+    if(list.status==='discussion'){setWall({visible:true});return;}
     const key=JSON.stringify(list.activities||[]),container=byId('results');
     if(key!==historyKey){
       const panel=output();
@@ -226,11 +242,13 @@
   }
   async function selected(gen){
     const selection=selectedResult;
-    if(!selection||selection.loading||selection.done||!valid(gen))return;
-    const isCurrent=()=>valid(gen)&&selectedResult===selection&&resultOutput;
+    if(wallActive||!selection||selection.loading||selection.done||!valid(gen))return;
+    const revision=wallEpoch;
+    const isCurrent=()=>!wallActive&&revision===wallEpoch&&valid(gen)&&selectedResult===selection&&resultOutput;
     selection.loading=true;
     try{const data=await api(`/activities/${encodeURIComponent(selection.id)}/results`);
       if(!isCurrent())return;
+      if(data.status==='discussion'){setWall({visible:true});return;}
       selection.done=data.status==='settled'||data.status==='unavailable';
       const title=document.createElement('h2');
       title.textContent=selection.title||'活動結果';
@@ -274,25 +292,26 @@
       const data=await api(`/classrooms/${encodeURIComponent(room)}/state`);
       if(!state.accept(data,gen))return;
       if(state.closed){ended();return;}
+      setWall(data.discussion);
       if(group!==null&&data.activity?.group_id!=null&&group!==data.activity.group_id){
         discardDraft();
         scopeBlocked=true;state.invalidate();clear();byId('access-notice').hidden=false;byId('recover').hidden=true;
         byId('state').textContent='組別資格已變更，請返回加入頁重新加入。';return;
       }
-      byId('access-notice').hidden=true;byId('state').textContent=[data.group_name,phaseText[data.activity?.phase]||'等候老師建立活動'].filter(Boolean).join(' · ');
+      byId('access-notice').hidden=true;byId('state').textContent=wallActive?'匿名講評中':[data.group_name,phaseText[data.activity?.phase]||'等候老師建立活動'].filter(Boolean).join(' · ');
       const nextId=data.activity?.activity_id||null;
       if(activity!==nextId&&selectedResult){
         selectedResult=null;
         if(resultOutput)resultOutput.replaceChildren();
       }
       group=data.activity?.group_id??group;questions(data);
-      byId('questions').hidden=data.activity?.phase==='CLOSED';
-      if(data.activity?.phase==='CLOSED'&&!selectedResult){
+      byId('questions').hidden=wallActive||data.activity?.phase==='CLOSED';
+      if(!wallActive&&data.activity?.phase==='CLOSED'&&!selectedResult){
         selectedResult={id:nextId,title:data.activity.title,loading:false};
         output();
       }
       void selected(gen);
-      byId('activity-title').textContent=data.activity?.title||'等候老師建立活動';content.hidden=false;
+      byId('activity-title').textContent=wallActive?'一起討論這一題':data.activity?.title||'等候老師建立活動';content.hidden=false;
       void results(gen);
     }catch(e){error(e,gen);}finally{polling=false;}
   }

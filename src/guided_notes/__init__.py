@@ -31,8 +31,9 @@ def create_app(test_config=None):
 
     app.cli.add_command(init_teacher)
     from .activities.classroom_routes import rooms
+    from .discussion.routes import discussion
 
-    blueprints = (teacher, rooms, quiz)
+    blueprints = (teacher, rooms, quiz, discussion)
     for blueprint in blueprints:
         app.register_blueprint(blueprint)
     notes = app.config.get("NOTES_BLUEPRINT")

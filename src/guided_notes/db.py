@@ -118,6 +118,8 @@ def _initialize_application_schema(bootstrap):
         execute_schema_statements(db, tab_sql)
         quiz_schema = schemas.parent / 'quiz' / 'schema.sql'
         execute_schema_statements(db, quiz_schema.read_text(encoding="utf-8"))
+        discussion_schema = schemas.parent / 'discussion' / 'schema.sql'
+        execute_schema_statements(db, discussion_schema.read_text(encoding='utf-8'))
         if current_app.config['TEACHER_AUTH_MODE'] == 'google':
             from .google_login.repository import initialize
             initialize(db)

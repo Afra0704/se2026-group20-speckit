@@ -123,6 +123,6 @@ def test_joined_student_preserves_feedback_protocol_and_script_order(classroom_a
     assert {'state', 'message', 'questions', 'rejoin', 'recover', 'closed-notice',
             'access-notice', 'room-content', 'results'} <= {a.get('id') for _, a in doc.nodes}
     scripts = [s.get('src') for s in doc.elements('script')]
-    assert scripts == ['/static/quiz-submission.js', '/static/student-view-drafts.js', '/static/student-room.js']
+    assert scripts == ['/static/quiz-submission.js', '/static/student-view-drafts.js', '/static/discussion-wall.js', '/static/student-room.js']
     assert any(a.get('id') == 'student-home' and a.get('href') == '/' for a in doc.elements('a'))
     assert 'Guided Notes' not in doc.text

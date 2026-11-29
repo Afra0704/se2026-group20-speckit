@@ -1,0 +1,40 @@
+@startuml
+!pragma layout smetana
+title 016 匿名講評牆 — 組件（概念草案）
+skinparam componentStyle rectangle
+actor "教師" as Teacher
+actor "同堂學生" as Student
+component "教師結果與選答預覽" as TeacherUI
+component "講評控制\n發布／替換／關閉／版本核對" as Control
+component "原堂／原課程授權" as Auth
+component "既有不可變結算\n最終有效答案與題組" as Results
+database "每堂講評狀態\n公開快照與版本" as Wall
+component "學生匿名投影\n題目＋卡片，不含來源" as Projection
+component "學生同步畫面\n失聯清除／舊回覆防護" as StudentUI
+component "既有學生結果\n講評中暫停具名內容" as Gate
+component "活動建立／開始／關課\n撤下牆" as Lifecycle
+Teacher --> TeacherUI
+TeacherUI --> Auth
+TeacherUI --> Results : 教師候選
+TeacherUI --> Control : 同題候選＋預期版本
+Control --> Auth
+Control --> Results : 驗來源及已結算
+Control --> Wall : 原子替換／撤下
+Student --> StudentUI
+StudentUI --> Projection : 同步最新版本
+Projection --> Auth
+Projection --> Wall
+StudentUI --> Gate
+Gate --> Wall : 依講評狀態套可見範圍
+Lifecycle --> Wall : 自動關閉並升版
+note bottom of Projection
+學生不取得組名、組別ID、順位、勝組、提交識別。
+卡片順序不沿用搶答順序。
+end note
+note bottom of Control
+實作：discussion/service.py、routes.py
+教師：discussion-teacher.js；學生：student-room.js
+同步：classroom_routes.state；結果閘門：results_gateway
+生命週期：discussion/schema.sql triggers，同交易撤牆
+end note
+@enduml

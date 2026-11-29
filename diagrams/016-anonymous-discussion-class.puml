@@ -1,0 +1,57 @@
+@startuml
+!pragma layout smetana
+title 016 匿名講評牆 — 概念資料關係
+class Classroom {
+  identity
+  open / closed
+}
+class DiscussionState {
+  version
+  visible
+}
+class PublishedWall {
+  activityIdentity
+  resultVersion
+  questionNumber
+  questionText
+}
+class AnonymousCard {
+  temporaryLabel
+  displayPosition
+}
+class AnswerItem {
+  subitemLabel
+  answerText
+}
+class SettledQuestion {
+  questionIdentity
+  orderedItems
+}
+class TeacherCandidate {
+  privateSourceReference
+  groupName [teacher only]
+  completeFinalAnswers
+}
+class StudentProjection {
+  version
+  questionText
+  cards
+}
+Classroom "1" *-- "1" DiscussionState
+DiscussionState "1" o-- "0..1" PublishedWall
+PublishedWall "1" *-- "1..*" AnonymousCard
+AnonymousCard "1" *-- "1..*" AnswerItem
+SettledQuestion "1" -- "0..*" TeacherCandidate
+PublishedWall ..> SettledQuestion : 固定已結算題目
+TeacherCandidate ..> AnonymousCard : 發布時移除來源
+StudentProjection ..> PublishedWall : 僅匿名允許欄位
+note bottom of TeacherCandidate
+來源識別只供教師選答及服務驗證，
+不序列化給學生；同組題組完整保留。
+end note
+note right of DiscussionState
+discussion_states每堂一列、版本條件更新。
+公開快照不存來源組別。
+教師候選依祕密雜湊固定匿名預覽順序。
+end note
+@enduml

@@ -34,6 +34,8 @@ const returnedResultId = byId('selected-activity')?.dataset.selectedActivityId;
 let returnSelectionPending = Boolean(returnedResultId);
 let studentHistoryVersion = -1;
 const submissionControls = new Set();
+const discussion = role === 'teacher' && byId('discussion-control')
+  ? globalThis.DiscussionTeacher?.create(byId('discussion-control'), {api, getRoom:() => room, notify:note}) : null;
 
 function updateCreateAvailability() {
   const button = byId("create-activity")?.querySelector("button");
@@ -183,6 +185,7 @@ async function selectCourse() {
 }
 
 function setRoom(id) {
+  discussion?.reset();
   room = id;
   selection++;
   if (!main.dataset.classroomId) store.set(id);
@@ -356,7 +359,15 @@ async function refreshResult() {
     preview.disabled = data.status !== 'settled';
     form.append(preview);
     panel.append(form);
-    if (data.status === 'settled' && main.dataset.classroomId) addCsvDownload(panel, target.id, isCurrent);
+    if (data.status === 'settled' && main.dataset.classroomId) {
+      addCsvDownload(panel, target.id, isCurrent);
+      if (discussion) {
+        const pick = document.createElement('button'); pick.type = 'button';
+        pick.textContent = '挑選匿名講評';
+        pick.onclick = () => { if (isCurrent()) void discussion.pick(target.id); };
+        panel.append(pick);
+      }
+    }
   } catch (error) {
     if (isCurrent()) report(error);
   } finally {
@@ -549,6 +560,7 @@ async function refresh() {
       }
     }
     await refreshResult();
+    if (discussion && context === selection) await discussion.sync();
   } catch (error) {
     if (context !== selection) return;
     verifiedGroup = null;

@@ -1,0 +1,8 @@
+.discussion-wall { margin-block: 1.25rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border, #cbd5e1); border-radius: 1rem; background: var(--surface, #fff); }
+.discussion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.discussion-card { min-width: 0; padding: 1rem; border: 1px solid #cbd5e1; border-radius: .75rem; background: #f8fafc; color: #172033; }
+.discussion-answer, .discussion-choice span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.discussion-choice { display: flex; align-items: flex-start; gap: .75rem; margin-block: .75rem; }
+.discussion-choice input[type=checkbox] { width: auto; flex: 0 0 auto; margin-top: .3rem; }
+.discussion-wall select { display: block; max-width: 100%; margin-block: 1rem; }
+.discussion-wall button { margin: .5rem .5rem .5rem 0; }
