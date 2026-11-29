@@ -9,4 +9,4 @@
 - [x] 14FR／6SC具32任務對應，現行文件與歷史方案分開。
 - [x] 本次新版三圖經同學核對（使用者2026-11-29回報；姓名及獨立紀錄未提供）。
 - [x] 調整後speckit-analyze已執行（無CRITICAL／HIGH；I1順序、I2返回位置已修正文檔，見analysis-status.md）。
-- [ ] 產品實作、自動／教師兩組人工驗收及對碼／converge。
+- [x] 產品實作、自動／教師兩組人工驗收及對碼／converge（2026-11-29，見manual-acceptance.md及delivery-review.md）。

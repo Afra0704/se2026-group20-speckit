@@ -39,3 +39,7 @@ Sequence 正式登入→課堂→活動結果→已驗權回填→預覽／覆�
 
 ## Complexity Tracking
 取消所有清理分類、備份、交易刪除與trigger暫移設計。保留舊DB結構是讀取既有資料所需，不是舊產品後門；只對正式流程提供操作。
+
+## 2026-11-29交付狀態更新
+
+程式、自動回歸、指定人工驗收及最終analyze／converge完成；上方待驗文字為階段歷史。依manual-acceptance.md與delivery-review.md分開採認真Google及替代端證據。使用者本次已授權上傳PR、通過檢核後直接合併並關閉Issue #21；不代表其他未回報人員已程式approve。

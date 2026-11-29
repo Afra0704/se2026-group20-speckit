@@ -39,3 +39,7 @@ D:\os_final\.venv\Scripts\python.exe tmp\qa-015\launch.py --source-db "D:\os_fin
 ```
 
 啟動器顯示新的獨立QA副本位置及http://127.0.0.1:5000/；Google帳號須重新登入這個獨立cookie，同一Web client與加密key不變。該ignored helper只存在目前開發環境，非產品功能或交付維護命令；換機需依本說明建立隔離副本／原正常Flask啟動。無須模式開關，原DB不被覆寫。
+
+## 2026-11-29交付狀態更新
+
+程式、自動回歸、指定人工驗收及最終analyze／converge完成；上方待驗文字為階段歷史。依manual-acceptance.md與delivery-review.md分開採認真Google及替代端證據。使用者本次已授權上傳PR、通過檢核後直接合併並關閉Issue #21；不代表其他未回報人員已程式approve。

@@ -44,10 +44,10 @@
 ## Phase 7 回歸、真人與交付
 
 - [X] T025 執行完整pytest與Node，依test-migration.md核對有效斷言；於validation.md記實際通過／失敗／skip、修正及重驗，Windows與其他平台分開，未跑不填通過。
-- [ ] T026 在正式瀏覽器驗首頁／教師／學生／工作區／notes正常與錯頁、窄視窗／長文字／鍵盤及靜態引用；確認移除舊選單不破壞品牌、焦點或正式深連結，記validation.md。
+- [X] T026 在正式瀏覽器驗首頁／教師／學生／工作區／notes正常與錯頁、窄視窗／長文字／鍵盤及靜態引用；確認移除舊選單不破壞品牌、焦點或正式深連結，記validation.md。
 - [X] T027 建立ignored tmp/qa-015介面驗收啟動器，沿獨立QA庫／cookie及原Google client／key，不清日常資料；manual-acceptance.md記實際版本與準備狀態，分開合成及真Google。
-- [ ] T028 依quickstart A01–A03由教師與至少兩組學生人工驗唯一介面、原課程／講義及授權、單題／題組／全文／順位／草稿／跨堂，記manual-acceptance.md；未做保持未完成。
-- [ ] T029 依quickstart A04–A06人工驗活動結果回填、覆寫／回讀／恢復、歷史CSV／OAuth續接、舊URL拒絕與混合資料保留／來源保護，真寫僅明確副本；未做保持未完成。
+- [X] T028 依quickstart A01–A03由教師與至少兩組學生人工驗唯一介面、原課程／講義及授權、單題／題組／全文／順位／草稿／跨堂，記manual-acceptance.md；未做保持未完成。
+- [X] T029 依quickstart A04–A06人工驗活動結果回填、覆寫／回讀／恢復、歷史CSV／OAuth續接、舊URL拒絕與混合資料保留／來源保護，真寫僅明確副本；未做保持未完成。
 - [X] T030 對照三圖與最終程式責任／資料／時序，必要時CLI重產PNG；diagram-review.md記新圖實際同學覆核及對碼，不把先前清理圖核對當新圖通過。
 - [X] T031 依各skill邊界執行analyze／converge，delivery-review.md記14FR／6SC、憲章、測試與真人及限制；檢查git diff --check及待提交無DB／token／key／私有答案。
 - [X] T032 同步tasks／validation／manual-acceptance／delivery-review真實狀態，依每段可測功能commit規則保存；push／PR／合併／關Issue依後續指示，目前僅依implement授權修改程式與文件，未push／合併。
@@ -85,8 +85,14 @@ US1／US2／US3／US4自動部分完成→T025→T026→T027→T028→T029→T03
 
 2026-11-29：評估現行程式相對spec／plan／tasks，34個需求／驗收情境、7設計決策、6憲章原則及32任務。程式未發現missing／contradicts／unrequested；3項partial驗證缺口（HIGH 2、MEDIUM 1），不宣稱已收斂或人工通過。
 
-- [ ] T033 完成原T026的正式瀏覽器／窄視窗／長字／鍵盤與焦點檢查，先由使用者可連線的隔離QA啟動方式驗證，再記validation.md實際版本、情境、結果；本輪5015連線逾時不當通過。依FR-014／SC-006及plan驗證策略（partial，F1 MEDIUM）。
-- [ ] T034 由教師與至少兩組學生逐案完成原T028及quickstart A01–A03，記manual-acceptance.md的SHA、日期、執行者、預期／實際／重驗；涵蓋唯一介面、原資料／授權、單題／題組與分頁／草稿，不以自動結果冒認。依FR-010／FR-011／FR-014、SC-004及US1／US3（partial，F2 HIGH）。
-- [ ] T035 完成原T029及quickstart A04–A06的真Google／明確副本回填、覆寫／回讀／恢復、CSV／授權續接、舊ID隔離與原資料／來源鎖保留驗收；分開真Google及合成失敗端證據，完成後重跑交付收斂，不動日常庫。依FR-004–FR-008／FR-013–FR-014、SC-002–SC-004及US2／US3（partial，F3 HIGH）。
+- [X] T033 完成原T026的正式瀏覽器／窄視窗／長字／鍵盤與焦點檢查，先由使用者可連線的隔離QA啟動方式驗證，再記validation.md實際版本、情境、結果；本輪5015連線逾時不當通過。依FR-014／SC-006及plan驗證策略（partial，F1 MEDIUM）。
+- [X] T034 由教師與至少兩組學生逐案完成原T028及quickstart A01–A03，記manual-acceptance.md的SHA、日期、執行者、預期／實際／重驗；涵蓋唯一介面、原資料／授權、單題／題組與分頁／草稿，不以自動結果冒認。依FR-010／FR-011／FR-014、SC-004及US1／US3（partial，F2 HIGH）。
+- [X] T035 完成原T029及quickstart A04–A06的真Google／明確副本回填、覆寫／回讀／恢復、CSV／授權續接、舊ID隔離與原資料／來源鎖保留驗收；分開真Google及合成失敗端證據，完成後重跑交付收斂，不動日常庫。依FR-004–FR-008／FR-013–FR-014、SC-002–SC-004及US2／US3（partial，F3 HIGH）。
 
 T032本輪保存已通過之程式測試commit31d3903及文件／待驗狀態；不代表T026、T028／T029或新增T033–T035已完成。未push／合併／關Issue。
+
+2026-11-29人工進度：A01–A03及A06-2逐案回報已補齊T028／T034，詳manual-acceptance.md；T026／T033仍待長文字及錯誤頁補驗，T029／T035仍待回填失敗恢復等缺口核對，不以其他子案通過代填。
+
+2026-11-29補驗：A06-4及A06-6的使用者正式QA瀏覽器回報已補齊T026／T033一般窄視窗、長題、正常／錯誤頁與鍵盤；不宣稱精確尺寸矩陣或代理瀏覽器成功。T029／T035之失敗恢復仍保持未完成。
+
+2026-11-29最終交付核對：A05-6成功續接、A05-7授權失效拒絕及使用者「已恢復／回填完成」已補入manual-acceptance；結合29項重點自動回歸及先前完整650 Python／115 Node，完成T029／T035。逾時／部分成功／混合舊鎖等受控故障明列自動證據，不宣稱真Google全部故障已人測。再次converge無剩餘missing／partial／contradicts／unrequested，沒有追加空Phase。所有35項任務完成；PR與Issue實際結果另由GitHub確認，不由勾選替代。
