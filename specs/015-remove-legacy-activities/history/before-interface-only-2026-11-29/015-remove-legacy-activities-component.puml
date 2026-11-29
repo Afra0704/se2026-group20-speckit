@@ -1,0 +1,43 @@
+@startuml
+title 015 舊獨立活動退場：目標責任
+skinparam componentStyle rectangle
+actor 老師
+actor 學生
+actor 維護者
+package "唯一正式產品" {
+  component "身分首頁與 Google 教師登入" as Entry
+  component "課程／講義／課堂工作區" as Workspace
+  component "課堂資格與學生分頁" as Access
+  component "正式活動／送答／結算" as Activity
+  component "歷史結果／CSV／回填恢復" as History
+}
+component "已退場獨立入口\n拒絕舊建立／加入／恢復" as Retired #EEEEEE
+package "受控清理（維護用途）" {
+  component "盤點分類與安全檢核" as Classify
+  component "備份／清理／一致性驗證" as Cleanup
+}
+database "指定應用資料\n正式關聯／共用資料／舊專屬資料" as Data
+cloud "Google Sheets 原檔" as Sheets
+老師 --> Entry
+Entry --> Workspace
+學生 --> Access
+Workspace --> Activity
+Access --> Activity : 原堂原組驗權
+Activity --> History
+History --> Sheets : 僅既有授權與回填／回讀流程
+Activity --> Data
+History --> Data
+維護者 --> Classify : 明確指定清理範圍
+Classify --> Data : 判別課堂關聯與依賴
+Classify --> Cleanup : 僅安全舊獨立資料
+Cleanup --> Data : 保留正式資料及共享來源
+note right of Retired
+沒有恢復舊產品的模式開關
+不轉送舊 POST，不換成課堂資格
+end note
+note bottom of Cleanup
+清理不寫 Sheets；失敗／歸屬不明停止
+停服務後丟棄舊專屬回填與鎖，不要求恢復
+不清空教師、講義、授權或正式歷史
+end note
+@enduml

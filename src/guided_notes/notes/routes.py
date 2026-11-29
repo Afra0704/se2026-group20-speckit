@@ -214,7 +214,7 @@ def create_preview():
 def view_preview(preview_id):
     teacher = require_teacher()
     row = repo.owned_preview(connection(), teacher.teacher_id, preview_id)
-    if not api_request() and current_app.config["TEACHER_AUTH_MODE"] == "google" and current_app.config["CLASSROOM_MODE"]:
+    if not api_request() and current_app.config['TEACHER_AUTH_MODE'] == 'google':
         from ..workspace.import_flows import preview_context
         context = preview_context(connection(), preview_id)
         if context:
@@ -250,7 +250,7 @@ def confirm_preview(preview_id):
             "preview_url": url_for("notes.view_preview", preview_id=new_preview_id)})
     if api_request():
         return jsonify(catalog)
-    if current_app.config["TEACHER_AUTH_MODE"] == "google" and current_app.config["CLASSROOM_MODE"]:
+    if current_app.config['TEACHER_AUTH_MODE'] == 'google':
         from ..workspace.import_flows import preview_context
         context = preview_context(connection(), preview_id)
         if context:
@@ -287,7 +287,7 @@ def view_catalog(import_id, version):
 @notes.get("/courses/<course_id>")
 def course_page(course_id):
     teacher = require_teacher()
-    if current_app.config["TEACHER_AUTH_MODE"] == "google" and current_app.config["CLASSROOM_MODE"] and not api_request():
+    if current_app.config['TEACHER_AUTH_MODE'] == 'google' and (not api_request()):
         courses.get_owned_course(teacher, course_id)
         return redirect(url_for("workspace.lectures", course_id=course_id), code=303)
     data = courses.list_course_catalogs(teacher, course_id)
@@ -362,20 +362,11 @@ def export_group_labels(preview):
 def export_form():
     teacher = require_teacher()
     aid = export_context.selected_activity(request.args)
-    selected = export_context.activity_context(teacher, aid) if aid else None
-    previews = connection().execute("""SELECT p.preview_id,p.activity_id,p.created_at
-        FROM notes_export_previews p JOIN notes_sources s USING(source_id)
-        WHERE s.teacher_id=? ORDER BY p.created_at DESC""", (teacher.teacher_id,)).fetchall()
-    visible = []
-    for row in previews:
-        try:
-            context = export_context.activity_context(teacher, row['activity_id'])
-        except ApiError as error:
-            if error.status not in (403, 404):
-                raise
-            continue
-        visible.append(dict(row, activity_context=context))
-    return render_template("notes/export_form.html", previews=visible, selected=selected)
+    if aid is None:
+        return redirect('/teacher/workspace', code=303)
+    selected = export_context.activity_context(teacher, aid)
+    return render_template("notes/export_form.html", selected=selected)
+
 
 
 @notes.post("/export-previews")

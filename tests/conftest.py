@@ -28,6 +28,20 @@ def app(tmp_path):
             "INSERT INTO teachers(username, password_hash) VALUES (?, ?)",
             [(name, generate_password_hash("test-password")) for name in ("teacher", "other")],
         )
+    def course_catalog(context,cid,iid,version):
+        provider=app.config.get('GET_CATALOG')
+        if not callable(provider):
+            from guided_notes.notes.course_catalogs import get_course_catalog
+            return get_course_catalog(context,cid,iid,version)
+        value=provider(context,iid,version)
+        if value:seed_published(context.teacher_id,value,cid)
+        return value
+    def course_display(context,cid,iid,version):
+        provider=app.config.get('GET_DISPLAY_CONTENT')
+        if callable(provider):return provider(context,iid,version)
+        from guided_notes.notes.display_service import get_display_content
+        return get_display_content(context,iid,version)
+    app.config.update(GET_COURSE_CATALOG=course_catalog,GET_COURSE_DISPLAY_CONTENT=course_display)
     return app
 
 
@@ -45,16 +59,18 @@ def teacher(app):
 
 @pytest.fixture
 def activity(teacher):
-    response = post(teacher, "/activities", import_id=IMPORT_ID, import_version=1)
-    assert response.status_code == 201
-    return response.json
+    from formal_support import create_activity,room_for
+    response=create_activity(teacher,import_id=IMPORT_ID,import_version=1)
+    assert response.status_code==201,response.json
+    value=response.json;room=room_for(teacher,value['activity_id'])
+    return dict(value,code=room['code'],classroom_id=room['id'])
 
 
 @pytest.fixture
 def joined(app, activity):
-    clients = [app.test_client(), app.test_client()]
-    for client, name in zip(clients, ("甲組", "乙組")):
-        assert post(client, "/activity-memberships", code=activity["code"], group_name=name).status_code == 201
+    clients=[app.test_client(),app.test_client()]
+    for client,name in zip(clients,('1','2')):
+        assert post(client,'/classroom-memberships',code=activity['code'],group_name=name).status_code==201
     return clients
 
 

@@ -95,7 +95,8 @@ def test_teacher_workspace_keeps_context_scripts_and_escaped_names(google_app, g
 
 
 def test_notes_and_errors_keep_business_forms_and_one_main(google_app, google_teacher):
-    for path in ['/teacher/notes', '/teacher/notes/export-previews']:
+    assert google_teacher.get('/teacher/notes/export-previews').location=='/teacher/workspace'
+    for path in ['/teacher/notes']:
         doc = branded(google_teacher.get(path, headers={'Accept': 'text/html'}))
         assert any(s.get('src') == '/notes-static/notes.js' or s.get('src', '').endswith('/notes.js') for s in doc.elements('script'))
     response = google_teacher.get('/teacher/notes/operations/missing', headers={'Accept': 'text/html'})

@@ -1,3 +1,4 @@
+from formal_support import create_activity, control, state, results
 import json
 from uuid import uuid4
 
@@ -10,7 +11,7 @@ def test_replay_cannot_restore_replaced_answer(app, teacher, activity, joined):
     aid = activity["activity_id"]
     a, b = joined
     first = str(uuid4())
-    assert post(teacher, f"/activities/{aid}/start").status_code == 200
+    assert control(teacher, aid, 'start').status_code == 200
     assert submit(a, aid, first).status_code == 201
     assert submit(b, aid).status_code == 201
     assert submit(a, aid, first, "不同答案").json == {"error": "SUBMISSION_REPLAY_CONFLICT"}

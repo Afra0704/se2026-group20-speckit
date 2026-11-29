@@ -1,0 +1,42 @@
+@startuml
+title 015 舊入口拒絕、受控清理與正式歷史保留
+actor 使用者 as User
+actor 維護者 as Operator
+participant "唯一正式入口" as Entry
+participant "正式課堂服務" as Formal
+participant "清理流程" as Cleanup
+database "指定應用資料" as Data
+participant "既有結果／CSV／回填" as History
+group 舊入口退場
+  User -> Entry : 舊獨立建立／加入／恢復
+  Entry --> User : 找不到／已停用；不轉送或建立資格
+end
+group 清理授權內的舊獨立活動
+  Operator -> Cleanup : 指定應用資料範圍
+  Cleanup -> Data : 停服務後只讀盤點課堂關聯及完整依賴
+  Data --> Cleanup : 正式保留／舊獨立候選／阻擋項
+  alt 結構／歸屬不明或與正式資料交疊
+    Cleanup --> Operator : 停止並回報；不改資料或解除來源保護
+  else 範圍明確且安全
+    Cleanup -> Data : 建立一致的恢復副本與保留資料基準
+    Cleanup -> Data : 原子清理舊活動、專屬回填及鎖（含未完成／未知）
+    alt 清理或保留一致性驗證失敗
+      Cleanup -> Data : 回到未清理狀態；保留恢復依據
+      Cleanup --> Operator : 失敗與可定位範圍，不輸出機敏內容
+    else 完成或重跑無剩餘候選
+      Cleanup --> Operator : 數量與保留核對結果
+    end
+  end
+end
+group 最新課堂流程持續可用
+  User -> Entry : 正式教師／學生入口
+  Entry -> Formal : 原身分與本頁課堂資格
+  Formal -> Data : 取得原課堂及固定活動
+  Formal -> History : 原活動識別與權限
+  History -> Data : 原版本結果／回填恢復紀錄
+  History --> User : 原歷史／CSV／回填能力不變
+end
+note over Cleanup,History
+清理不呼叫 Sheets 寫入；既有回填仍依原授權與覆寫確認
+end note
+@enduml

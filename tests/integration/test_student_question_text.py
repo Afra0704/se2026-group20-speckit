@@ -1,3 +1,4 @@
+from formal_support import create_activity, room_for, state as formal_state
 import json
 import sqlite3
 from copy import deepcopy
@@ -67,12 +68,12 @@ def test_old_activity_unavailable_and_corrupt_snapshot_rejected(app, teacher, ac
         db = connection()
         db.execute('DROP TRIGGER activity_displays_no_delete')
         db.execute('DELETE FROM activity_displays WHERE activity_id=?', (aid,))
-    state = teacher.get(f'/activities/{aid}/state').json
+    state = formal_state(teacher, aid).json["activity"]
     assert state['question_text_status'] == 'unavailable'
     assert all(i['prompt_text'] is None for q in state['questions'] for i in q['items'])
     with app.app_context():
         connection().execute('INSERT INTO activity_displays(activity_id,dto) VALUES(?,?)', (aid, '{}'))
-    response = teacher.get(f'/activities/{aid}/state')
+    response = formal_state(teacher, aid)
     assert response.status_code == 409 and response.json['error'] == 'DISPLAY_CONTENT_MISMATCH'
 
 
@@ -103,22 +104,27 @@ def test_atomic_create_failure(classroom_app, classroom_teacher, classroom_setup
 
 
 def publish(teacher, **extra):
-    preview = post(teacher, '/teacher/notes/import-previews', spreadsheet_url=URL, sheet_id=7).json
+    context={}
+    if extra.get('existing_import_id'):
+        with teacher.application.app_context():
+            row=connection().execute('SELECT course_id FROM notes_import_courses WHERE import_id=?',(extra['existing_import_id'],)).fetchone()
+            if row:context['course_id']=row['course_id']
+    preview = post(teacher, '/teacher/notes/import-previews', spreadsheet_url=URL, sheet_id=7,**context).json
     response = post(teacher, f"/teacher/notes/import-previews/{preview['preview_id']}/confirm", confirm=True, **extra)
     assert response.status_code == 200, response.json
     return response.json
 
 
 @pytest.mark.parametrize('layout', ['single', 'mixed', 'moved'])
-def test_real_recognition_legacy_text_and_safe_saved_page(app, teacher, layout):
+def test_real_recognition_formal_text_and_safe_saved_page(app, teacher, layout):
     gateway = MutableSheets()
     gateway.sheet = deepcopy(gateway.layouts[layout])
     app.config.update(GET_CATALOG=None, GET_DISPLAY_CONTENT=None, NOTES_GATEWAY=gateway)
     catalog = publish(teacher)
-    created = post(teacher, '/activities', import_id=catalog['import_id'], import_version=1)
+    created = create_activity(teacher, import_id=catalog['import_id'], import_version=1)
     assert created.status_code == 201
     aid = created.json['activity_id']
-    state = teacher.get(f'/activities/{aid}/state').json
+    state = formal_state(teacher, aid).json["activity"]
     assert state['question_text_status'] == 'complete'
     assert len(state['questions']) == catalog['question_count']
     assert sum(len(q['items']) for q in state['questions']) == catalog['answer_item_count']
@@ -129,7 +135,7 @@ def test_real_recognition_legacy_text_and_safe_saved_page(app, teacher, layout):
     with app.app_context():
         connection().execute("UPDATE notes_answer_items SET prompt_text='不得顯示這段'")
     reads = len(gateway.calls)
-    assert teacher.get(f'/activities/{aid}/state').json['questions'] == state['questions']
+    assert formal_state(teacher, aid).json["activity"]['questions'] == state['questions']
     assert len(gateway.calls) == reads
 
 
@@ -137,8 +143,8 @@ def test_source_new_version_does_not_replace_existing_text(app, teacher):
     gateway = MutableSheets()
     app.config.update(GET_CATALOG=None, GET_DISPLAY_CONTENT=None, NOTES_GATEWAY=gateway)
     catalog = publish(teacher)
-    aid = post(teacher, '/activities', import_id=catalog['import_id'], import_version=1).json['activity_id']
-    original = teacher.get(f'/activities/{aid}/state').json['questions']
+    aid = create_activity(teacher, import_id=catalog['import_id'], import_version=1).json['activity_id']
+    original = formal_state(teacher, aid).json["activity"]['questions']
     old_prompt = original[0]['items'][0]['prompt_text']
     new_prompt = '  中文\n<script>alert(1)</script> Ω🙂 ' + '長英文abc' * 200
     # Replace a synthetic prompt in the Sheets response, keeping its structure.
@@ -146,13 +152,13 @@ def test_source_new_version_does_not_replace_existing_text(app, teacher):
         json.dumps(old_prompt, ensure_ascii=False), json.dumps(new_prompt, ensure_ascii=False)))
     next_catalog = publish(teacher, existing_import_id=catalog['import_id'])
     assert next_catalog['import_version'] == 2
-    next_id = post(teacher, '/activities', import_id=catalog['import_id'], import_version=2).json['activity_id']
-    assert teacher.get(f'/activities/{aid}/state').json['questions'] == original
-    updated = teacher.get(f'/activities/{next_id}/state').json['questions']
+    next_id = create_activity(teacher, import_id=catalog['import_id'], import_version=2).json['activity_id']
+    assert formal_state(teacher, aid).json["activity"]['questions'] == original
+    updated = formal_state(teacher, next_id).json["activity"]['questions']
     assert updated[0]['items'][0]['prompt_text'] == new_prompt
     page = teacher.get(f"/teacher/notes/catalogs/{catalog['import_id']}/versions/2").get_data(as_text=True)
     assert '&lt;script&gt;' in page and '<script>alert(1)</script>' not in page
-    assert post(teacher, '/activities', import_id=catalog['import_id'], import_version=99).status_code == 404
+    assert create_activity(teacher, import_id=catalog['import_id'], import_version=99).status_code == 404
 
 
 @pytest.mark.parametrize('absent', [False, True])
@@ -169,7 +175,7 @@ def test_missing_frozen_text_requires_reimport_and_no_activity(app, teacher, abs
         # Simulate an old incomplete development fixture, never mutate production snapshots.
         db.execute('DROP TRIGGER notes_catalogs_no_update')
         db.execute('UPDATE notes_catalogs SET recognized=?', (json.dumps(frozen),))
-    response = post(teacher, '/activities', import_id=catalog['import_id'], import_version=1)
+    response = create_activity(teacher, import_id=catalog['import_id'], import_version=1)
     assert response.status_code == 409 and response.json['error'] == 'QUESTION_TEXT_UNAVAILABLE'
     page = teacher.get(f"/teacher/notes/catalogs/{catalog['import_id']}/versions/1").get_data(as_text=True)
     assert '重新匯入' in page
@@ -177,7 +183,7 @@ def test_missing_frozen_text_requires_reimport_and_no_activity(app, teacher, abs
         assert connection().execute('SELECT count(*) FROM activities').fetchone()[0] == 0
 
 
-def test_legacy_provider_cannot_revoke_teacher_then_create(app, teacher):
+def test_formal_provider_cannot_revoke_teacher_then_create(app, teacher):
     from catalog_support import IMPORT_ID
     original = app.config['GET_DISPLAY_CONTENT']
     def revoke(context, import_id, version):
@@ -185,7 +191,7 @@ def test_legacy_provider_cannot_revoke_teacher_then_create(app, teacher):
         connection().execute('UPDATE teachers SET active=0 WHERE id=1')
         return value
     app.config['GET_DISPLAY_CONTENT'] = revoke
-    assert post(teacher, '/activities', import_id=IMPORT_ID, import_version=1).status_code in (401, 403)
+    assert create_activity(teacher, import_id=IMPORT_ID, import_version=1).status_code in (401, 403)
     with app.app_context():
         assert connection().execute('SELECT count(*) FROM activities').fetchone()[0] == 0
 
@@ -222,10 +228,10 @@ def test_source_answer_never_becomes_student_text(app, teacher):
     values[c]['userEnteredValue'] = {'stringValue':'PRIVATE-ANSWER-SENTINEL'}
     app.config.update(GET_CATALOG=None, GET_DISPLAY_CONTENT=None, NOTES_GATEWAY=gateway)
     catalog = publish(teacher)
-    activity = post(teacher, '/activities', import_id=catalog['import_id'], import_version=1).json
+    activity = create_activity(teacher, import_id=catalog['import_id'], import_version=1).json
     student = app.test_client()
-    assert post(student, '/activity-memberships', code=activity['code'], group_name='甲').status_code == 201
-    response = student.get(f"/activities/{activity['activity_id']}/state")
+    assert post(student, '/classroom-memberships', code=room_for(teacher,activity['activity_id'])['code'], group_name='1').status_code == 201
+    response = formal_state(student, activity['activity_id'])
     assert response.status_code == 200
     assert 'PRIVATE-ANSWER-SENTINEL' not in response.get_data(as_text=True)
     assert 'answer_range' not in response.get_data(as_text=True)

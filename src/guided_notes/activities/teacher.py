@@ -101,13 +101,7 @@ def get_activity_reference(teacher_context, activity_id):
     db = connection()
     if teacher_context != require_teacher(db):
         raise ApiError(403, "FORBIDDEN")
-    if current_app.config["CLASSROOM_MODE"]:
-        row = requested_activity(db, activity_id)
-        owned_classroom(db, teacher_context, row["classroom_id"])
-    else:
-        row = db.execute("SELECT * FROM activities WHERE id = ? AND teacher_id = ?",
-                         (activity_id, teacher_context.teacher_id)).fetchone()
-        if row is None:
-            raise ApiError(404, "ACTIVITY_NOT_FOUND")
+    row = requested_activity(db, activity_id)
+    owned_classroom(db, teacher_context, row["classroom_id"])
     return {"activity_id": row["id"], "import_id": row["import_id"],
             "import_version": row["import_version"], "ended": row["phase"] == "CLOSED"}

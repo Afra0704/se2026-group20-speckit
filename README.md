@@ -1,5 +1,25 @@
 # se2026-group20-speckit
 
+## 目前版本：唯一正式課堂介面（015，實作驗證中）
+
+成品只提供「首頁選身分→教師Google／學生課堂碼→課程／課堂→活動」。舊帳密與獨立活動頁面／API／模式開關已退場；講義保存頁不再直接建立獨立活動。回填請從指定活動結果按「預覽回填講義」，保留覆寫確認、回讀、報告與恢復，不需要自行找活動ID。無活動情境的舊回填首頁返回「我的課程」。
+
+所有既有資料及Google授權保留，不刪DB、不提供purge或清理工具。舊未完成作業不自動執行；同來源舊鎖如仍保護來源，相關寫入會安全拒絕，不自動解鎖。實作、測試及人工待辦見[015驗證](specs/015-remove-legacy-activities/validation.md)與[操作指南](specs/015-remove-legacy-activities/quickstart.md)。
+
+啟動本分支（CMD，沿既有Web client、加密key及SECRET_KEY的本機設定）：
+
+```cmd
+cd /d D:\os_final\tmp\015-remove-legacy-activities
+set "PYTHONPATH=D:\os_final\tmp\015-remove-legacy-activities\src"
+D:\os_final\.venv\Scripts\python.exe -m flask --app guided_notes:create_app run --host 127.0.0.1 --port 5000
+```
+
+不再設定GUIDED_NOTES_CLASSROOM_MODE；不執行init-teacher作Google教師登入。若需人工驗收，使用隔離QA副本，避免不同聊天室同時連同一個庫。既有機敏設定不提交Git。本分支人工驗收未完成，不把舊功能通過數視為015通過。
+
+## 歷史開發紀錄
+
+以下里程碑、舊版本通過數與舊啟動helper僅供專題協作追溯；不是015目前啟動指令。舊模式及舊回填獨立首頁不再提供，請以前述目前版本及015文件為準。
+
 ## Issue #27：教師下載單場CSV
 
 最新master5992e8d與原PR28已整合；教師可從選定目前／歷史結果下載14欄CSV，只含各組最終有效答案與原順位／勝組，空題保留小題列。未知送答、草稿、品牌及原回填入口保持。637 Python＋98子測試、117 Node及真人8／8通過，1 Windows POSIX略過；Excel2019 MSO 64位版本16.0.20625.20102已實測中文、多行及公式安全。額外single／移位講義為自動回歸，不冒認第二份真人。見[交付檢核](specs/014-csv-results-export/delivery-review.md)與[人工紀錄](specs/014-csv-results-export/manual-acceptance.md)，啟動用 `call D:\os_final\tmp\start-qa-pr28-csv.cmd`。PR／Issue最終狀態以GitHub為準。

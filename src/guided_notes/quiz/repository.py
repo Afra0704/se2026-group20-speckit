@@ -37,11 +37,10 @@ def accept(db, context, answers):
 
 
 def activity_groups(db, activity_id):
-    if current_app.config["CLASSROOM_MODE"]:
-        return db.execute(
-            """SELECT g.id, g.name FROM classroom_groups g JOIN classroom_activities a
-               ON a.classroom_id=g.classroom_id WHERE a.activity_id=? ORDER BY g.id""", (activity_id,),
-        ).fetchall()
+    return db.execute(
+        """SELECT g.id, g.name FROM classroom_groups g JOIN classroom_activities a
+           ON a.classroom_id=g.classroom_id WHERE a.activity_id=? ORDER BY g.id""", (activity_id,),
+    ).fetchall()
     return db.execute("SELECT id,name FROM activity_groups WHERE activity_id=? ORDER BY id", (activity_id,)).fetchall()
 
 

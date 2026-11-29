@@ -63,7 +63,7 @@ def test_recovery_distinguishes_consented_overwrite_from_new_conflict(app, teach
 
 
 def test_partial_failure_recovers_only_pending_set_and_preserves_winner(app, teacher, writable):
-    preview, _, _ = setup_preview(app, teacher, writable)
+    preview, _, saved_snapshot = setup_preview(app, teacher, writable)
     writable.fail_at = 2
     first = confirm_export(teacher, preview["preview_id"]).json
     assert first["counts"]["verified"] == 2 and first["counts"]["failed"] == 1
@@ -75,7 +75,7 @@ def test_partial_failure_recovers_only_pending_set_and_preserves_winner(app, tea
     assert second["status"] == "completed"
     assert [len(batch) for batch in writable.writes] == [2, 1, 1]
     assert second["origin_operation_id"] == first["operation_id"]
-    assert {u["winner_group_id"] for u in second["units"]} == {"group-A"}
+    assert {u["winner_group_id"] for u in second["units"]} == {u["winner_group_id"] for u in saved_snapshot["units"]}
 
 
 def test_recovery_reads_first_and_retains_conflicts_for_new_confirmation(app, teacher, writable):

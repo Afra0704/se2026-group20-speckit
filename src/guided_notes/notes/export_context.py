@@ -32,9 +32,6 @@ def selected_activity(args):
 
 def activity_context(teacher, activity_id):
     reference = get_activity_reference(teacher, activity_id)
-    if not current_app.config['CLASSROOM_MODE']:
-        return dict(reference, activity_title='非課堂活動', classroom_id=None, classroom_title=None,
-                    course_id=None, course_title=None, result_url=None, times=None)
     row = connection().execute('''SELECT ca.title AS activity_title,ca.classroom_id,
         ca.created_at,ca.started_at,ca.closed_at,a.phase,a.phase_version,
         c.title AS classroom_title,c.state AS classroom_state,c.course_id,co.title AS course_title
@@ -68,8 +65,6 @@ def winner_labels(db, classroom_id, units):
 
 def project(teacher, activity_id, units, *, strict=False):
     context = activity_context(teacher, activity_id)
-    if context['classroom_id'] is None:
-        return context, {u['winner_group_id']: u['winner_group_id'] for u in units}, None
     try:
         labels = winner_labels(connection(), context['classroom_id'], units)
         return context, labels, None
@@ -85,8 +80,6 @@ def validate(teacher, snapshot):
 
 def decorate(teacher, data, units):
     """Mutate only the teacher response projection, never the stored snapshot."""
-    if not current_app.config['CLASSROOM_MODE']:
-        return data
     context, labels, error = project(teacher, data['activity_id'], units)
     for field in ('import_id', 'import_version', 'result_version'):
         if field in data:

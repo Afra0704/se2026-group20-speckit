@@ -1,3 +1,4 @@
+from formal_support import create_activity, control, state, results
 from conftest import post
 from quiz_support import submit
 
@@ -5,8 +6,8 @@ from quiz_support import submit
 def test_formal_submit_validates_uuid_and_items(teacher, activity, joined):
     aid = activity["activity_id"]
     assert submit(joined[0], aid).status_code == 409
-    assert post(teacher, f"/activities/{aid}/start").status_code == 200
-    assert submit(teacher, aid).status_code == 403
+    assert control(teacher, aid, 'start').status_code == 200
+    assert submit(teacher, aid).status_code == 401
     for options in ({"key": "invalid"}, {"answer": "   "}, {"items": []},
                     {"items": [{"item_id": "other", "answer_text": "wrong"}]}):
         assert submit(joined[0], aid, **options).status_code == 400
@@ -15,7 +16,7 @@ def test_formal_submit_validates_uuid_and_items(teacher, activity, joined):
 
 def test_blank_errors_identify_only_authorized_expected_items(teacher, activity, joined):
     aid = activity["activity_id"]
-    assert post(teacher, f"/activities/{aid}/start").status_code == 200
+    assert control(teacher, aid, 'start').status_code == 200
     for options in ({"answer": "\u0085\u001c"}, {"items": []}):
         response = submit(joined[0], aid, **options)
         assert response.status_code == 400

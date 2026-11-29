@@ -7,7 +7,7 @@ test("both result clients preserve item labels and literal answers", () => {
   const results = [{question_id: "opaque", display_number: "2", winner_name: "A",
     winner_items: [{item_id: "i", subitem_label: "(1)", answer_text: "<b>answer</b>"}],
     own: {rank: 2, items: [{item_id: "i", subitem_label: "(1)", answer_text: " B "}]}}];
-  for (const file of ["classroom.js", "activity-sync.js"]) {
+  for (const file of ["classroom.js"]) {
     const output = [];
     const nodes = {results: {replaceChildren() {}, append: (item) => output.push(item.textContent)}};
     const context = {results, window: {addEventListener() {}}, setInterval() {},

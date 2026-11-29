@@ -1,3 +1,4 @@
+from formal_support import create_activity, control, state, results
 from types import ModuleType
 import sys
 
@@ -8,17 +9,17 @@ from quiz_support import submit
 
 def test_old_flag_cannot_enable_fake_catalog(app, teacher, monkeypatch):
     monkeypatch.setenv('GUIDED_NOTES_DEMO_CATALOG', '1')
-    app.config.update(GET_CATALOG=None, DEMO_CATALOG=True)
-    monkeypatch.setitem(sys.modules, 'guided_notes.notes.import_service', ModuleType('guided_notes.notes.import_service'))
-    response = post(teacher, '/activities', import_id=IMPORT_ID, import_version=1)
+    app.config.update(GET_CATALOG=None, GET_COURSE_CATALOG=None, DEMO_CATALOG=True)
+    monkeypatch.setitem(sys.modules, 'guided_notes.notes.course_catalogs', ModuleType('guided_notes.notes.course_catalogs'))
+    response = create_activity(teacher, import_id=IMPORT_ID, import_version=1)
     assert response.status_code == 503 and response.json['error'] == 'CATALOG_UNAVAILABLE'
 
 
 def test_missing_display_fails_closed(app, teacher, monkeypatch):
-    app.config['GET_DISPLAY_CONTENT'] = None
-    name = 'guided_notes.notes.display_service'
+    app.config['GET_COURSE_DISPLAY_CONTENT'] = None
+    name = 'guided_notes.notes.course_catalogs'
     monkeypatch.setitem(sys.modules, name, ModuleType(name))
-    response = post(teacher, '/activities', import_id=IMPORT_ID, import_version=1)
+    response = create_activity(teacher, import_id=IMPORT_ID, import_version=1)
     assert response.status_code == 503 and response.json['error'] == 'DISPLAY_CONTENT_UNAVAILABLE'
 
 
@@ -26,7 +27,7 @@ def test_no_submission_fallback(app, teacher, activity, joined, monkeypatch):
     monkeypatch.setenv('GUIDED_NOTES_DEMO_CATALOG', '1')
     app.config['DEMO_CATALOG'] = True
     aid = activity['activity_id']
-    assert post(teacher, f'/activities/{aid}/start').status_code == 200
+    assert control(teacher, aid, 'start').status_code == 200
     assert submit(joined[0], aid).status_code == 201
     app.config['ACCEPT_SUBMISSION'] = None
     response = post(joined[0], f'/activities/{aid}/submissions', question_id='q1',

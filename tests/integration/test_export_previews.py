@@ -1,3 +1,4 @@
+from formal_support import create_activity, control, state, results
 """Preview real HTTP/provider boundaries without writing any external Sheets."""
 import copy
 
@@ -10,12 +11,16 @@ from test_import_routes import confirm, preview, sheets
 
 def ended_activity(app, teacher, *, closed=True):
     catalog = confirm(teacher, preview(teacher)).json
-    activity = post(teacher, "/activities", import_id=catalog["import_id"], import_version=1).json
+    activity = create_activity(teacher, import_id=catalog['import_id'], import_version=1).json
+    from formal_support import room_for
+    room=room_for(teacher,activity['activity_id'])
+    student=app.test_client()
+    group=post(student,'/classroom-memberships',code=room['code'],group_name='1').json
     snapshot = {"contract_version": 1, "activity_id": activity["activity_id"],
                 "import_id": catalog["import_id"], "import_version": 1,
                 "result_version": "settled-1", "ended": True, "units": []}
     for question in catalog["questions"]:
-        snapshot["units"].append({"question_id": question["question_id"], "winner_group_id": "group-A",
+        snapshot["units"].append({"question_id": question["question_id"], "winner_group_id": str(group["group_id"]),
             "no_winner": False, "answers": [dict(item_id=item["item_id"], blank_id=item["blank_id"],
                 answer_text="  =001\n中文  ") for item in question["items"]]})
     app.config["GET_SETTLED_RESULTS"] = lambda db, aid: {"snapshot": copy.deepcopy(snapshot), "results": []}
@@ -40,7 +45,7 @@ def test_preview_persists_literal_answers_and_get_never_reads_source(app, teache
     assert len(data["items"]) == 3
     assert {i["action"] for i in data["items"]} == {"write"}
     assert all(i["proposed_text"] == "  =001\n中文  " for i in data["items"])
-    assert all(i["winner_group_id"] == "group-A" for i in data["items"])
+    assert all(i["winner_group_id"] == snapshot["units"][0]["winner_group_id"] for i in data["items"])
     assert data["counts"]["write"] == 3
     assert "snapshot" not in data and "recognized" not in data
     reads = len(sheets.calls)
@@ -198,14 +203,14 @@ def test_student_cannot_access_teacher_preview(app, teacher, sheets):
     aid, _, _ = ended_activity(app, teacher, closed=False)
     student = app.test_client()
     with app.app_context():
-        code = connection().execute("SELECT code FROM activities WHERE id=?", (aid,)).fetchone()[0]
-    assert post(student, "/activity-memberships", code=code, group_name="甲組").status_code == 201
+        code = connection().execute("SELECT c.code FROM classrooms c JOIN classroom_activities ca ON c.id=ca.classroom_id WHERE ca.activity_id=?", (aid,)).fetchone()[0]
+    assert post(student, "/classroom-memberships", code=code, group_name="1").status_code == 201
     with app.app_context():
         connection().execute("UPDATE activities SET phase='CLOSED' WHERE id=?", (aid,))
     data = create(teacher, aid).json
     reads = len(sheets.calls)
-    assert create(student, aid).status_code == 403
-    assert student.get(data["preview_url"]).status_code == 403
+    assert create(student, aid).status_code == 401
+    assert student.get(data["preview_url"]).status_code == 401
     assert len(sheets.calls) == reads
 
 

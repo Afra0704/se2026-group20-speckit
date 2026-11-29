@@ -58,7 +58,10 @@ def test_course_import_listing_versions_and_exact_catalog(app, teacher, sheets, 
     assert listing(teacher, "course-b").json["lectures"] == []
 
 
-def test_provider_absence_blocks_course_only_and_keeps_legacy_working(app, teacher, sheets):
+def test_provider_absence_blocks_course_without_external_read(app, teacher, sheets, monkeypatch):
+    import sys
+    from types import ModuleType
+    monkeypatch.setitem(sys.modules,"guided_notes.activities.course_service",ModuleType("guided_notes.activities.course_service"))
     response = scoped_preview(teacher)
     assert response.status_code == 503
     assert response.json["error"]["code"] == "COURSE_UNAVAILABLE"
@@ -110,8 +113,11 @@ def test_cross_course_catalog_and_update_are_rejected(app, teacher, sheets, cour
 
 def test_explicit_legacy_assignment_is_idempotent_and_never_rewrites_catalog(app, teacher, sheets, courses):
     catalog = confirm(teacher, preview(teacher)).json
-    old_activity = post(teacher, "/activities", import_id=catalog["import_id"], import_version=1).json
-    old_state = teacher.get(f"/activities/{old_activity['activity_id']}/state").json
+    # Preserve a synthetic old activity without starting any retired product.
+    from legacy_retirement_support import seed_legacy,old_contents
+    with app.app_context():
+        seed_legacy(connection(),count=1)
+        old_state=old_contents(connection())
     assert listing(teacher).json["lectures"] == []
     path = "/teacher/notes/courses/course-a/lectures"
     first = post(teacher, path, import_id=catalog["import_id"])
@@ -121,7 +127,8 @@ def test_explicit_legacy_assignment_is_idempotent_and_never_rewrites_catalog(app
     assert post(teacher, "/teacher/notes/courses/course-b/lectures", import_id=catalog["import_id"]).status_code == 409
     exact = f"/teacher/notes/catalogs/{catalog['import_id']}/versions/1"
     assert teacher.get(exact, headers={"Accept": "application/json"}).json == catalog
-    assert teacher.get(f"/activities/{old_activity['activity_id']}/state").json == old_state
+    with app.app_context():
+        assert old_contents(connection())==old_state
     with app.app_context():
         assert connection().execute("SELECT count(*) FROM notes_import_courses").fetchone()[0] == 1
     assert "data-activity-form" not in teacher.get(exact).get_data(as_text=True)

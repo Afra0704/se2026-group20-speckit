@@ -26,8 +26,6 @@ CONTROL = {"Cc", "Cf"}
 
 
 def authorized_activity(db, activity_id):
-    if not current_app.config["CLASSROOM_MODE"]:
-        raise ApiError(404, "ACTIVITY_NOT_FOUND")
     teacher = require_teacher(db)
     activity = requested_activity(db, activity_id)
     room = owned_classroom(db, teacher, activity["classroom_id"])

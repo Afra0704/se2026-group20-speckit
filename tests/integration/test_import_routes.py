@@ -1,3 +1,4 @@
+from formal_support import create_activity, control, state as formal_state, results
 import copy
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -51,8 +52,8 @@ def sheets(app):
     return gateway
 
 
-def preview(teacher):
-    response = post(teacher, "/teacher/notes/import-previews", spreadsheet_url=URL, sheet_id=7)
+def preview(teacher, **context):
+    response = post(teacher, "/teacher/notes/import-previews", spreadsheet_url=URL, sheet_id=7, **context)
     assert response.status_code == 201, response.get_data(as_text=True)
     return response.json["preview_id"]
 
@@ -77,11 +78,12 @@ def test_teacher_import_confirm_catalog_and_activity_are_connected(app, teacher,
     assert "answer_range" not in json.dumps(catalog)
     saved_page = teacher.get(f"/teacher/notes/catalogs/{catalog['import_id']}/versions/1")
     assert saved_page.status_code == 200
-    assert "使用這份講義建立活動" in saved_page.get_data(as_text=True)
+    assert "選擇課堂建立活動" in saved_page.get_data(as_text=True)
+    assert "data-activity-form" not in saved_page.get_data(as_text=True)
     assert "台北時間" in teacher.get("/teacher/notes").get_data(as_text=True)
-    created = post(teacher, "/activities", import_id=catalog["import_id"], import_version=1)
+    created = create_activity(teacher, import_id=catalog['import_id'], import_version=1)
     assert created.status_code == 201
-    state = teacher.get(f"/activities/{created.json['activity_id']}/state").json
+    state = formal_state(teacher, created.json['activity_id']).json["activity"]
     assert [len(q["items"]) for q in state["questions"]] == [2, 1]
     with app.app_context():
         assert connection().execute("SELECT count(*) FROM notes_catalogs").fetchone()[0] == 1
@@ -127,14 +129,16 @@ def test_source_change_invalidates_old_preview_and_requires_new_confirmation(tea
 
 def test_new_version_never_replaces_an_activity_catalog(app, teacher, sheets):
     first = confirm(teacher, preview(teacher)).json
-    created = post(teacher, "/activities", import_id=first["import_id"], import_version=1).json
+    created = create_activity(teacher, import_id=first['import_id'], import_version=1).json
     sheets.sheet = copy.deepcopy(sheets.layouts["single"])
-    second = confirm(teacher, preview(teacher), existing_import_id=first["import_id"]).json
+    from formal_support import room_for
+    cid=room_for(teacher,created["activity_id"])["course_id"]
+    second = confirm(teacher, preview(teacher,course_id=cid), existing_import_id=first["import_id"]).json
     assert second["import_version"] == 2
     assert second["question_count"] == 1
     old = teacher.get(f"/teacher/notes/catalogs/{first['import_id']}/versions/1", headers={"Accept": "application/json"})
     assert old.json == first
-    state = teacher.get(f"/activities/{created['activity_id']}/state").json
+    state = formal_state(teacher, created['activity_id']).json["activity"]
     assert len(state["questions"]) == 2
     assert confirm(teacher, preview(teacher), existing_import_id="missing").status_code == 404
 
@@ -148,7 +152,7 @@ def test_other_teacher_cannot_read_or_confirm_preview_or_catalog(app, teacher, s
     assert other.get(f"/teacher/notes/import-previews/{pid}").status_code == 404
     assert confirm(other, pid).status_code == 404
     assert other.get(f"/teacher/notes/catalogs/{catalog['import_id']}/versions/1").status_code == 404
-    assert post(other, "/activities", import_id=catalog["import_id"], import_version=1).status_code == 404
+    assert create_activity(other, import_id=catalog['import_id'], import_version=1).status_code == 404
     assert len(sheets.calls) == reads
 
 

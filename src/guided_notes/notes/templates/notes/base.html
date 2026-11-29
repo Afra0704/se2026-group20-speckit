@@ -5,8 +5,7 @@
 {% block body %}
 {% with nav_mode='teacher' %}{% include 'site/_navigation.html' %}{% endwith %}
 <main class="site-main">
-  {% if config.TEACHER_AUTH_MODE == 'google' and config.CLASSROOM_MODE %}<p class="muted"><a href="/teacher/workspace">返回我的課程</a> · 請進入課程的講義管理使用雙入口匯入。</p>{% endif %}
-  <nav class="notes-nav" aria-label="主要導覽"><a href="{{ url_for('teacher.page') }}">教師活動管理</a><a href="{{ url_for('notes.index') }}">講義匯入</a><a href="{{ url_for('notes.export_form') }}">活動回填預覽</a></nav>
+  <nav class="notes-nav" aria-label="主要導覽"><a href="/teacher/workspace">我的課程</a></nav>
   {% if config.TEACHER_AUTH_MODE == 'google' and google_session.authenticated %}{% include 'identity/teacher.html' %}{% endif %}
   {% block content %}{% endblock %}
 </main>
