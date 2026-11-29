@@ -1,0 +1,21 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "synthetic": true,
+  "observations": [
+    {
+      "scenario": "teacher selection and exact anonymous preview; two isolated student browser contexts",
+      "delayOne": 434,
+      "delayTwo": 762
+    },
+    {
+      "scenario": "390px student layout, no horizontal overflow; script-like answer rendered as text"
+    },
+    {
+      "scenario": "offline retracts wall and reconnect retrieves current wall"
+    },
+    {
+      "scenario": "teacher close clears both walls and restores normal results",
+      "delay": 978
+    }
+  ]
+}

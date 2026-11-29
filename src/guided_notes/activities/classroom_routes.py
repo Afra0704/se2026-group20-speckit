@@ -8,6 +8,7 @@ from ..db import connection, write_transaction, read_view
 from ..http import ApiError, payload, string
 from ..time_views import activity_time_display
 from ..quiz.results_gateway import snapshot
+from ..discussion.service import state as discussion_state
 from .classroom_access import (
     activity_transaction, classroom, owned_classroom, requested_activity, require_no_unfinished,
 )
@@ -285,6 +286,7 @@ def state(classroom_id):
             "classroom_id": room["id"], "classroom_state": room["state"], "state_version": room["state_version"],
             "current_activity_id": activity_id, "group_name": group_label(group["name"]) if group else None,
             "activity": view,
+            "discussion": discussion_state(db, classroom_id),
         }
     finally:
         db.execute("ROLLBACK")
@@ -374,6 +376,9 @@ def read_settled_activities(classroom_id):
     from ..quiz.settlement import settled, status
     db = connection()
     rows = result_history(db, classroom_id)
+    from ..discussion.service import visible
+    if request.headers.get('X-Activity-Role') != 'teacher' and visible(db, classroom_id):
+        return {'status':'discussion', 'activities':[]}
     if current_app.config.get("GET_SETTLED_RESULTS") is not settled:
         return {"activities": [dict(row) for row in rows if snapshot(db, row["activity_id"]) is not None]}
     return {"activities": [dict(row, status=status(db, row["activity_id"])) for row in rows]}
